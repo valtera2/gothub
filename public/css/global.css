@@ -6,6 +6,13 @@
     font-display: swap;
 }
 
+:root {
+    --text: #fff;
+    --background: #252525;
+    --background-darker: #151515;
+    --accent: #00b7c3;
+}
+
 body {
     font-family: 'Lato', sans-serif;
     color: #FFF;
@@ -34,6 +41,10 @@ main {
     padding: 8px;
 }
 
+.navbarImg {
+    height: 30px;
+}
+
 .indexGitHub {
     background: #252525;
     color: #fff;
@@ -41,8 +52,20 @@ main {
     border-radius: 8px;
 }
 
-.navbarSlogan {
-    color: #00b7c3;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opactiy .25s;
+    color: var(--text);
+}
+
+.navbarSlogan:hover {
+    color: var(--accent);
+}
+
+.brand:hover {
+    opacity: .95;
 }
 
 .error {
@@ -82,7 +105,7 @@ a:hover {
 /* URI: /:user */
 
 .userProfile {
-    background-color: #252525;
+    background-color: var(--background);
     padding: 8px;
     border-radius: 8px;
     margin: 8px;
@@ -110,26 +133,38 @@ a:hover {
 }
 
 .userBio, .userReadme {
-    background-color: #252525;
+    background-color: var(--background);
     padding: 8px;
     border-radius: 8px;
     margin: 8px;
 }
 
 .userBioText, .userReadmeText {
-    background-color: #151515;
+    background-color: var(--background-darker);
     padding: 8px;
     border-radius: 8px;
     margin-bottom: 0;
 }
 
+.userReadmeText {
+    margin-top: 0;
+}
+
 @media screen and (prefers-color-scheme: light) {
+    :root {
+        --text: #000;
+        --background: #f1f1f1;
+        --background-darker: #fff;
+    }
     body {
         background-color: #fff;
         color: #000;
     }
     .navbarSlogan {
         color: #00b7c3;
+    }
+    .brand:hover {
+        opacity: .75;
     }
     a {
         color: black;
@@ -155,6 +190,14 @@ a:hover {
 @media screen and (max-width: 900px) {
     main {
         margin: 8px;
+    }
+
+    .navbarSlogan {
+        display: none;
+    }
+
+    .navbarImg {
+        height: 40px;
     }
 
     .exploreIDontKnowWhatToNameThisDiv {

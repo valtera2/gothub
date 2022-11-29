@@ -14,14 +14,30 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2/middleware/proxy"
+
+	"github.com/gofiber/fiber/v2/middleware/compress"
+
+	"github.com/gofiber/fiber/v2/middleware/recover"
+
+	"github.com/gofiber/fiber/v2/middleware/limiter"
+
+	"html/template"
 )
 
 func main() {
 	engine := html.New("./views", ".html")
 
+	engine.AddFunc(
+		// add unescape function
+		"unescape", func(s string) template.HTML {
+			return template.HTML(s)
+		},
+	)
+
 	app := fiber.New(fiber.Config{
 		Views:   engine,
 		Prefork: true,
+		AppName: "GotHub",
 		ErrorHandler: func(ctx *fiber.Ctx, err error) error {
 			code := fiber.StatusInternalServerError
 
@@ -41,11 +57,7 @@ func main() {
 	})
 
 	app.Use(cache.New(cache.Config{
-		Next: func(c *fiber.Ctx) bool {
-			return c.Query("refresh") == "true"
-		},
-		Expiration:   5 * time.Minute,
-		CacheControl: true,
+		Expiration: 5 * time.Minute,
 	}))
 
 	app.Get("/", func(c *fiber.Ctx) error {
@@ -54,11 +66,29 @@ func main() {
 		})
 	})
 
+	app.Use(compress.New(compress.Config{
+		Level: compress.LevelBestSpeed, // 1
+	}))
+
+	app.Use(recover.New())
+
+	ratelimiter := limiter.New(limiter.Config{
+		Max:        5,
+		Expiration: 5 * time.Minute,
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(429).Render("ratelimit_gt", fiber.Map{
+				"Title": "Rate limit exceeded",
+			})
+		},
+	})
+
 	app.Static("/css", "./public/css")
 	app.Static("/fonts", "./public/fonts")
 	app.Static("/robots.txt", "./public/robots.txt")
-	app.Get("/explore", pages.HandleExplore)
-	app.Get("/:user", pages.HandleUser)
+	app.Static("/favicon.ico", "./public/assets/favicon.ico")
+	app.Static("/logo.svg", "./public/assets/logo.svg")
+	app.Get("/explore", ratelimiter, pages.HandleExplore)
+	app.Get("/:user", ratelimiter, pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
 		url := "https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4"
 		if err := proxy.Do(c, url); err != nil {

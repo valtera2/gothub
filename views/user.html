@@ -34,6 +34,12 @@
                 <p class="userBioText">{{.Bio}}</p>
             </div>
             {{ end }}
+            {{ if .Readme }}
+            <div class="userReadme">
+                <h3>README</h3>
+                <div class="userReadmeText">{{ unescape .Readme}}</div>
+            </div>
+            {{ end }}
         {{ end }}
     {{ else }}
         <h2>User not found</h2>
