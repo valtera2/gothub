@@ -36,7 +36,7 @@ func main() {
 
 	app := fiber.New(fiber.Config{
 		Views:   engine,
-		Prefork: true,
+		Prefork: false,
 		AppName: "GotHub",
 		// fucked up way to fix rate limits
 		EnableTrustedProxyCheck: true,
