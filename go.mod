@@ -1,4 +1,4 @@
-module codeberg.org/Odyssium/gothub
+module codeberg.org/gothub/gothub
 
 go 1.19
 

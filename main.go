@@ -10,7 +10,7 @@ import (
 
 	"github.com/gofiber/template/html"
 
-	"codeberg.org/Odyssium/gothub/pages"
+	"codeberg.org/gothub/gothub/pages"
 
 	"github.com/gofiber/fiber/v2/middleware/cache"
 
