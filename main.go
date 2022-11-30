@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 
 	"os"
@@ -24,6 +25,8 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/limiter"
 
 	"html/template"
+
+	"github.com/carlmjohnson/requests"
 )
 
 func main() {
@@ -96,6 +99,24 @@ func main() {
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", ratelimiter, pages.HandleUser)
 	app.Get("/:user/:repo", ratelimiter, pages.HandleRepo)
+	app.Get("/file/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
+		var file string
+		url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
+		err := requests.
+			URL(url).
+			ToString(&file).
+			Fetch(context.Background())
+		if err != nil {
+			return c.Status(404).Render("error", fiber.Map{
+				"error": err,
+			})
+		}
+		return c.Render("file", fiber.Map{
+			"file":     file,
+			"fullname": c.Params("user") + "/" + c.Params("repo"),
+			"name":     c.Params("file"),
+		})
+	})
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
 		url := "https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4"
 		if err := proxy.Do(c, url); err != nil {

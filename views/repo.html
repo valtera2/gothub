@@ -25,18 +25,30 @@
                 {{ end }}
             </div>
         {{end}}
-            <!-- {{ if .files}}
+            {{ if .files}}
             <div class="userReadme">
                 <h3>Files</h3>
                 <div class="userReadmeText">
-                    <ul>
+                    <ul class="filesUList">
                         {{ range $key, $value := .files}}
-                            <li><a href="/{{.Fullname}}/{{.Path}}">{{.Path}}</a></li>
+                            {{ if eq .Type "dir" }}
+                                <li class="filesList"><a href="/file/{{.Fullname}}/{{.DefaultBranch}}/{{.Path}}" class="filesA">{{.Path}} (directory)</a></li>
+                            {{ else }}
+                                <li class="filesList"><a href="/file/{{.Fullname}}/{{.DefaultBranch}}/{{.Path}}">{{.Path}}</a></li>
+                            {{ end }}
                         {{ end }}
                     </ul>
                 </div>
             </div>
-            {{ end }} -->
+            {{ end }}
+            {{ if .readme}}
+            <div class="userReadme">
+                <h3>README.md</h3>
+                <div class="userReadmeText">
+                    {{ unescape .readme}}
+                </div>
+            </div>
+            {{ end }}
     {{ else }}
         <h2>Repository not found</h2>
         <p>That repository doesn't exist.</p>

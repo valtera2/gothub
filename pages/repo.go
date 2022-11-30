@@ -1,8 +1,13 @@
 package pages
 
 import (
+	"context"
+	"log"
+
 	"codeberg.org/Odyssium/gothub/utils"
+	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
+	"github.com/gomarkdown/markdown"
 )
 
 type Repo struct {
@@ -20,15 +25,51 @@ type Repo struct {
 }
 
 type RepoFiles struct {
-	Name string
-	Path string
-	Type string
+	Name          string
+	Path          string
+	Type          string
+	Fullname      string
+	DefaultBranch string
 }
 
 func HandleRepo(c *fiber.Ctx) error {
 	var repoArray []Repo
+	var repoFilesArray []RepoFiles
 	// get repo
 	repo := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo"))
+	if repo.Get("message").String() == "Not Found" {
+		return c.Status(404).Render("error", fiber.Map{
+			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
+		})
+	}
+	repoFiles := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo") + "/contents")
+	bruh := repoFiles.Get("#.@pretty").Array()
+	for _, item := range bruh {
+		repoFilesArray = append(repoFilesArray, RepoFiles{
+			Name:          item.Get("path").String(),
+			Path:          item.Get("path").String(),
+			Type:          item.Get("type").String(),
+			Fullname:      repo.Get("full_name").String(),
+			DefaultBranch: repo.Get("default_branch").String(),
+		})
+	}
+
+	var readmee string
+
+	err := requests.
+		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + repo.Get("default_branch").String() + "/README.md").
+		ToString(&readmee).
+		Fetch(context.Background())
+	if err != nil {
+		readmee = ""
+		log.Println(err)
+	}
+
+	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
+
+	// Trust Nobody
+	readmeOutput := UGCPolicy().SanitizeBytes(mightBeUnsafe)
+
 	repoArray = append(repoArray, Repo{
 		Fullname:      repo.Get("full_name").String(),
 		Description:   repo.Get("description").String(),
@@ -44,6 +85,8 @@ func HandleRepo(c *fiber.Ctx) error {
 	})
 
 	return c.Render("repo", fiber.Map{
-		"repo": repoArray,
+		"repo":   repoArray,
+		"files":  repoFilesArray,
+		"readme": string(readmeOutput),
 	})
 }
