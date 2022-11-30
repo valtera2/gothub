@@ -1,8 +1,6 @@
-FROM golang:1.19.3-alpine
+FROM alpine:latest
 WORKDIR /gothub
-COPY . .
-RUN go mod download
-RUN go build .
+COPY ./gothub .
 CMD ["/bin/sh", "-c", "./gothub"] 
 EXPOSE 3000
 
