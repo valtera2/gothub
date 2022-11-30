@@ -9,7 +9,7 @@ import (
 	"github.com/gomarkdown/markdown"
 	"github.com/microcosm-cc/bluemonday"
 
-	"codeberg.org/Odyssium/gothub/utils"
+	"codeberg.org/gothub/gothub/utils"
 
 	"context"
 	"regexp"
