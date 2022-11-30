@@ -4,7 +4,7 @@ import (
 	"context"
 	"log"
 
-	"codeberg.org/Odyssium/gothub/utils"
+	"codeberg.org/gothub/gothub/utils"
 	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gomarkdown/markdown"

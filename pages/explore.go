@@ -3,7 +3,7 @@ package pages
 import (
 	"github.com/gofiber/fiber/v2"
 
-	"codeberg.org/Odyssium/gothub/utils"
+	"codeberg.org/gothub/gothub/utils"
 )
 
 type Items struct {
