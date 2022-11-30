@@ -1,0 +1,44 @@
+{{ template "header" .}}
+
+<main>
+    {{ if .repo }}
+        {{ range $key, $value := .repo}}
+            <div class="buttonParent">
+                <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="downloadButton">Download (zip)</a>
+            </div>
+
+            <div class="userProfile">
+                <h1>{{.Fullname}}</h1>
+                {{ if .Fork }}
+                    <p>This repository is a fork of <a href="/{{.Parent}}">{{.Parent}}</a>.</p>
+                {{ end }}
+                {{ if .Description }}
+                <p>{{.Description}}</p>
+                {{ end }}
+                {{ if .Language}}
+                    {{ if .License }}
+                        <p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🗒️ {{.Language}}</p>
+                    {{ else }}
+                        <p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🗒️ {{.Language}}</p>
+                    {{ end }}
+                    {{ else }}
+                {{ end }}
+            </div>
+        {{end}}
+            <!-- {{ if .files}}
+            <div class="userReadme">
+                <h3>Files</h3>
+                <div class="userReadmeText">
+                    <ul>
+                        {{ range $key, $value := .files}}
+                            <li><a href="/{{.Fullname}}/{{.Path}}">{{.Path}}</a></li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+            {{ end }} -->
+    {{ else }}
+        <h2>Repository not found</h2>
+        <p>That repository doesn't exist.</p>
+    {{ end }}
+</main>

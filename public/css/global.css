@@ -150,6 +150,30 @@ a:hover {
     margin-top: 0;
 }
 
+/* URI: /:user/:repo */
+.downloadButton {
+    background-color: var(--background);
+    padding: 8px;
+    border-radius: 8px;
+    margin: 8px;
+    color: var(--text);
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+}
+
+.downloadButton:hover {
+    background-color: var(--accent);
+    color: var(--text);
+}
+
+.buttonParent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
 @media screen and (prefers-color-scheme: light) {
     :root {
         --text: #000;

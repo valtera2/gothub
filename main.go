@@ -93,8 +93,18 @@ func main() {
 	app.Static("/logo.svg", "./public/assets/logo.svg")
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", ratelimiter, pages.HandleUser)
+	app.Get("/:user/:repo", ratelimiter, pages.HandleRepo)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
 		url := "https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4"
+		if err := proxy.Do(c, url); err != nil {
+			return err
+		}
+		// Remove Server header from response
+		c.Response().Header.Del(fiber.HeaderServer)
+		return nil
+	})
+	app.Get("/download/:user/:repo/:branch", ratelimiter, func(c *fiber.Ctx) error {
+		url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
 		if err := proxy.Do(c, url); err != nil {
 			return err
 		}

@@ -6,7 +6,7 @@
     {{ if .repos}}
     {{ range $key, $value := .repos}}
     <div class="exploreIDontKnowWhatToNameThisDiv">
-        <a href="{{ .HtmlUrl }}">{{ .Fullname }}</a>
+        <a href="/{{.Fullname}}">{{ .Fullname }}</a>
         <p>{{.Description}}</p>
         {{ if .Language }}
             {{ if .License }}
