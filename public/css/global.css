@@ -192,6 +192,7 @@ a:hover {
     color: var(--text);
     padding: 8px;
     border-radius: 8px;
+    white-space: pre-wrap;
 }
 
 
