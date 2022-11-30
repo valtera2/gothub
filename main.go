@@ -115,6 +115,7 @@ func main() {
 			"file":     file,
 			"fullname": c.Params("user") + "/" + c.Params("repo"),
 			"name":     c.Params("file"),
+			"branch":   c.Params("branch"),
 		})
 	})
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
@@ -128,6 +129,15 @@ func main() {
 	})
 	app.Get("/download/:user/:repo/:branch", ratelimiter, func(c *fiber.Ctx) error {
 		url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
+		if err := proxy.Do(c, url); err != nil {
+			return err
+		}
+		// Remove Server header from response
+		c.Response().Header.Del(fiber.HeaderServer)
+		return nil
+	})
+	app.Get("/raw/:user/:repo/:branch/:file", ratelimiter, func(c *fiber.Ctx) error {
+		url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
 		if err := proxy.Do(c, url); err != nil {
 			return err
 		}
