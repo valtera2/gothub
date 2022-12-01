@@ -16,6 +16,8 @@ import (
 
 	"time"
 
+	"github.com/gofiber/fiber/v2/middleware/session"
+
 	"github.com/gofiber/fiber/v2/middleware/proxy"
 
 	"github.com/gofiber/fiber/v2/middleware/compress"
@@ -30,6 +32,10 @@ import (
 )
 
 func main() {
+
+	store := session.New()
+
+
 	engine := html.New("./views", ".html")
 
 	engine.AddFunc(
@@ -70,6 +76,14 @@ func main() {
 	}))
 
 	app.Get("/", func(c *fiber.Ctx) error {
+		sess, err := Store.Get(c)
+		if err != nil {
+			log.Println(err)
+		}
+		// NOTE: Remove this.
+		log.Println(sess)
+		token := sess.Get("token")
+		token_acc := token != nil
 		return c.Render("index", fiber.Map{
 			"host": c.Hostname(),
 		})

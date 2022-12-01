@@ -50,8 +50,7 @@ func HandleUser(c *fiber.Ctx) error {
 		var ratelimitArray []Ratelimit
 
 		ratelimitArray = append(ratelimitArray, Ratelimit{
-			Remaining: ratelimitJSON.Get("resources.core.remaining").Int(),
-			Limit:     ratelimitJSON.Get("resources.core.limit").Int(),
+			Remaining: ratelimitJSON.Get("resources.core.remaining").Int(),			Limit:     ratelimitJSON.Get("resources.core.limit").Int(),
 		})
 
 		fmt.Println(ratelimitArray)
