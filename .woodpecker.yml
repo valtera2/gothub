@@ -5,7 +5,7 @@ pipeline:
         image: golang:1.19.3-alpine
         commands:
             -  go mod download
-            -  go build .
+            -  go build -ldflags "-X codeberg.org/gothub/gothub/pages.Version=${CI_COMMIT_SHA:0:8}"
     dockerize:
         when:
             branch: [main, master]
@@ -19,7 +19,9 @@ pipeline:
           password:
             from_secret: passwd
           # password = key or actual password
-        tags: latest
+          tags: latest 
+          dockerfile: Dockerfile
+   
     dockerize-dev:
         when:
             event: [push]
@@ -33,5 +35,4 @@ pipeline:
           password:
             from_secret: passwd
           # password = key or actual password
-          tags: dev 
-
+          tags: ${CI_COMMIT_SHA:0:8}

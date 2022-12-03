@@ -20,4 +20,10 @@
 <i>This project does not let you clone GitHub repositories. I would recommend using a VPN if you have to clone a GitHub repository and want to keep yourself private from them instead.</i>
 <h3>Credits</h3>
 <a href="https://midou36o.github.io">Midou36O</a> - desigining the GotHub logo
+<br> <br/>
+{{ if eq .version "unknown"}}
+GotHub version: <code>unknown</code>
+{{ else }}
+GotHub version: <a href="https://codeberg.org/gothub/gothub/commit/{{ .version}}"><code>{{ .version}}</code></a>
+{{ end }}
 </main>
