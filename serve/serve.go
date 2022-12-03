@@ -58,11 +58,7 @@ func Serve() {
 		Expiration: 5 * time.Minute,
 	}))
 
-	app.Get("/", func(c *fiber.Ctx) error {
-		return c.Render("index", fiber.Map{
-			"host": c.Hostname(),
-		})
-	})
+	app.Get("/", pages.HandleIndex)
 
 	app.Use(compress.New(compress.Config{
 		Level: compress.LevelBestSpeed, // 1
