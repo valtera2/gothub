@@ -55,7 +55,7 @@ pipeline:
           password:
             from_secret: passwd
           # password = key or actual password
-          tags: ${CI_COMMIT_SHA}-amd64
+          tags: ${CI_COMMIT_REF}-amd64
 
     dockerize-dev-arm64:
             environment:
@@ -73,4 +73,4 @@ pipeline:
               password:
                 from_secret: passwd
               # password = key or actual password
-              tags: ${CI_COMMIT_SHA}-arm64
+              tags: ${CI_COMMIT_REF}-arm64
