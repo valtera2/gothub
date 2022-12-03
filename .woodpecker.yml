@@ -20,30 +20,9 @@ pipeline:
             from_secret: passwd
           # password = key or actual password
           tags: latest 
-          dockerfile: Dockerfile-arm64
-    
-    #dockerize-arm64:
-    #    environment:
-    #      - GOOS=linux
-    #      - GOARCH=arm64
-    #    when:
-    #        branch: [main, master]
-    #        event: [push]
-    #    image: plugins/docker
-    #    settings:
-    #      registry: codeberg.org
-    #      repo: codeberg.org/gothub/gothub
-    #      username:
-    #        from_secret: user
-    #      password:
-    #        from_secret: passwd
-    #      # password = key or actual password
-    #      tags: arm64
-    
+          dockerfile: Dockerfile
+   
     dockerize-dev:
-        environment:
-          - GOOS=linux
-          - GOARCH=amd64
         when:
             event: [push]
             branch: [dev]
@@ -56,25 +35,4 @@ pipeline:
           password:
             from_secret: passwd
           # password = key or actual password
-          tags: ${CI_COMMIT_SHA:0:8}-amd64
-
-    #dockerize-dev-arm64:
-    #        environment:
-    #          - ARCH=
-    #          - GOOS=linux
-    #          - GOARCH=arm64
-    #        when:
-    #            event: [push]
-    #            branch: [dev]
-    #        image: plugins/docker
-    #        settings:
-    #          registry: codeberg.org
-    #          repo: codeberg.org/gothub/gothub
-    #          username:
-    #            from_secret: user
-    #          password:
-    #            from_secret: passwd
-    #          # password = key or actual password
-    #          tags: ${CI_COMMIT_SHA:0:8}-arm64
-    #          dockerfile: Dockerfile-arm64
-    #          # You can thank the drone docker maintainer for not providing a buildx option.
+          tags: ${CI_COMMIT_SHA:0:8}
