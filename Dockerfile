@@ -10,5 +10,5 @@ WORKDIR /app
 COPY --from=build /app/gothub .
 COPY --from=build /app/public .
 COPY --from=build /app/views .
-CMD ["./gothub"]
+CMD ["./gothub serve"]
 EXPOSE 3000
