@@ -19,8 +19,9 @@ pipeline:
           password:
             from_secret: passwd
           # password = key or actual password
-        tags: latest 
-     dockerize-arm64:
+          tags: latest 
+    
+    dockerize-arm64:
         environment:
           - GOOS=linux
           - GOARCH=arm64
