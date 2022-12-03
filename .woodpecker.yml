@@ -20,6 +20,7 @@ pipeline:
             from_secret: passwd
           # password = key or actual password
           tags: latest 
+          dockerfile: Dockerfile-arm64
     
     dockerize-arm64:
         environment:
@@ -59,6 +60,7 @@ pipeline:
 
     dockerize-dev-arm64:
             environment:
+              - ARCH=
               - GOOS=linux
               - GOARCH=arm64
             when:
@@ -74,3 +76,5 @@ pipeline:
                 from_secret: passwd
               # password = key or actual password
               tags: ${CI_COMMIT_SHA:0:8}-arm64
+              dockerfile: Dockerfile-arm64
+              # You can thank the drone docker maintainer for not providing a buildx option.
