@@ -151,7 +151,7 @@ a:hover {
 }
 
 /* URI: /:user/:repo */
-.downloadButton {
+.button {
     background-color: var(--background);
     padding: 8px;
     border-radius: 8px;
@@ -162,7 +162,7 @@ a:hover {
     display: inline-block;
 }
 
-.downloadButton:hover {
+.button:hover {
     background-color: var(--accent);
     color: var(--text);
 }
