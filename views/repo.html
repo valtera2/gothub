@@ -5,6 +5,7 @@
         {{ range $key, $value := .repo}}
             <div class="buttonParent">
                 <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="downloadButton">Download (zip)</a>
+                <a href="https://github.com/{{.Fullname}}" class="downloadButton">View on GitHub</a>
             </div>
 
             <div class="userProfile">
