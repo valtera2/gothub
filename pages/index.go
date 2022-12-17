@@ -15,7 +15,7 @@ var Version = func() string {
 			}
 		}
 	}
-	return "AGPLVIOLATION"
+	return "unknown"
 }()
 
 func HandleIndex(c *fiber.Ctx) error {
