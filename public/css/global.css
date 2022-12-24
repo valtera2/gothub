@@ -187,12 +187,12 @@ a:hover {
 }
 
 /* URI: /file/:user/:repo/:file */
-.filePre {
+.userReadme pre {
     background-color: var(--background-darker);
-    color: var(--text);
     padding: 8px;
     border-radius: 8px;
-    white-space: pre-wrap;
+    /*white-space: pre-wrap;*/
+    overflow-x: auto;
 }
 
 

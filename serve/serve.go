@@ -6,9 +6,16 @@ import (
 	"log"
 	"os"
 	"time"
+	"bytes"
+	"bufio"
 
 	"codeberg.org/gothub/gothub/pages"
 	"github.com/carlmjohnson/requests"
+	
+	"github.com/alecthomas/chroma/v2/lexers"
+	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/alecthomas/chroma/v2/styles"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cache"
 	"github.com/gofiber/fiber/v2/middleware/compress"
@@ -105,8 +112,40 @@ func Serve() {
 				"error": err,
 			})
 		}
+		
+		lexer := lexers.Match(c.Params("file"))
+		if lexer == nil {
+			lexer = lexers.Fallback
+		}
+		
+		formatter := htmlfmt.New(
+			htmlfmt.WithClasses(true),
+			htmlfmt.WithLineNumbers(true),
+			htmlfmt.PreventSurroundingPre(false),
+		)
+		
+		buf := bytes.Buffer{}
+		writer := bufio.NewWriter(&buf)
+		style := styles.Get("native")
+		
+		tokens, err := lexer.Tokenise(nil, file)
+		if err != nil {
+			return c.Status(500).Render("error", fiber.Map{
+				"error": err,
+			})
+		}
+		formatter.Format(writer, style, tokens)
+		
+		cssbuf := bytes.Buffer{}
+		cssw := bufio.NewWriter(&cssbuf)
+		formatter.WriteCSS(cssw, style)
+		
+		writer.Flush()
+		cssw.Flush()
+		
 		return c.Render("file", fiber.Map{
-			"file":     file,
+			"file":     template.HTML(buf.String()),
+			"css": template.CSS(cssbuf.String()),
 			"fullname": c.Params("user") + "/" + c.Params("repo"),
 			"name":     c.Params("file"),
 			"branch":   c.Params("branch"),
