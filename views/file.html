@@ -2,16 +2,17 @@
 
 <main>
     {{ if .file }}
+    	<style>{{ .css }}</style>    
         <div class="downloadParent">
-            <a href="/{{.fullname}}" class="downloadButton">Back to {{.fullname}}</a>
+            <a href="/{{.fullname}}" class="button">Back to {{.fullname}}</a>
         </div>
 
         <div class="userReadme">
             <h3>{{.name}}</h3>
-            <pre class="filePre">{{ .file}}</pre>
+            {{ .file}}
         </div>
         <div class="downloadParent">
-            <a href="/raw/{{.fullname}}/{{.branch}}/{{.name}}" class="downloadButton">Download</a>
+            <a href="/raw/{{.fullname}}/{{.branch}}/{{.name}}" class="button">Download</a>
         </div>
     {{end}}
 </main>
