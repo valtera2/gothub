@@ -8,11 +8,11 @@
         </div>
 
         <div class="userReadme">
-            <h3>{{.name}}</h3>
+            <div class="userContainer">
+                <h3>{{.name}}</h3>
+                <a href="/raw/{{.fullname}}/{{.branch}}/{{.name}}" class="button secondary">Raw</a>
+            </div>
             {{ .file}}
-        </div>
-        <div class="downloadParent">
-            <a href="/raw/{{.fullname}}/{{.branch}}/{{.name}}" class="button">Download</a>
         </div>
     {{end}}
 </main>
