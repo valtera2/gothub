@@ -9,7 +9,7 @@ RUN git clone https://codeberg.org/gothub/gothub .
 RUN go mod download
 RUN GOOS=linux GOARCH=$TARGETARCH go build -o /src/gothub
 
-FROM scratch as bin
+FROM alpine:3.16 as bin
 
 WORKDIR /app
 COPY --from=build /src/gothub .
