@@ -191,7 +191,6 @@ a:hover {
 
 /* URI: /file/:user/:repo/:file */
 .userReadme pre {
-    background-color: var(--background-darker);
     padding: 8px;
     border-radius: 8px;
     /*white-space: pre-wrap;*/
