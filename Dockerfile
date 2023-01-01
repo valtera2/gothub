@@ -7,9 +7,9 @@ RUN apk --no-cache add git
 RUN git clone https://codeberg.org/gothub/gothub .
 
 RUN go mod download
-RUN GOOS=linux GOARCH=$TARGETARCH go build -ldflags "-X codeberg.org/gothub/gothub/pages.Version=$(git rev-parse --short HEAD)" -o /src/gothub
+RUN GOOS=linux GOARCH=$TARGETARCH go build -o /src/gothub
 
-FROM scratch as bin
+FROM alpine:3.16 as bin
 
 WORKDIR /app
 COPY --from=build /src/gothub .
