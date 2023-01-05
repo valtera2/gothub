@@ -16,6 +16,7 @@ COPY --from=build /src/gothub .
 COPY --from=build /src/views ./views
 COPY --from=build /src/public ./public
 
+ENV DOCKER true
 EXPOSE 3000
 
 CMD ["/app/gothub", "serve"]
