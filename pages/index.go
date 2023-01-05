@@ -1,6 +1,7 @@
 package pages
 
 import (
+	"runtime"
 	"runtime/debug"
 
 	"github.com/gofiber/fiber/v2"
@@ -20,7 +21,9 @@ var Version = func() string {
 
 func HandleIndex(c *fiber.Ctx) error {
 	return c.Render("index", fiber.Map{
-		"host":    c.Hostname(),
-		"version": Version,
+		"host":         c.Hostname(),
+		"version":      Version,
+		"fiberversion": fiber.Version,
+		"goversion":    runtime.Version(),
 	})
 }
