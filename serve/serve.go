@@ -8,10 +8,10 @@ import (
 	"log"
 	"os"
 	"runtime"
-	"runtime/debug"
 	"time"
 
 	"codeberg.org/gothub/gothub/pages"
+	"codeberg.org/gothub/gothub/utils"
 	"github.com/carlmjohnson/requests"
 
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
@@ -175,19 +175,8 @@ func Serve() {
 	api := app.Group("/api")
 	v1 := api.Group("/v1")
 	v1.Get("/version", func(c *fiber.Ctx) error {
-		// taken from https://git.vern.cc/pjals/bestofbot.
-		var Version = func() string {
-			if info, ok := debug.ReadBuildInfo(); ok {
-				for _, setting := range info.Settings {
-					if setting.Key == "vcs.revision" {
-						return setting.Value[:8]
-					}
-				}
-			}
-			return "unknown"
-		}()
 		return c.JSON(fiber.Map{
-			"version":      Version,
+			"version":      utils.Version(),
 			"fiberversion": fiber.Version,
 			"goversion":    runtime.Version(),
 		})
