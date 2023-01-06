@@ -112,7 +112,8 @@ func HandleUser(c *fiber.Ctx) error {
 		fmt.Println(userArray)
 
 		return c.Render("user", fiber.Map{
-			"user": userArray,
+			"Title": "User " + c.Params("user"),
+			"user":  userArray,
 		})
 	}
 }
