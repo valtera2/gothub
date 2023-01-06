@@ -39,6 +39,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	repo := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo"))
 	if repo.Get("message").String() == "Not Found" {
 		return c.Status(404).Render("error", fiber.Map{
+			"title": "Error",
 			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
 		})
 	}
@@ -85,6 +86,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	})
 
 	return c.Render("repo", fiber.Map{
+		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo"),
 		"repo":   repoArray,
 		"files":  repoFilesArray,
 		"readme": string(readmeOutput),

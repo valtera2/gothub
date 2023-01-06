@@ -15,15 +15,17 @@
 <h3>Usage</h3>
 <p>Just replace <code class="indexGitHub">github.com</code> with <code class="indexGitHub">{{.host}}</code>!</p>
 <h3>DMCA/Copyright Notice</h3>
-<p>All content shown on this site are from GitHub. Any issues with content shown on this site needs to be reported to GitHub, not the instance host's internet or domain provider.</p>
+<p>All content shown on this site are from GitHub. Any issues with content shown on this site needs to be reported to GitHub, not the instance host's internet or domain provider. GitHub is a registered trademark of GitHub, Inc. GotHub is not affiliated with GitHub, Inc.</p>
 <p>This project was made as a "spiritual successor" to <a href="https://riverside.rocks" target="_blank">Riverside Rocks</a>' <a href="/RiversideRocks/1337git" target="_blank">1337git</a> which is, unfortunately, hosted on GitHub. Kinda ironic.</p>
 <i>This project does not let you clone GitHub repositories. I would recommend using a VPN if you have to clone a GitHub repository and want to keep yourself private from them instead.</i>
 <h3>Credits</h3>
 <a href="https://midou36o.github.io">Midou36O</a> - desigining the GotHub logo
-<br> <br/>
+<h3>Info</h3>
 {{ if eq .version "unknown"}}
 GotHub version: <code>unknown</code>
 {{ else }}
 GotHub version: <a href="https://codeberg.org/gothub/gothub/commit/{{ .version}}"><code>{{ .version}}</code></a>
 {{ end }}
+<br>
+Fiber version: {{ .fiberversion}}, running on {{ .goversion}}
 </main>

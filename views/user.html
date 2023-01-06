@@ -9,7 +9,7 @@
             <div class="userProfile">
                 <img src="{{ .AvatarUrl }}" alt="{{.Login}}'s avatar" class="avatar" width="150" height="150">
                 {{ if .Name }}
-                <h1>{{.Name}}</h1>
+                <h1 class="user-profile-h1">{{.Name}}</h1>
                 {{ end }}
                 <h2>{{.Login}}</h2>
                 {{ if eq .Type "User" }}

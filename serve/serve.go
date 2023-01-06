@@ -7,9 +7,11 @@ import (
 	"html/template"
 	"log"
 	"os"
+	"runtime"
 	"time"
 
 	"codeberg.org/gothub/gothub/pages"
+	"codeberg.org/gothub/gothub/utils"
 	"github.com/carlmjohnson/requests"
 
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
@@ -169,6 +171,17 @@ func Serve() {
 		c.Response().Header.Del(fiber.HeaderServer)
 		return nil
 	})
+
+	api := app.Group("/api")
+	v1 := api.Group("/v1")
+	v1.Get("/version", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"version":      utils.Version(),
+			"fiberversion": fiber.Version,
+			"goversion":    runtime.Version(),
+		})
+	})
+
 	val, ok := os.LookupEnv("GOTHUB_PORT")
 	if !ok {
 		val = "3000"
