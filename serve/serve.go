@@ -22,7 +22,6 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/cache"
 	"github.com/gofiber/fiber/v2/middleware/compress"
 	"github.com/gofiber/fiber/v2/middleware/limiter"
-	"github.com/gofiber/fiber/v2/middleware/proxy"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/template/html"
 )
@@ -93,12 +92,7 @@ func Serve() {
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", ratelimiter, pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
-		url := "https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4"
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		return nil
 	})
 	app.Get("/:user/:repo", ratelimiter, pages.HandleRepo)
@@ -154,21 +148,11 @@ func Serve() {
 		})
 	})
 	app.Get("/download/:user/:repo/:branch", ratelimiter, func(c *fiber.Ctx) error {
-		url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
 	app.Get("/raw/:user/:repo/:branch/:file", ratelimiter, func(c *fiber.Ctx) error {
-		url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
 		return nil
 	})
 
