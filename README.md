@@ -11,7 +11,24 @@ Alternative front-end for GitHub written with Go. (WIP)
 - Save bandwidth - no JavaScript/tracking bloat loaded!
 
 ## Instances
-The instances list is in the [wiki](https://codeberg.org/gothub/gothub/wiki/Instances).
+### Master Branch
+These instances run the ``master`` branch of GotHub. This means that the version of GotHub they're running has been tested and approved by at least two GotHub maintainers.
+
+| Link | Cloudflare | Country | ISP |
+| -------- | ---------- | ----------- | ----- |
+| [gh.odyssey346.dev (official)](https://gh.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) |
+| [gh.riverside.rocks](https://gh.riverside.rocks) | No | 🇺🇸 | Comcast |
+| [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner |
+
+### Dev Branch
+These instances run the ``dev`` branch of GotHub. While this might mean they are always up to date, they might not be. However, this does mean that you can get the latest and greatest, but could potentially have bugs and other nasty stuff.
+| Link | Cloudflare | Country | ISP |
+| -------- | ---------- | ----------- | ----- |
+| [gh.dev.odyssey346.dev (official)](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) |  
+
+Have an instance you want on the list? Make an issue or PR!
+
+[^1]: Has some modifications: https://git.vern.cc/vern/modifications/src/branch/master/gothub
 
 ## Setup
 ### Docker
