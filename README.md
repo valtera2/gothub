@@ -19,6 +19,7 @@ These instances run the ``master`` branch of GotHub. This means that the version
 | [gh.odyssey346.dev (official)](https://gh.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) |
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | 🇺🇸 | Comcast |
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner |
+| [gh.akisblack.dev](https://gh.akisblack.dev) | No | 🇩🇪 | OVHcloud |
 
 ### Dev Branch
 These instances run the ``dev`` branch of GotHub. While this might mean they are always up to date, they might not be. However, this does mean that you can get the latest and greatest, but could potentially have bugs and other nasty stuff.
