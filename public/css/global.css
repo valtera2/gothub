@@ -153,6 +153,10 @@ a:hover {
     margin-top: 0;
 }
 
+.userReadmeText img {
+	max-width: 100%;
+}
+
 /* URI: /:user/:repo */
 .button {
     background-color: var(--background);

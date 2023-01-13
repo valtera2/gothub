@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/base64"
 	"html/template"
 	"log"
 	"os"
@@ -158,6 +159,16 @@ func Serve() {
 
 	api := app.Group("/api")
 	v1 := api.Group("/v1")
+
+	v1.Get("/camo/:url", func(c *fiber.Ctx) error {
+		url, err := base64.StdEncoding.DecodeString(c.Params("url"))
+		if err != nil {
+			return err
+		}
+
+		utils.ProxyRequest(c, string(url))
+		return nil
+	})
 	v1.Get("/version", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
 			"version":      utils.Version(),

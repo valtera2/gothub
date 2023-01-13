@@ -2,12 +2,16 @@ package pages
 
 import (
 	"context"
+	"encoding/base64"
+	"io"
 	"log"
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gomarkdown/markdown"
+	"github.com/gomarkdown/markdown/ast"
+	"github.com/gomarkdown/markdown/html"
 )
 
 type Repo struct {
@@ -30,6 +34,20 @@ type RepoFiles struct {
 	Type          string
 	Fullname      string
 	DefaultBranch string
+}
+
+func renderHookImage(w io.Writer, node ast.Node, entering bool) (ast.WalkStatus, bool) {
+
+	_, ok := node.(*ast.Image)
+	if !ok {
+		return ast.GoToNext, false
+	}
+
+	href := string(node.(*ast.Image).Destination)
+
+	node.(*ast.Image).Destination = []byte("/api/v1/camo/" + base64.StdEncoding.EncodeToString([]byte(href)))
+
+	return ast.GoToNext, false
 }
 
 func HandleRepo(c *fiber.Ctx) error {
@@ -66,10 +84,19 @@ func HandleRepo(c *fiber.Ctx) error {
 		log.Println(err)
 	}
 
-	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
+	opts := html.RendererOptions{
+		RenderNodeHook: renderHookImage,
+	}
 
-	// Trust Nobody
-	readmeOutput := UGCPolicy().SanitizeBytes(mightBeUnsafe)
+	renderer := html.NewRenderer(opts)
+
+	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, renderer)
+
+	// Sanitize content
+	policy := UGCPolicy()
+	policy.AllowImages()
+
+	readmeOutput := policy.SanitizeBytes(mightBeUnsafe)
 
 	repoArray = append(repoArray, Repo{
 		Fullname:      repo.Get("full_name").String(),
