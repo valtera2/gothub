@@ -5,6 +5,8 @@ import (
 	"encoding/base64"
 	"io"
 	"log"
+	"net/url"
+	"regexp"
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/carlmjohnson/requests"
@@ -44,8 +46,9 @@ func renderHookImage(w io.Writer, node ast.Node, entering bool) (ast.WalkStatus,
 	}
 
 	href := string(node.(*ast.Image).Destination)
+	enc := base64.StdEncoding.EncodeToString([]byte(href))
 
-	node.(*ast.Image).Destination = []byte("/api/v1/camo/" + base64.StdEncoding.EncodeToString([]byte(href)))
+	node.(*ast.Image).Destination = []byte("/api/v1/camo/" + url.QueryEscape(enc))
 
 	return ast.GoToNext, false
 }
@@ -84,13 +87,18 @@ func HandleRepo(c *fiber.Ctx) error {
 		log.Println(err)
 	}
 
+	// Replace reletive links in images
+	imgRegexp := regexp.MustCompile(`!\[([^\[]+)\]\((\/[^\)]+)\)`)
+
+	readmeeRepl := imgRegexp.ReplaceAll([]byte(readmee), []byte("![${1}](https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+repo.Get("default_branch").String()+"${2})"))
+
 	opts := html.RendererOptions{
 		RenderNodeHook: renderHookImage,
 	}
 
 	renderer := html.NewRenderer(opts)
 
-	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, renderer)
+	mightBeUnsafe := markdown.ToHTML(readmeeRepl, nil, renderer)
 
 	// Sanitize content
 	policy := UGCPolicy()

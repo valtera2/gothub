@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"html/template"
 	"log"
+	"net/url"
 	"os"
 	"runtime"
 	"time"
@@ -161,7 +162,12 @@ func Serve() {
 	v1 := api.Group("/v1")
 
 	v1.Get("/camo/:url", func(c *fiber.Ctx) error {
-		url, err := base64.StdEncoding.DecodeString(c.Params("url"))
+		dec, err := url.QueryUnescape(c.Params("url"))
+		if err != nil {
+			return err
+		}
+
+		url, err := base64.StdEncoding.DecodeString(dec)
 		if err != nil {
 			return err
 		}
