@@ -1,14 +1,6 @@
 ---
-name: "Other"
-about: "Use this template for anything else."
-title: ""
-ref: "other"
 
----
-
----
-
-name: "Instance Requst"
+name: "Instance Request"
 about: "Have an instance you want to add to the list? Use this template."
 title: "[New Instance] "
 ref: "main"
@@ -18,7 +10,7 @@ labels:
 
 ---
 
-<!-- Please fill out the template, or your instance will not be added. -->
+<!-- Please fill out the template, or your instance will not be added. If this is not an instance request, replace all of this completely -->
 
 ## Instance Request
 
