@@ -1,4 +1,12 @@
 ---
+name: "Other"
+about: "Use this template for anything else."
+title: ""
+ref: "other"
+
+---
+
+---
 
 name: "Instance Requst"
 about: "Have an instance you want to add to the list? Use this template."
