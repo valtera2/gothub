@@ -20,7 +20,6 @@ These instances run the ``master`` branch of GotHub. This means that the version
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | 🇺🇸 | Comcast |
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | 🇩🇪 | OVHcloud |
-| [gh.drivet.xyz](https://gh.drivet.xyz) | No | 🇫🇷, 🇸🇪 & 🇫🇮 | OVHcloud (France), Oracle Cloud (Sweden) and Elisa (Finland, hosted on a Raspberry Pi) |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | 🇩🇪 | Unesty |
 | [gh.phreedom.club](https://gh.phreedom.club) | No | 🇸🇨 | Flokinet |
 
