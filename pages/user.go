@@ -154,7 +154,7 @@ func HandleUser(c *fiber.Ctx) error {
 			log.Println("Bio and Location routes cannot be scraped for organizations")
 		}
 		sc.Visit("https://github.com/" + c.Params("user") + "/")
-		userArray = append(userArray, scrape)
+		userArray = append(userArray, Scrape)
 
 		fmt.Println(userArray)
 	
