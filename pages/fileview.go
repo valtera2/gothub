@@ -6,9 +6,9 @@ import (
 	"context"
 	"html/template"
 
-	"github.com/alecthomas/chroma/lexers"
-	"github.com/alecthomas/chroma/styles"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/alecthomas/chroma/v2/lexers"
+	"github.com/alecthomas/chroma/v2/styles"
 	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
 )

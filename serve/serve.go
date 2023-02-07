@@ -22,7 +22,7 @@ func Serve() {
 	engine := html.New("./views", ".html")
 
 	engine.AddFunc(
-		// add unescape function
+		// Add unescape function. This is needed to render HTML from Markdown.
 		"unescape", func(s string) template.HTML {
 			return template.HTML(s)
 		},
