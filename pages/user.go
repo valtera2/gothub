@@ -70,8 +70,14 @@ func HandleUser(c *fiber.Ctx) error {
 			ToString(&readmee).
 			Fetch(context.Background())
 		if err != nil {
-			readmee = ""
-			log.Println(err)
+			err2 := requests.
+				URL("https://raw.githubusercontent.com/" + c.Params("user") + "/.github/master/profile/README.md").
+				ToString(&readmee).
+				Fetch(context.Background())
+			if err2 != nil {
+				readmee = ""
+				log.Println(err)
+			}
 		}
 
 		mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
