@@ -1,15 +1,15 @@
 package pages
 
 import (
+	"codeberg.org/gothub/gothub/utils"
 	"fmt"
-	"log"
-
 	"github.com/carlmjohnson/requests"
+	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gomarkdown/markdown"
 	"github.com/microcosm-cc/bluemonday"
-
-	"codeberg.org/gothub/gothub/utils"
+	"log"
+	"strconv"
 
 	"context"
 	"regexp"
@@ -99,23 +99,77 @@ func HandleUser(c *fiber.Ctx) error {
 				log.Println("Has no prefix")
 			}
 		}
+		// scraping
+		var OrgOrUser string
+		var BioScrape string
+		var LocScrape string
+		var WorkplaceScrape string
+		var AvatarUrlScrape string
+		var FollowingScrape string
+		var FollowerScrape string
+		var UsernameScrape string
+		var FullNameScrape string
+		sc1 := colly.NewCollector(colly.AllowedDomains("github.com"))
+		sc1.OnHTML("div[itemtype]", func(e *colly.HTMLElement) {
+			OrgOrUser = e.Attr("itemtype")
+		})
+		sc1.Visit("https://github.com/" + c.Params("user") + "/")
+		sc := colly.NewCollector(
+			colly.AllowedDomains("github.com"),
+		)
+		if OrgOrUser == "http://schema.org/Person" {
+			// Bio
+			sc.OnHTML("div[data-bio-text]", func(e *colly.HTMLElement) {
+				BioScrape = e.Attr("data-bio-text")
+			})
+			// Avatar
+			sc.OnHTML("img[alt*=Avatar]", func(e *colly.HTMLElement) {
+				AvatarUrlScrape = e.Attr("src")
+			})
+			// Metadata (Location/Workplace/Website/Twitter etc.)
+			sc.OnHTML("ul.vcard-details", func(e *colly.HTMLElement) {
+				LocScrape = e.ChildText("li[itemprop*='homeLocation'] span")
+				WorkplaceScrape = e.ChildText("li[itemprop*='worksFor'] span")
+			})
+			// Followers/Following
+			sc.OnHTML("a[href*='https://github.com/"+c.Params("user")+"?tab=followers' i]", func(e *colly.HTMLElement) {
+				FollowerScrape = e.ChildText("span")
+			})
+			sc.OnHTML("a[href*='https://github.com/"+c.Params("user")+"?tab=following' i]", func(e *colly.HTMLElement) {
+				FollowingScrape = e.ChildText("span")
+			})
+			// User/Full Name
+			sc.OnHTML("h1.vcard-names", func(e *colly.HTMLElement) {
+				UsernameScrape = e.ChildText("span[itemprop*='additionalName']")
+				FullNameScrape = e.ChildText("span[itemprop*='name']")
+			})
 
+		} else {
+			sc.OnHTML("img[alt*='@"+c.Params("user")+"' i]", func(e *colly.HTMLElement) {
+				AvatarUrlScrape = e.Attr("src")
+			})
+			log.Println("Bio and Location routes cannot be scraped for organizations")
+		}
+		sc.Visit("https://github.com/" + c.Params("user") + "/")
+		FollowingScrapeInt, err := strconv.ParseInt(FollowingScrape, 10, 64)
+		FollowerScrapeInt, err := strconv.ParseInt(FollowerScrape, 10, 64)
 		userArray = append(userArray, User{
-			Login:     user.Get("login").String(),
-			Name:      user.Get("name").String(),
-			Bio:       user.Get("bio").String(),
-			AvatarUrl: "/avatar/" + user.Get("id").String(),
-			Location:  user.Get("location").String(),
-			Following: user.Get("following").Int(),
-			Followers: user.Get("followers").Int(),
+			Login:     UsernameScrape,
+			Name:      FullNameScrape,
+			Bio:       BioScrape,
+			AvatarUrl: AvatarUrlScrape,
+			Location:  LocScrape,
+			Following: FollowingScrapeInt,
+			Followers: FollowerScrapeInt,
 			Link:      link,
-			Company:   user.Get("company").String(),
+			Company:   WorkplaceScrape,
 			Type:      user.Get("type").String(),
 			EwTwitter: user.Get("twitter_username").String(),
 			Readme:    string(readmeOutput),
 		})
 
 		fmt.Println(userArray)
+	
 
 		return c.Render("user", fiber.Map{
 			"Title": "User " + c.Params("user"),
