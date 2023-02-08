@@ -16,18 +16,19 @@ import (
 )
 
 type User struct {
-	Login     string
-	Name      string
-	Bio       string
-	AvatarUrl string
-	Location  string
-	Following int64
-	Followers int64
-	Link      string
-	Company   string
-	Type      string
-	EwTwitter string
-	Readme    string
+	Login         string
+	Name          string
+	Bio           string
+	AvatarUrl     string
+	Location      string
+	Following     int64
+	Followers     int64
+	Link          string
+	Company       string
+	Type          string
+	EwTwitter     string
+	Contributions string
+	Readme        string
 }
 
 type Ratelimit struct {
@@ -151,6 +152,10 @@ func HandleUser(c *fiber.Ctx) error {
 		sc.OnHTML("h1.vcard-names", func(e *colly.HTMLElement) {
 			Scrape.Login = e.ChildText("span[itemprop*='additionalName']")
 			Scrape.Name = e.ChildText("span[itemprop*='name']")
+		})
+		// Contributions
+		sc.OnHTML("div.js-yearly-contributions", func(e *colly.HTMLElement) {
+			Scrape.Contributions = e.ChildText("h2")
 		})
 	} else {
 		sc.OnHTML("img[alt*='@"+c.Params("user")+"' i]", func(e *colly.HTMLElement) {

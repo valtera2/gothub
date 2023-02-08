@@ -20,6 +20,8 @@
                 {{ if .Location }}
                 <p>🌍 {{.Location}}</p>
                 {{ end }}
+				{{ if .Timezone }}
+				<p>🕑️ {{.Timezone}}</p>
                 {{ if .Link }}
                 <p>🔗 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
                 {{ end }}
@@ -29,6 +31,9 @@
                 {{ if .EwTwitter }}
                 <p>🐦 <a href="https://twitter.com/{{.EwTwitter}}" target="_blank">{{.EwTwitter}}</a></p>
                 {{ end }}
+				{{ if eq .Type "http://schema.org/Person" }}
+				<p>✏️  {{ if .Name }} {{.Name}} {{ else }} {{.Login}} {{ end }} has made {{.Contributions}}</p>
+				{{ end }}
             </div>
 
             {{ if .Bio }}
