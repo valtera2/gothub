@@ -50,6 +50,7 @@ func HandleUser(c *fiber.Ctx) error {
 	}
 	// API
 	user := utils.GetRequest("https://api.github.com/users/" + c.Params("user"))
+	var link string
 	if user.Get("message").String() == "Not Found" {
 		return c.Status(404).Render("error", fiber.Map{
 			"error": "User " + c.Params("user") + " not found",
@@ -73,7 +74,6 @@ func HandleUser(c *fiber.Ctx) error {
 		})
 	} else {
 
-		var link string
 
 		if user.Get("blog").String() == "" {
 			link = ""
@@ -111,7 +111,7 @@ func HandleUser(c *fiber.Ctx) error {
 
 	// scraping
 	Scrape := User{
-		//Link: link,
+		Link: link,
 		EwTwitter: user.Get("twitter_username").String(),
 		Readme:    string(readmeOutput),
 	}
