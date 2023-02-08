@@ -25,3 +25,6 @@ tmp/
 
 # Gothub binary.
 gothub
+
+# Fiber compressed files
+*.fiber.gz
