@@ -24,13 +24,22 @@
 				<p>🕑️ {{.Timezone}}</p>
 				{{ end }}
                 {{ if .Link }}
-                <p>🔗 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
+                <p>🌐 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
+                {{ end }}
+                {{ if .Link1 }}
+                <p>🔗 <a href="https://{{.Link1}}" target="_blank">{{.Link1}}</a></p>
+                {{ end }}
+                {{ if .Link2 }}
+                <p>🔗 <a href="https://{{.Link2}}" target="_blank">{{.Link2}}</a></p>
+                {{ end }}
+                {{ if .Link3 }}
+                <p>🔗 <a href="https://{{.Link3}}" target="_blank">{{.Link3}}</a></p>
+                {{ end }}
+                {{ if .Link4 }}
+                <p>🔗 <a href="https://{{.Link4}}" target="_blank">{{.Link4}}</a></p>
                 {{ end }}
                 {{ if .Company }}
                 <p>🏢 {{.Company}}</p>
-                {{ end }}
-                {{ if .EwTwitter }}
-                <p>🐦 <a href="https://twitter.com/{{.EwTwitter}}" target="_blank">{{.EwTwitter}}</a></p>
                 {{ end }}
 				{{ if eq .Type "http://schema.org/Person" }}
 				<p>✏️  {{ if .Name }} {{.Name}} {{ else }} {{.Login}} {{ end }} has made {{.Contributions}}</p>

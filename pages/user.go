@@ -25,9 +25,12 @@ type User struct {
 	Following     int64
 	Followers     int64
 	Link          string
+	Link1         string
+	Link2         string
+	Link3         string
+	Link4         string
 	Company       string
 	Type          string
-	EwTwitter     string
 	Contributions string
 	Readme        string
 }
@@ -136,12 +139,25 @@ func HandleUser(c *fiber.Ctx) error {
 		sc.OnHTML("img[alt*=Avatar]", func(e *colly.HTMLElement) {
 			Scrape.AvatarUrl = e.Attr("src")
 		})
-		// Metadata (Location/Workplace/Website/Twitter etc.)
+		// Metadata (Location/Workplace/Website/Social etc.)
 		sc.OnHTML("ul.vcard-details", func(e *colly.HTMLElement) {
 			Scrape.Location = e.ChildText("li[itemprop*='homeLocation'] span")
 			Scrape.Timezone = e.ChildText("li[itemprop*='localTime'] span")
 			Scrape.Company = e.ChildText("li[itemprop*='worksFor'] span")
-			Scrape.EwTwitter = e.ChildText("a[href*='https://twitter.com/' i]")
+			// I know this is hacky, I'll get around to fixing it later -arya
+			e.ForEach("li[itemprop*='social']", func(i int, el *colly.HTMLElement) {
+				switch i {
+					case 0:
+					Scrape.Link1 = el.ChildText("a.Link--primary")
+					case 1:
+					Scrape.Link2 = el.ChildText("a.Link--primary")
+					case 2:
+					Scrape.Link3 = el.ChildText("a.Link--primary")
+					case 3:
+					Scrape.Link4 = el.ChildText("a.Link--primary")
+				}
+			})
+
 		})
 		// Followers/Following
 		sc.OnHTML("a[href*='https://github.com/"+c.Params("user")+"?tab=followers' i]", func(e *colly.HTMLElement) {
@@ -166,7 +182,6 @@ func HandleUser(c *fiber.Ctx) error {
 		log.Println("Bio and Location routes cannot be scraped for organizations")
 	}
 	sc.Visit("https://github.com/" + c.Params("user") + "/")
-	Scrape.EwTwitter = strings.Trim(Scrape.EwTwitter, "@")
 	userArray = append(userArray, Scrape)
 
 	return c.Render("user", fiber.Map{
