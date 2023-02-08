@@ -12,7 +12,7 @@
                 <h1 class="user-profile-h1">{{.Name}}</h1>
                 {{ end }}
                 <h2>{{.Login}}</h2>
-                {{ if eq .Type "User" }}
+                {{ if eq .Type "http://schema.org/Person" }}
                 <p><b>{{.Followers}}</b> followers - <b>{{.Following}}</b> following</p>
                 {{ else }}
                 <p><b>{{.Followers}}</b> followers</p>
