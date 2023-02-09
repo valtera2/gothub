@@ -26,18 +26,11 @@
                 {{ if .Link }}
                 <p>🌐 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
                 {{ end }}
-                {{ if .Link1 }}
-                <p>🔗 <a href="https://{{.Link1}}" target="_blank">{{.Link1}}</a></p>
-                {{ end }}
-                {{ if .Link2 }}
-                <p>🔗 <a href="https://{{.Link2}}" target="_blank">{{.Link2}}</a></p>
-                {{ end }}
-                {{ if .Link3 }}
-                <p>🔗 <a href="https://{{.Link3}}" target="_blank">{{.Link3}}</a></p>
-                {{ end }}
-                {{ if .Link4 }}
-                <p>🔗 <a href="https://{{.Link4}}" target="_blank">{{.Link4}}</a></p>
-                {{ end }}
+				{{ if .Social }}
+				{{range .Social}}
+				<p>🔗 <a href="{{.}}" target="_blank">{{.}}</a></p>
+				{{ end }}
+				{{ end }}
                 {{ if .Company }}
                 <p>🏢 {{.Company}}</p>
                 {{ end }}
