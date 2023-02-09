@@ -28,7 +28,8 @@ These instances run the ``dev`` branch of GotHub. While this might mean they are
 | Link | Cloudflare | Country | ISP |
 | -------- | ---------- | ----------- | ----- |
 | [gh.dev.odyssey346.dev (official)](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) |  
-| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud |  
+| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud | 
+| [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | 🇩🇪 | OVHcloud |  
 
 Have an instance you want on the list? Make an issue or PR!
 

@@ -74,12 +74,30 @@ func Serve() {
 		},
 	})
 
+	staticConfig := fiber.Static{
+		Compress: true,
+		// Cache-Control: max-age=31536000
+		MaxAge: 31536000,
+	}
+
+	// add global headers
+	app.Use(func(c *fiber.Ctx) error {
+		c.Set("X-Frame-Options", "SAMEORIGIN")
+		c.Set("X-XSS-Protection", "1; mode=block")
+		c.Set("X-Content-Type-Options", "nosniff")
+		c.Set("Referrer-Policy", "no-referrer")
+		c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
+		c.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
+
+		return c.Next()
+	})
+
 	app.Get("/", pages.HandleIndex)
-	app.Static("/css", "./public/css")
-	app.Static("/fonts", "./public/fonts")
-	app.Static("/robots.txt", "./public/robots.txt")
-	app.Static("/favicon.ico", "./public/assets/favicon.ico")
-	app.Static("/logo.svg", "./public/assets/logo.svg")
+	app.Static("/css", "./public/css", staticConfig)
+	app.Static("/fonts", "./public/fonts", staticConfig)
+	app.Static("/robots.txt", "./public/robots.txt", staticConfig)
+	app.Static("/favicon.ico", "./public/assets/favicon.ico", staticConfig)
+	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", ratelimiter, pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
