@@ -35,7 +35,7 @@ body:
       options:
         - master 
         - dev
-        - \"latest\" docker image
+        - '"latest" docker image'
   - type: textarea
     attributes:
       label: Other details
@@ -45,5 +45,5 @@ body:
     attributes:
       label: Contact details
       description: Input your contact information should we need to contact you privately. We recommend Matrix. If you don't have a contact method, or don't want your contact method public, tell us.
-      placeholder: \@foo:example.org
+      placeholder: "@foo:example.org"
       
