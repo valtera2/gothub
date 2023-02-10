@@ -6,8 +6,8 @@ pipeline:
     when:
       - event: cron
         cron: instancejson
-      - event: push
-        path: ["README.md", ".woodpecker/.instancejson.yml"]
+      - path:
+          include: ["README.md", ".woodpecker/instancejson.yml"]
         branch: dev
     commands:
       - git clone https://codeberg.org/gothub/gothub-instances instances
