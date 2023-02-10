@@ -43,6 +43,9 @@ If you are using Portainer or Podman, you know how to create the GotHub containe
 
 ### Manual
 You will need an installation of Go 1.19+ installed on your system.
+
+We recommend setting the `GO_TELEMETRY` environment variable to `off`. In the future, the Go CLI will send telemetry to Google, which you might not want.  
+
 ```bash
 git clone https://codeberg.org/gothub/gothub.git
 cd gothub
