@@ -4,8 +4,9 @@ pipeline:
     image: python:3-bullseye
     secrets: [ssh_key, mail]
     when:
-      - event: [cron, push]
+      - event: cron
         cron: instancejson
+      - event: push
         path: "README.md"
         branch: dev
     commands:
