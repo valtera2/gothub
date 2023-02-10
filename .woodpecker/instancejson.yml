@@ -25,4 +25,4 @@ pipeline:
       - git config --global user.name "Woodpecker CI"
       - git add instances.json
       - git commit -m "Updated instances"
-      - git push -u origin dev
+      - git push -u origin master
