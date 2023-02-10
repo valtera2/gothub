@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"os"
 )
 
 type User struct {
@@ -116,16 +117,18 @@ func HandleUser(c *fiber.Ctx) error {
 		Readme: string(readmeOutput),
 	}
 
-	sc1 := colly.NewCollector(colly.AllowedDomains("github.com"))
+	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
+	if !ok {
+		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
+	}
+	sc1 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent),)
 
 	sc1.OnHTML("div[itemtype]", func(e *colly.HTMLElement) {
 		Scrape.Type = e.Attr("itemtype")
 	})
 
 	sc1.Visit("https://github.com/" + c.Params("user") + "/")
-	sc := colly.NewCollector(
-		colly.AllowedDomains("github.com"),
-	)
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent),)
 
 	if Scrape.Type == "http://schema.org/Person" {
 		// Bio

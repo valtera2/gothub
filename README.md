@@ -56,6 +56,8 @@ go build -o gothub
 
 If you don't want to use port 3000 for GotHub, set the GOTHUB_PORT environment variable to the port you want to use.
 
+## Scraping
+Variables: 1) GOTHUB_USER_AGENT - Sets the User Agent to use for making the requests. Defaults to Chrome 110 on Windows 10.
 
 ## DMCA/Legal notice
 
