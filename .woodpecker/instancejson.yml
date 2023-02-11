@@ -1,0 +1,28 @@
+# Credit to Hygna (https://codeberg.org/Hygna)
+pipeline:
+  instancejson:
+    image: python:3-bullseye
+    secrets: [ssh_key, mail]
+    when:
+      - event: cron
+        cron: instancejson
+      - path:
+          include: ["README.md", ".woodpecker/instancejson.yml"]
+        branch: dev
+    commands:
+      - git clone https://codeberg.org/gothub/gothub-instances instances
+      - cd instances
+      - pip install -r requirements.txt
+      - python3 main.py
+      # SSH configuration
+      - mkdir ~/.ssh
+      - ssh-keyscan -t ed25519 codeberg.org >> ~/.ssh/known_hosts
+      - eval `ssh-agent`
+      - echo "$SSH_KEY" | tr -d '\r' | ssh-add -
+      # Git configuration
+      - git clone git@codeberg.org:gothub/gothub-instances.git
+      - git config --global user.email $MAIL
+      - git config --global user.name "Woodpecker CI"
+      - git add instances.json
+      - git commit -m "Updated instances"
+      - git push -u origin master
