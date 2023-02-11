@@ -10,10 +10,10 @@ import (
 	"github.com/microcosm-cc/bluemonday"
 	"log"
 	"net/http"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
-	"os"
 )
 
 type User struct {
@@ -27,6 +27,7 @@ type User struct {
 	Followers     int64
 	Link          string
 	Social        []string
+	Organization  []string
 	Company       string
 	Type          string
 	Contributions string
@@ -121,14 +122,14 @@ func HandleUser(c *fiber.Ctx) error {
 	if !ok {
 		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
 	}
-	sc1 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent),)
+	sc1 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 
 	sc1.OnHTML("div[itemtype]", func(e *colly.HTMLElement) {
 		Scrape.Type = e.Attr("itemtype")
 	})
 
 	sc1.Visit("https://github.com/" + c.Params("user") + "/")
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent),)
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 
 	if Scrape.Type == "http://schema.org/Person" {
 		// Bio
@@ -165,6 +166,13 @@ func HandleUser(c *fiber.Ctx) error {
 		sc.OnHTML("div.js-yearly-contributions", func(e *colly.HTMLElement) {
 			Scrape.Contributions = e.ChildText("h2")
 		})
+		// Organizations
+		sc.OnHTML("div.mt-3", func(e *colly.HTMLElement) {
+			e.ForEach("a[data-hovercard-type*='organization']", func(i int, el *colly.HTMLElement) {
+				Scrape.Organization = append(Scrape.Organization, el.Attr("aria-label"))
+			})
+		})
+
 	} else {
 		sc.OnHTML("img[alt*='@"+c.Params("user")+"' i]", func(e *colly.HTMLElement) {
 			Scrape.AvatarUrl = e.Attr("src")
