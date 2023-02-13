@@ -4,6 +4,7 @@ import (
 	"codeberg.org/gothub/gothub/utils"
 	"context"
 	"github.com/carlmjohnson/requests"
+	"github.com/enescakir/emoji"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gomarkdown/markdown"
@@ -20,6 +21,8 @@ type User struct {
 	Login         string
 	Name          string
 	Bio           string
+	Status        string
+	StatusEmoji   string
 	AvatarUrl     string
 	Location      string
 	Timezone      string
@@ -162,6 +165,14 @@ func HandleUser(c *fiber.Ctx) error {
 			Scrape.Login = e.ChildText("span[itemprop*='additionalName']")
 			Scrape.Name = e.ChildText("span[itemprop*='name']")
 		})
+		// User Status
+		sc.OnHTML("div.user-status-circle-badge", func(e *colly.HTMLElement) {
+			Scrape.Status = e.ChildText("div.user-status-message-wrapper div")
+		})
+		// User Status Emoji
+		sc.OnHTML("div.user-status-circle-badge div.user-status-emoji-container g-emoji", func(e *colly.HTMLElement) {
+			Scrape.StatusEmoji = e.Attr("alias")
+		})
 		// Contributions
 		sc.OnHTML("div.js-yearly-contributions", func(e *colly.HTMLElement) {
 			Scrape.Contributions = e.ChildText("h2")
@@ -182,6 +193,7 @@ func HandleUser(c *fiber.Ctx) error {
 	sc.Visit("https://github.com/" + c.Params("user") + "/")
 	Scrape.AvatarUrl = strings.TrimPrefix(Scrape.AvatarUrl, "https://avatars.githubusercontent.com/u/")
 	Scrape.AvatarUrl = "/avatar/" + Scrape.AvatarUrl
+	Scrape.StatusEmoji = emoji.Parse(":"+Scrape.StatusEmoji+":")
 	userArray = append(userArray, Scrape)
 
 	return c.Render("user", fiber.Map{
