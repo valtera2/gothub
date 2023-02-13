@@ -114,7 +114,7 @@ func HandleUser(c *fiber.Ctx) error {
 				Scrape.Organizations = append(Scrape.Organizations, el.Attr("aria-label"))
 			})
 			// User Status
-			Scrape.Status = e.ChildText("div.user-status-message-wrapper div")
+			Scrape.Status = e.ChildText("div.user-status-circle-badge div.user-status-message-wrapper div")
 			Scrape.StatusEmoji = e.ChildAttr("div.user-status-circle-badge div.user-status-emoji-container g-emoji" ,"alias")
 		})
 		// Contributions
