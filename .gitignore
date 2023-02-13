@@ -18,6 +18,9 @@
 # Dependency directories (remove the comment below to include it)
 # vendor/
 
+# Gothub binary (on linux and mac)
+/gothub
+
 # Go workspace file
 go.work
 
