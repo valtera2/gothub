@@ -14,7 +14,7 @@ func GetRequest(url string) gjson.Result {
 	}
 
 	r.Header.Set("Accept", "application/vnd.github.v3+json")
-	r.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36")
+	r.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36")
 
 	client := &http.Client{}
 	res, err := client.Do(r)
