@@ -44,6 +44,13 @@
 				{{ end }}
 				</p>
 				{{ end }}
+				{{ if .OrgMembers }}
+				<p>Members: 
+				{{range .OrgMembers}}
+				<a href="/{{.}}" target="_blank">@{{.}}</a> 
+				{{ end }}
+				</p>
+				{{ end }}
                 {{ if .Company }}
                 <p>🏢 {{.Company}}</p>
                 {{ end }}
