@@ -16,7 +16,7 @@ import (
 // FileView is the file view page
 func FileView(c *fiber.Ctx) error {
 	var file string
-	url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
+	url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+")
 	err := requests.
 		URL(url).
 		ToString(&file).
