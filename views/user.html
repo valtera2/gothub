@@ -17,9 +17,9 @@
                 {{ else }}
                 <p><b>{{.Followers}}</b> followers</p>
                 {{ end }}
-				{{ if .StatusEmoji }}
-				<p>{{.StatusEmoji}} {{.Status}}</p>
-				{{ end }}
+                {{ if .StatusEmoji}}
+                <p>{{.StatusEmoji}} {{.Status}}</p>
+                {{ end }}
                 {{ if .Location }}
                 <p>🌍 {{.Location}}</p>
                 {{ end }}
@@ -33,9 +33,11 @@
 				<p>✉️  {{.Email}}</p>
 				{{ end }}
 				{{ if .Social }}
+                <div class="sociallinks">
 				{{range .Social}}
 				<p>🔗 <a href="{{.}}" target="_blank">{{.}}</a></p>
 				{{ end }}
+                </div>
 				{{ end }}
 				{{ if .Organizations }}
 				<p>Organizations: 
