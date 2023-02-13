@@ -69,7 +69,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
 
 	// Trust Nobody
-	readmeOutput := UGCPolicy().SanitizeBytes(mightBeUnsafe)
+	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
 
 	repoArray = append(repoArray, Repo{
 		Fullname:      repo.Get("full_name").String(),

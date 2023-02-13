@@ -63,6 +63,8 @@ gothub.example.com {
     reverse_proxy localhost:(the port for GotHub)
 }
 ```
+## Scraping
+Variables: 1) GOTHUB_USER_AGENT - Sets the User Agent to use for making the requests. Defaults to Chrome 110 on Windows 10.
 
 ## DMCA/Legal notice
 
