@@ -29,14 +29,17 @@
                 {{ if .Link }}
                 <p>🌐 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
                 {{ end }}
+				{{ if .Email }}
+				<p>✉️  {{.Email}}</p>
+				{{ end }}
 				{{ if .Social }}
 				{{range .Social}}
 				<p>🔗 <a href="{{.}}" target="_blank">{{.}}</a></p>
 				{{ end }}
 				{{ end }}
-				{{ if .Organization }}
+				{{ if .Organizations }}
 				<p>Organizations: 
-				{{range .Organization}}
+				{{range .Organizations}}
 				<a href="/{{.}}" target="_blank">{{.}}</a> 
 				{{ end }}
 				</p>

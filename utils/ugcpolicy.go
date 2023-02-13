@@ -1,8 +1,10 @@
 package utils
+
 import (
-	"regexp"
 	"github.com/microcosm-cc/bluemonday"
+	"regexp"
 )
+
 // copied from bluemonday's GitHub repostiory, with some adaptations
 func UGCPolicy() *bluemonday.Policy {
 
@@ -194,4 +196,3 @@ func UGCPolicy() *bluemonday.Policy {
 
 	return p
 }
-
