@@ -35,7 +35,7 @@
                             {{ if eq .Type "dir" }}
                                 <li class="filesList"><a href="#" class="filesA">{{.Path}} (directory)</a></li>
                             {{ else }}
-                                <li class="filesList"><a href="/file/{{.Fullname}}/{{.DefaultBranch}}/{{.Path}}">{{.Path}}</a></li>
+                                <li class="filesList"><a href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}">{{.Path}}</a></li>
                             {{ end }}
                         {{ end }}
                     </ul>
