@@ -1,18 +1,19 @@
 package pages
 
 import (
-	"codeberg.org/gothub/gothub/utils"
 	"context"
-	"github.com/carlmjohnson/requests"
-	"github.com/enescakir/emoji"
-	"github.com/gocolly/colly"
-	"github.com/gofiber/fiber/v2"
-	"github.com/gomarkdown/markdown"
 	"log"
 	"net/http"
 	"os"
 	"strconv"
 	"strings"
+
+	"codeberg.org/gothub/gothub/utils"
+	"github.com/carlmjohnson/requests"
+	"github.com/enescakir/emoji"
+	"github.com/gocolly/colly"
+	"github.com/gofiber/fiber/v2"
+	"github.com/gomarkdown/markdown"
 )
 
 type User struct {
@@ -30,7 +31,7 @@ type User struct {
 	Link          string
 	Social        []string
 	Organizations []string
-	OrgMembers []string
+	OrgMembers    []string
 	Company       string
 	Type          string
 	Contributions string
@@ -49,7 +50,7 @@ func HandleUser(c *fiber.Ctx) error {
 	if resp.StatusCode == 404 {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
-			"error": "User " + c.Params("user") + " not found", 
+			"error": "User " + c.Params("user") + " not found",
 		})
 	}
 
@@ -115,7 +116,7 @@ func HandleUser(c *fiber.Ctx) error {
 			})
 			// User Status
 			Scrape.Status = e.ChildText("div.user-status-circle-badge div.user-status-message-wrapper div")
-			Scrape.StatusEmoji = e.ChildAttr("div.user-status-circle-badge div.user-status-emoji-container g-emoji" ,"alias")
+			Scrape.StatusEmoji = e.ChildAttr("div.user-status-circle-badge div.user-status-emoji-container g-emoji", "alias")
 		})
 		// Contributions
 		sc.OnHTML("div.js-yearly-contributions", func(e *colly.HTMLElement) {
@@ -164,7 +165,7 @@ func HandleUser(c *fiber.Ctx) error {
 	userArray = append(userArray, Scrape)
 
 	return c.Render("user", fiber.Map{
-		"Title": "User " + c.Params("user"),
+		"title": c.Params("user"),
 		"user":  userArray,
 	})
 }
