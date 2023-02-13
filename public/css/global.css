@@ -97,6 +97,15 @@ a:hover {
 
     text-overflow: ellipsis;
     white-space: wrap;
+    text-decoration: none;
+    display: flex;
+
+    transition: ease-in-out .25s;
+}
+
+.exploreIDontKnowWhatToNameThisDiv:hover {
+    background-color: var(--secondary-background);
+    color: var(--text);
 }
 
 /* URI: /:user */
