@@ -17,10 +17,17 @@
                 <p>{{.Description}}</p>
                 {{ end }}
                     {{ if .License }}
-					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} {{ if .Language }} 🗒️ {{.Language}} {{end}}  🌿 {{.DefaultBranch}}</p>
+					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🌿 {{.DefaultBranch}}</p>
                     {{ else }}
-					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license {{ if .Language }} 🗒️ {{.Language}} {{end}} 🌿 {{.DefaultBranch}}</p>
+					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🌿 {{.DefaultBranch}}</p>
                     {{ end }}
+					{{ if .Language }}
+					<p>🗒️ 
+					{{range .Language}}
+					{{.}}
+					{{end}}
+					</p>
+					{{end}}
             </div>
         {{end}}
             {{ if .files}}
