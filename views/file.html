@@ -1,18 +1,28 @@
 {{ template "header" .}}
 
 <main>
-    {{ if .file }}
-    	<style>{{ .css }}</style>    
-        <div class="downloadParent">
-            <a href="/{{.fullname}}" class="button">Back to {{.fullname}}</a>
-        </div>
+  {{ if .file }}
+  <style>
+     {
+       {
+        .css;
+      }
+    }
+  </style>
+  <div class="downloadParent">
+    <a href="/{{.fullname}}" class="button">Back to {{.fullname}}</a>
+  </div>
 
-        <div class="userReadme">
-            <div class="userContainer">
-                <h3>{{.name}}</h3>
-                <a href="/raw/{{.fullname}}/{{.branch}}/{{.name}}" class="button secondary">Raw</a>
-            </div>
-            {{ .file}}
-        </div>
-    {{end}}
+  <div class="userReadme">
+    <div class="userContainer">
+      <h3>{{.name}}</h3>
+      <a
+        href="/raw/{{.fullname}}/{{.branch}}/{{.name}}"
+        class="button secondary"
+        >Raw</a
+      >
+    </div>
+    {{ .file}}
+  </div>
+  {{end}}
 </main>
