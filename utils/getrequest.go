@@ -1,10 +1,10 @@
 package utils
 
 import (
+	"github.com/tidwall/gjson"
 	"io"
 	"net/http"
 	"os"
-	"github.com/tidwall/gjson"
 )
 
 func GetRequest(url string) gjson.Result {
