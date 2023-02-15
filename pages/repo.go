@@ -49,18 +49,6 @@ func HandleRepo(c *fiber.Ctx) error {
 		})
 	}
 	// API
-	repo := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo"))
-	repoFiles := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo") + "/contents")
-	bruh := repoFiles.Get("#.@pretty").Array()
-	for _, item := range bruh {
-		repoFilesArray = append(repoFilesArray, RepoFiles{
-			Name:          item.Get("path").String(),
-			Path:          item.Get("path").String(),
-			Type:          item.Get("type").String(),
-			Fullname:      repo.Get("full_name").String(),
-			DefaultBranch: repo.Get("default_branch").String(),
-		})
-	}
 
 	// Scraping
 	Scrape := Repo{}
@@ -97,6 +85,19 @@ func HandleRepo(c *fiber.Ctx) error {
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/")
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)
+
+	// API
+	repoFiles := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo") + "/contents")
+	bruh := repoFiles.Get("#.@pretty").Array()
+	for _, item := range bruh {
+		repoFilesArray = append(repoFilesArray, RepoFiles{
+			Name:          item.Get("path").String(),
+			Path:          item.Get("path").String(),
+			Type:          item.Get("type").String(),
+			Fullname:      Scrape.Fullname,
+			DefaultBranch: Scrape.DefaultBranch,
+		})
+	}
 
 	// README
 	var readmee string
