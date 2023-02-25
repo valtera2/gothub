@@ -1,27 +1,28 @@
 package pages
 
 import (
-	"context"
-	"log"
-
 	"codeberg.org/gothub/gothub/utils"
+	"context"
 	"github.com/carlmjohnson/requests"
+	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gomarkdown/markdown"
+	"log"
+	"net/http"
+	"os"
 )
 
 type Repo struct {
 	Fullname      string
 	Description   string
-	HtmlUrl       string
-	Fork          bool
 	Parent        string
-	Stars         int64
-	Forks         int64
-	Watchers      int64
-	Language      string
+	Stars         string
+	Forks         string
+	Watchers      string
+	Language      []string
 	License       string
 	DefaultBranch string
+	Readme        string
 }
 
 type RepoFiles struct {
@@ -35,55 +36,85 @@ type RepoFiles struct {
 func HandleRepo(c *fiber.Ctx) error {
 	var repoArray []Repo
 	var repoFilesArray []RepoFiles
-	// get repo
-	repo := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo"))
-	if repo.Get("message").String() == "Not Found" {
+
+	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo"))
+	if statusErr != nil {
+		log.Println(statusErr)
+	}
+	if resp.StatusCode == 404 {
+		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
 			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
 		})
 	}
-	repoFiles := utils.GetRequest("https://api.github.com/repos/" + c.Params("user") + "/" + c.Params("repo") + "/contents")
-	bruh := repoFiles.Get("#.@pretty").Array()
-	for _, item := range bruh {
-		repoFilesArray = append(repoFilesArray, RepoFiles{
-			Name:          item.Get("path").String(),
-			Path:          item.Get("path").String(),
-			Type:          item.Get("type").String(),
-			Fullname:      repo.Get("full_name").String(),
-			DefaultBranch: repo.Get("default_branch").String(),
-		})
+
+	// Scraping
+	Scrape := Repo{}
+
+	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
+	if !ok {
+		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
 	}
 
-	var readmee string
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc.OnHTML("div.Layout-sidebar", func(e *colly.HTMLElement) {
+		Scrape.Fullname = c.Params("user") + "/" + c.Params("repo")
+		Scrape.Description = e.ChildText("p.f4")
+		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i] strong")
+		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/watchers' i] strong")
+		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/network/members' i] strong")
+		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
+	})
+	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
+		Scrape.Readme = e.ChildText("a[href*='#readme']")
+	})
+	sc.OnHTML("div.BorderGrid-cell ul.list-style-none", func(e *colly.HTMLElement) {
+		e.ForEach("li.d-inline .d-inline-flex", func(i int, el *colly.HTMLElement) {
+			Scrape.Language = append(Scrape.Language, el.ChildText("span.text-bold")+" "+el.ChildText("span:contains('%')"))
+		})
+	})
+	sc.OnHTML("div#repository-container-header", func(e *colly.HTMLElement) {
+		Scrape.Parent = e.ChildText("span.text-small a")
+	})
+	sc.OnHTML("summary[title*='Switch branches or tags']", func(e *colly.HTMLElement) {
+		Scrape.DefaultBranch = e.ChildText("span.css-truncate-target")
+	})
+	sc.OnHTML("div.js-details-container div.Details-content--hidden-not-important", func(e *colly.HTMLElement) {
+		e.ForEach("div.js-navigation-item", func(i int, el *colly.HTMLElement) {
+			var FileType string
+			if el.ChildAttr("div.flex-shrink-0 svg", "aria-label") == "Directory" {
+				FileType = "dir"
+			} else {
+				FileType = "file"
+			}
+			repoFilesArray = append(repoFilesArray, RepoFiles{
+				Name:          el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Path:          el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Type:          FileType,
+				Fullname:      Scrape.Fullname,
+				DefaultBranch: Scrape.DefaultBranch,
+			})
+		})
+	})
 
+	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/")
+	// Add scrape-based info to repoArray
+	repoArray = append(repoArray, Scrape)
+
+	// README
+	var readmee string
 	err := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + repo.Get("default_branch").String() + "/README.md").
+		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + Scrape.DefaultBranch + "/" + Scrape.Readme).
 		ToString(&readmee).
 		Fetch(context.Background())
 	if err != nil {
 		readmee = ""
 		log.Println(err)
 	}
-
 	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
-
 	// Trust Nobody
 	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
-
-	repoArray = append(repoArray, Repo{
-		Fullname:      repo.Get("full_name").String(),
-		Description:   repo.Get("description").String(),
-		HtmlUrl:       repo.Get("html_url").String(),
-		Fork:          repo.Get("fork").Bool(),
-		Stars:         repo.Get("stargazers_count").Int(),
-		Forks:         repo.Get("forks_count").Int(),
-		Watchers:      repo.Get("watchers_count").Int(),
-		Language:      repo.Get("language").String(),
-		License:       repo.Get("license").Get("name").String(),
-		Parent:        repo.Get("parent").Get("full_name").String(),
-		DefaultBranch: repo.Get("default_branch").String(),
-	})
 
 	return c.Render("repo", fiber.Map{
 		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo"),

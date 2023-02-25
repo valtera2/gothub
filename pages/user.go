@@ -5,7 +5,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"strconv"
 	"strings"
 
 	"codeberg.org/gothub/gothub/utils"
@@ -26,8 +25,8 @@ type User struct {
 	Location      string
 	Email         string
 	Timezone      string
-	Following     int64
-	Followers     int64
+	Following     string
+	Followers     string
 	Link          string
 	Social        []string
 	Organizations []string
@@ -108,8 +107,8 @@ func HandleUser(c *fiber.Ctx) error {
 				Scrape.Social = append(Scrape.Social, el.ChildText("a.Link--primary"))
 			})
 			// Followers/Following
-			Scrape.Followers, err = strconv.ParseInt(e.ChildText("a[href*='https://github.com/"+c.Params("user")+"?tab=followers' i] span"), 10, 64)
-			Scrape.Following, err = strconv.ParseInt(e.ChildText("a[href*='https://github.com/"+c.Params("user")+"?tab=following' i] span"), 10, 64)
+			Scrape.Followers = e.ChildText("a[href*='https://github.com/" + c.Params("user") + "?tab=followers' i] span")
+			Scrape.Following = e.ChildText("a[href*='https://github.com/" + c.Params("user") + "?tab=following' i] span")
 			// Organizations
 			e.ForEach("a[data-hovercard-type*='organization']", func(i int, el *colly.HTMLElement) {
 				Scrape.Organizations = append(Scrape.Organizations, el.Attr("aria-label"))
@@ -135,7 +134,7 @@ func HandleUser(c *fiber.Ctx) error {
 				Scrape.Social = append(Scrape.Social, el.Attr("href"))
 			})
 			// Followers
-			Scrape.Followers, err = strconv.ParseInt(e.ChildText("a[href*='/orgs/"+c.Params("user")+"/followers' i] span"), 10, 64)
+			Scrape.Followers = e.ChildText("a[href*='/orgs/" + c.Params("user") + "/followers' i] span")
 		})
 		sc.OnHTML("img[alt*='@"+c.Params("user")+"' i]", func(e *colly.HTMLElement) {
 			Scrape.AvatarUrl = e.Attr("src")

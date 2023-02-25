@@ -10,20 +10,24 @@
 
             <div class="userProfile">
                 <h1>{{.Fullname}}</h1>
-                {{ if .Fork }}
+                {{ if .Parent }}
                     <p>This repository is a fork of <a href="/{{.Parent}}">{{.Parent}}</a>.</p>
                 {{ end }}
                 {{ if .Description }}
                 <p>{{.Description}}</p>
                 {{ end }}
-                {{ if .Language}}
                     {{ if .License }}
-                        <p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🗒️ {{.Language}}</p>
+					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🌿 {{.DefaultBranch}}</p>
                     {{ else }}
-                        <p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🗒️ {{.Language}}</p>
+					<p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🌿 {{.DefaultBranch}}</p>
                     {{ end }}
-                    {{ else }}
-                {{ end }}
+					{{ if .Language }}
+					<p>🗒️ 
+					{{range .Language}}
+					{{.}}
+					{{end}}
+					</p>
+					{{end}}
             </div>
         {{end}}
             {{ if .files}}
@@ -44,7 +48,11 @@
             {{ end }}
             {{ if .readme}}
             <div class="userReadme">
-                <h3>README.md</h3>
+    		{{ if .repo }}
+        	{{ range $key, $value := .repo}}
+			<h3>{{.Readme}}</h3>
+			{{end}}
+			{{end}}
                 <div class="userReadmeText">
                     {{ unescape .readme}}
                 </div>
