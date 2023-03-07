@@ -38,7 +38,7 @@ You can find a json-list of the same in [gothub/gothub-instances](https://codebe
 ### Docker
 We recommend Docker as it is easy to update GotHub that way and it is easy to setup.
 [Packages page](https://codeberg.org/gothub/-/packages/container/gothub/latest)
-```
+```docker
 docker run -d -p 3000:3000 --name gothub codeberg.org/gothub/gothub
 ```
 
