@@ -1,11 +1,13 @@
 {{ template "header" .}}
 
 <main>
-    <h2>{{.Title}}</h2>
-    <p>Wait 5 minutes before trying again.</p>
+  <h2>{{.Title}}</h2>
+  <p>Wait 5 minutes before trying again.</p>
 
-    <h2>Info</h2>
-    <p>GotHub has implemented ratelimits in order to prevent rate-limits by GitHub. You've been hit by the rate limiter.</p>
+  <h2>Info</h2>
+  <p>
+    GotHub has implemented ratelimits in order to prevent rate-limits by GitHub.
+    You've been hit by the rate limiter.
+  </p>
 </main>
-</body>
-</html>
+{{ template "footer" .}}

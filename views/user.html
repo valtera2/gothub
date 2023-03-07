@@ -74,15 +74,19 @@
     <h2>{{.PinOrPopular}}:</h2>
     {{range .MainRepos}}
     <div class="mainRepos">
-      <h3 class="">{{.Name}}</h3>
+      <h3 class=""><a href="/{{.Name}}">{{.Name}}</a></h3>
       {{if .ForkOf}}
-      <p class="mainReposTextDim">Forked from: {{.ForkOf}}</p>
-      {{else}} {{end}}
-      {{if .Desc}}
+      <p class="mainReposTextDim">
+        Forked from: <a href="/{{.ForkOff}}">{{.ForkOf}}</a>
+      </p>
+      {{else}} {{end}} {{if .Desc}}
       <p class="">{{.Desc}}</p>
       {{else}} {{end}}
-      <p class="">{{if .Stars}}⭐ {{.Stars}}{{else}}{{end}} {{if .Forks}} 🍴 {{.Forks}} {{else}}{{end}} {{if .Lang}} 🗒️ {{.Lang}} {{else}}{{end}} </p>
-      </div>
+      <p class="">
+        {{if .Stars}}⭐ {{.Stars}}{{else}}{{end}} {{if .Forks}} 🍴 {{.Forks}}
+        {{else}}{{end}} {{if .Lang}} 🗒️ {{.Lang}} {{else}}{{end}}
+      </p>
+    </div>
     {{ end }}
   </div>
   {{ end }} {{ end }} {{ else }}
@@ -90,5 +94,4 @@
   <p>That user doesn't exist.</p>
   {{ end }}
 </main>
-</body>
-</html>
+{{ template "footer" .}}
