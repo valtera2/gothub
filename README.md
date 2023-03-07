@@ -1,6 +1,7 @@
 # GotHub
 
 Alternative front-end for GitHub written with Go. (WIP)
+
 [Matrix](https://matrix.to/#/%23gothub%3Atrygve.me?via=projectsegfau.lt&via=vern.cc&via=matrix.org&via=trygve.me)
 
 ## Features
@@ -17,17 +18,19 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 ``dev`` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Cloudflare | Country |         ISP |         Branch | 
 | -------- | ---------- | ----------- | ----- | ----- |
-| [gh.odyssey346.dev (official)](https://gh.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | master |
+| [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | master |
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | 🇺🇸 | Comcast | master |
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner | master |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | 🇩🇪 | Unesty | master |
-| [gh.phreedom.club](https://gh.phreedom.club) | No | 🇸🇨 | Flokinet | master |
-| [gh.dev.odyssey346.dev (official)](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | dev |
+| [gh.phreedom.club](https://gh.phreedom.club) | No | 🇮🇸 | Flokinet | master |
+| [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | dev |
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud | dev |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | dev |
 
 Have an instance you want on the list? Make an issue or PR!
+
+You can find a json-list of the same in [gothub/gothub-instances](https://codeberg.org/gothub/gothub-instances).
 
 [^1]: Has some modifications: https://git.vern.cc/vern/modifications/src/branch/master/gothub
 
@@ -62,6 +65,14 @@ gothub.example.com {
     reverse_proxy localhost:(the port for GotHub)
 }
 ```
+## Scraping
+Other than for the explore page, gothub uses scraping in order to retrieve the information.
+
+This makes it hard for gothub to get ratelimited.
+
+You can also set the GOTHUB_USER_AGENT envvar in order to set the user agent with which GotHub makes requests to Github.
+
+By default, we use the user agent of Chrome 110 on Windows 10.
 
 ## DMCA/Legal notice
 
