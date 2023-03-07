@@ -98,6 +98,7 @@ func Serve() {
 	app.Static("/robots.txt", "./public/robots.txt", staticConfig)
 	app.Static("/favicon.ico", "./public/assets/favicon.ico", staticConfig)
 	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
+	app.Get("/privacy", pages.HandlePrivacy)
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
