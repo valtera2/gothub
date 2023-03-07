@@ -1,9 +1,6 @@
 package serve
 
 import (
-	"bufio"
-	"bytes"
-	"context"
 	"html/template"
 	"log"
 	"os"
@@ -12,17 +9,11 @@ import (
 
 	"codeberg.org/gothub/gothub/pages"
 	"codeberg.org/gothub/gothub/utils"
-	"github.com/carlmjohnson/requests"
-
-	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cache"
 	"github.com/gofiber/fiber/v2/middleware/compress"
 	"github.com/gofiber/fiber/v2/middleware/limiter"
-	"github.com/gofiber/fiber/v2/middleware/proxy"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/template/html"
 )
@@ -31,7 +22,7 @@ func Serve() {
 	engine := html.New("./views", ".html")
 
 	engine.AddFunc(
-		// add unescape function
+		// Add unescape function. This is needed to render HTML from Markdown.
 		"unescape", func(s string) template.HTML {
 			return template.HTML(s)
 		},
@@ -41,7 +32,7 @@ func Serve() {
 		Views:   engine,
 		Prefork: false,
 		AppName: "GotHub",
-		// fucked up way to fix rate limits
+		// kind of screwed up way to fix rate limits
 		EnableTrustedProxyCheck: true,
 		TrustedProxies:          []string{"0.0.0.0/0"},
 		ProxyHeader:             fiber.HeaderXForwardedFor,
@@ -67,8 +58,6 @@ func Serve() {
 		Expiration: 5 * time.Minute,
 	}))
 
-	app.Get("/", pages.HandleIndex)
-
 	app.Use(compress.New(compress.Config{
 		Level: compress.LevelBestSpeed, // 1
 	}))
@@ -85,90 +74,44 @@ func Serve() {
 		},
 	})
 
-	app.Static("/css", "./public/css")
-	app.Static("/fonts", "./public/fonts")
-	app.Static("/robots.txt", "./public/robots.txt")
-	app.Static("/favicon.ico", "./public/assets/favicon.ico")
-	app.Static("/logo.svg", "./public/assets/logo.svg")
+	staticConfig := fiber.Static{
+		Compress: true,
+		// Cache-Control: max-age=31536000
+		MaxAge: 31536000,
+	}
+
+	// add global headers
+	app.Use(func(c *fiber.Ctx) error {
+		c.Set("X-Frame-Options", "SAMEORIGIN")
+		c.Set("X-XSS-Protection", "1; mode=block")
+		c.Set("X-Content-Type-Options", "nosniff")
+		c.Set("Referrer-Policy", "no-referrer")
+		c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
+		c.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
+
+		return c.Next()
+	})
+
+	app.Get("/", pages.HandleIndex)
+	app.Static("/css", "./public/css", staticConfig)
+	app.Static("/fonts", "./public/fonts", staticConfig)
+	app.Static("/robots.txt", "./public/robots.txt", staticConfig)
+	app.Static("/favicon.ico", "./public/assets/favicon.ico", staticConfig)
+	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", ratelimiter, pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
-		url := "https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4"
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		return nil
 	})
 	app.Get("/:user/:repo", ratelimiter, pages.HandleRepo)
-	app.Get("/file/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
-		var file string
-		url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
-		err := requests.
-			URL(url).
-			ToString(&file).
-			Fetch(context.Background())
-		if err != nil {
-			return c.Status(404).Render("error", fiber.Map{
-				"error": err,
-			})
-		}
-
-		lexer := lexers.Match(c.Params("file"))
-		if lexer == nil {
-			lexer = lexers.Fallback
-		}
-
-		formatter := htmlfmt.New(
-			htmlfmt.WithClasses(true),
-			htmlfmt.WithLineNumbers(true),
-			htmlfmt.PreventSurroundingPre(false),
-		)
-
-		buf := bytes.Buffer{}
-		writer := bufio.NewWriter(&buf)
-		style := styles.Get("native")
-
-		tokens, err := lexer.Tokenise(nil, file)
-		if err != nil {
-			return c.Status(500).Render("error", fiber.Map{
-				"error": err,
-			})
-		}
-		formatter.Format(writer, style, tokens)
-
-		cssbuf := bytes.Buffer{}
-		cssw := bufio.NewWriter(&cssbuf)
-		formatter.WriteCSS(cssw, style)
-
-		writer.Flush()
-		cssw.Flush()
-
-		return c.Render("file", fiber.Map{
-			"file":     template.HTML(buf.String()),
-			"css":      template.CSS(cssbuf.String()),
-			"fullname": c.Params("user") + "/" + c.Params("repo"),
-			"name":     c.Params("file"),
-			"branch":   c.Params("branch"),
-		})
-	})
+	app.Get("/:user/:repo/tree/:branch/+", pages.FileView)
 	app.Get("/download/:user/:repo/:branch", ratelimiter, func(c *fiber.Ctx) error {
-		url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
 	app.Get("/raw/:user/:repo/:branch/:file", ratelimiter, func(c *fiber.Ctx) error {
-		url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("file")
-		if err := proxy.Do(c, url); err != nil {
-			return err
-		}
-		// Remove Server header from response
-		c.Response().Header.Del(fiber.HeaderServer)
+		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
 		return nil
 	})
 
@@ -185,8 +128,6 @@ func Serve() {
 	val, ok := os.LookupEnv("GOTHUB_PORT")
 	if !ok {
 		val = "3000"
-	} else {
-		log.Println("Using port from env variable")
 	}
 	log.Fatal(app.Listen(":" + val))
 }

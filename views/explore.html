@@ -5,8 +5,9 @@
     <p><b>25</b> repositories shown, sorted by most stars.</p>
     {{ if .repos}}
     {{ range $key, $value := .repos}}
-    <div class="exploreIDontKnowWhatToNameThisDiv">
-        <a href="/{{.Fullname}}">{{ .Fullname }}</a>
+    <a href="{{.Fullname}}" class="exploreIDontKnowWhatToNameThisDiv">
+        <div>
+        <p>{{.Fullname}}</p>
         <p>{{.Description}}</p>
         {{ if .Language }}
             {{ if .License }}
@@ -21,7 +22,8 @@
                 <p>⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license</p>
             {{ end }}
         {{ end }}
-    </div>
+        </div>
+    </a>
     {{ end }}
     {{ else }}
     <p>There are no trending repositories at the moment.</p>

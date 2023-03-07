@@ -1,10 +1,10 @@
 package utils
 
 import (
+	"github.com/tidwall/gjson"
 	"io"
 	"net/http"
-
-	"github.com/tidwall/gjson"
+	"os"
 )
 
 func GetRequest(url string) gjson.Result {
@@ -13,8 +13,12 @@ func GetRequest(url string) gjson.Result {
 		panic(err)
 	}
 
+	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
+	if !ok {
+		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
+	}
 	r.Header.Set("Accept", "application/vnd.github.v3+json")
-	r.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36")
+	r.Header.Set("User-Agent", UserAgent)
 
 	client := &http.Client{}
 	res, err := client.Do(r)

@@ -12,23 +12,53 @@
                 <h1 class="user-profile-h1">{{.Name}}</h1>
                 {{ end }}
                 <h2>{{.Login}}</h2>
-                {{ if eq .Type "User" }}
+                {{ if eq .Type "http://schema.org/Person" }}
                 <p><b>{{.Followers}}</b> followers - <b>{{.Following}}</b> following</p>
                 {{ else }}
                 <p><b>{{.Followers}}</b> followers</p>
                 {{ end }}
+                {{ if .StatusEmoji}}
+                <p>{{.StatusEmoji}} {{.Status}}</p>
+                {{ end }}
                 {{ if .Location }}
                 <p>🌍 {{.Location}}</p>
                 {{ end }}
+				{{ if .Timezone }}
+				<p>🕑️ {{.Timezone}}</p>
+				{{ end }}
                 {{ if .Link }}
-                <p>🔗 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
+                <p>🌐 <a href="https://{{.Link}}" target="_blank">{{.Link}}</a></p>
                 {{ end }}
+				{{ if .Email }}
+				<p>✉️  {{.Email}}</p>
+				{{ end }}
+				{{ if .Social }}
+                <div class="sociallinks">
+				{{range .Social}}
+				<p>🔗 <a href="{{.}}" target="_blank">{{.}}</a></p>
+				{{ end }}
+                </div>
+				{{ end }}
+				{{ if .Organizations }}
+				<p>Organizations: 
+				{{range .Organizations}}
+				<a href="/{{.}}" target="_blank">{{.}}</a> 
+				{{ end }}
+				</p>
+				{{ end }}
+				{{ if .OrgMembers }}
+				<p>Members: 
+				{{range .OrgMembers}}
+				<a href="/{{.}}" target="_blank">@{{.}}</a> 
+				{{ end }}
+				</p>
+				{{ end }}
                 {{ if .Company }}
                 <p>🏢 {{.Company}}</p>
                 {{ end }}
-                {{ if .EwTwitter }}
-                <p>🐦 <a href="https://twitter.com/{{.EwTwitter}}" target="_blank">{{.EwTwitter}}</a></p>
-                {{ end }}
+				{{ if eq .Type "http://schema.org/Person" }}
+				<p>✏️  {{ if .Name }} {{.Name}} {{ else }} {{.Login}} {{ end }} has made {{.Contributions}}</p>
+				{{ end }}
             </div>
 
             {{ if .Bio }}
