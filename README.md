@@ -23,7 +23,7 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner | master |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | 🇩🇪 | Unesty | master |
-| [gh.phreedom.club](https://gh.phreedom.club) | No | 🇸🇨 | Flokinet | master |
+| [gh.phreedom.club](https://gh.phreedom.club) | No | 🇮🇸 | Flokinet | master |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | dev |
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud | dev |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | dev |
