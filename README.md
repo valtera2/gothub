@@ -38,7 +38,7 @@ You can find a json-list of the same in [gothub/gothub-instances](https://codebe
 ### Docker
 We recommend Docker as it is easy to update GotHub that way and it is easy to setup.
 [Packages page](https://codeberg.org/gothub/-/packages/container/gothub/latest)
-```
+```docker
 docker run -d -p 3000:3000 --name gothub codeberg.org/gothub/gothub
 ```
 
@@ -58,6 +58,17 @@ go build -o gothub
 
 If you don't want to use port 3000 for GotHub, set the GOTHUB_PORT environment variable to the port you want to use.
 
+If you want to be in the official instance list, you also need to fill these Instance Privacy environment variables:
+```
+GOTHUB_IP_LOGGED=true/false
+GOTHUB_REQUEST_URL_LOGGED=true/false
+GOTHUB_USER_AGENT_LOGGED=true/false
+GOTHUB_DIAGNOSTIC_INFO_LOGGED=true/false
+GOTHUB_INSTANCE_PRIVACY_POLICY=""
+GOTHUB_INSTANCE_COUNTRY=""
+GOTHUB_INSTANCE_PROVIDER=""
+GOTHUB_INSTANCE_CLOUDFLARE=true/false
+```
 ### Web server configuration (Caddy)
 We recommend Caddy for the web server, as it provides automatic HTTPS, HTTP/3 and is easy to setup.
 ```caddyfile
