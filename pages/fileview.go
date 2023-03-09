@@ -61,7 +61,7 @@ func FileView(c *fiber.Ctx) error {
 		"file":     template.HTML(buf.String()),
 		"css":      template.CSS(cssbuf.String()),
 		"fullname": c.Params("user") + "/" + c.Params("repo"),
-		"name":     c.Params("file"),
+		"name":     c.Params("+"),
 		"branch":   c.Params("branch"),
 	})
 }
