@@ -87,6 +87,6 @@ By default, we use the user agent of Chrome 110 on Windows 10.
 
 ## DMCA/Legal notice
 
-All content shown on a GotHub instance is from GitHub. Any issues with content shown on a GotHub instance need to be reported to GitHub, not the instance host's internet or domain provider.
+All content shown on any GotHub instances is from GitHub. Any issues with content shown on any GotHub instances need to be reported to GitHub, not the instance host's internet provider or domain provider.
 
 GitHub is a registered trademark of GitHub, Inc. GotHub is not affiliated with GitHub, Inc.
