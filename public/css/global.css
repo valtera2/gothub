@@ -283,3 +283,6 @@ a:hover {
     flex-direction: column;
   }
 }
+.cl {
+	padding-left: 8px
+}
