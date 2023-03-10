@@ -1,8 +1,9 @@
 {{template "header" .}}
 
 <main>
-  <h2>Instance Privacy</h2>
+  <h2>About this GotHub instance</h2>
   {{ if .privacyInformation}} {{ range $key, $value := .privacyInformation}}
+  <h3>Instance Privacy</h3>
   <p>
     The goal of this page is to bring transparency to the data collected by the
     instances and to encourage privacy friendly practices.
@@ -11,7 +12,7 @@
   <ul>
     <li><b>IP Address logged:</b> {{.IPAddr}}</li>
     <li><b>Request URL logged:</b> {{.ReqURL}}</li>
-    <li><b>User Agent logged:</b> {{.UserAgent}}</li>
+    <li><b>User Agent logged:</b> {{.UserAgentLogged}}</li>
     <li><b>Diagnostic Information logged:</b> {{.Diagnostics}}</li>
   </ul>
   {{ if .PrivacyPolicy }}
@@ -28,9 +29,7 @@
     >
   </p>
   <ul>
-    <li>
-      <b>Go Version</b>: Fiber {{ .FiberVersion}} running on {{ .GoVersion}}
-    </li>
+    <li><b>Go Version</b>: Fiber {{ .FiberVersion}} running on {{ .GoVersion}}</li>
     <li><b>Country:</b> {{.Country}}</li>
     <li><b>Cloudflare:</b> {{.Cloudflare}}</li>
     <li><b>ISP:</b> {{.Provider}}</li>

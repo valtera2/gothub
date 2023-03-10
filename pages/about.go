@@ -8,17 +8,18 @@ import (
 )
 
 type PrivacyInfo struct {
-	IPAddr        string
-	ReqURL        string
-	UserAgent     string
-	Diagnostics   string
-	Country       string
-	Provider      string
-	Cloudflare    string
-	PrivacyPolicy string
-	Version       string
-	GoVersion     string
-	FiberVersion  string
+	IPAddr          string
+	ReqURL          string
+	UserAgentLogged string
+	Diagnostics     string
+	Country         string
+	Provider        string
+	Cloudflare      string
+	PrivacyPolicy   string
+	Version         string
+	GoVersion       string
+	FiberVersion    string
+	UserAgent       string
 }
 
 func HandlePrivacy(c *fiber.Ctx) error {
