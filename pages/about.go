@@ -10,7 +10,7 @@ import (
 type PrivacyInfo struct {
 	IPAddr          string
 	ReqURL          string
-	UserAgentLogged string
+	UserAgent       string
 	Diagnostics     string
 	Country         string
 	Provider        string
@@ -19,7 +19,6 @@ type PrivacyInfo struct {
 	Version         string
 	GoVersion       string
 	FiberVersion    string
-	UserAgent       string
 }
 
 func HandleAbout(c *fiber.Ctx) error {
