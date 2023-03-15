@@ -102,7 +102,7 @@ func HandleUser(c *fiber.Ctx) error {
 			Scrape.Company = e.ChildText("li[itemprop*='worksFor'] span")
 			Scrape.Link = e.ChildText("li[itemprop*='url'] a")
 			e.ForEach("li[itemprop*='social']", func(i int, el *colly.HTMLElement) {
-				Scrape.Social = append(Scrape.Social, el.ChildText("a.Link--primary"))
+				Scrape.Social = append(Scrape.Social, el.ChildAttr("a.Link--primary", "href"))
 			})
 			// Followers/Following
 			Scrape.Followers = e.ChildText("a[href*='https://github.com/" + c.Params("user") + "?tab=followers' i] span")
