@@ -56,6 +56,7 @@ func FileView(c *fiber.Ctx) error {
 	writer.Flush()
 	cssw.Flush()
 	return c.Render("file", fiber.Map{
+		"title":    "File " + c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
 		"file":     template.HTML(buf.String()),
 		"css":      template.CSS(cssbuf.String()),
 		"fullname": c.Params("user") + "/" + c.Params("repo"),

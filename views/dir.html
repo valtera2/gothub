@@ -1,0 +1,44 @@
+{{ template "header" .}}
+
+<main>
+  {{ if .dir }} {{ range $key, $value := .dir}}
+  <div class="buttonParent">
+	  <a href="https://github.com/{{.Fullname}}/tree/{{.DirName}}" class="button">View on GitHub</a>
+    	<a href="/{{.Fullname}}" class="button">Back to {{.Fullname}}</a>
+  </div>
+
+  <div class="userProfile">
+	  <h1>{{.Fullname}} | {{.DirName}}</h1>
+  </div>
+  {{end}} {{ if .files}}
+  <div class="userReadme">
+    <h3>Files</h3>
+    <div class="userReadmeText">
+      <ul class="filesUList">
+        {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
+        <li class="filesList">
+			<a href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}" class="filesA">{{.Path}} (directory)</a>
+        </li>
+        {{ else }}
+        <li class="filesList">
+			<a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
+            >{{.Path}}</a
+          >
+        </li>
+        {{ end }} {{ end }}
+      </ul>
+    </div>
+  </div>
+  {{ end }} {{ if .readme}}
+  <div class="userReadme">
+    {{ if .dir }} {{ range $key, $value := .dir }}
+    <h3>{{.Readme}}</h3>
+    {{end}} {{end}}
+    <div class="userReadmeText">{{ unescape .readme}}</div>
+  </div>
+  {{ end }} {{ else }}
+  <h2>Directory not found</h2>
+  <p>That directory doesn't exist.</p>
+  {{ end }}
+</main>
+{{ template "footer" .}}

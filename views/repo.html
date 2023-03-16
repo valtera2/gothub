@@ -36,7 +36,7 @@
       <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="filesList">
-          <a href="#" class="filesA">{{.Path}} (directory)</a>
+			<a href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}" class="filesA">{{.Path}} (directory)</a>
         </li>
         {{ else }}
         <li class="filesList">
