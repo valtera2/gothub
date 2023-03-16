@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 )
 
 type Repo struct {
@@ -23,6 +24,8 @@ type Repo struct {
 	License       string
 	DefaultBranch string
 	Readme        string
+	Link          string
+	Tags          []string
 }
 
 type RepoFiles struct {
@@ -63,8 +66,12 @@ func HandleRepo(c *fiber.Ctx) error {
 		Scrape.Description = e.ChildText("p.f4")
 		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i] strong")
 		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/watchers' i] strong")
-		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/network/members' i] strong")
+		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/forks' i] strong")
+		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
+		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
+			Scrape.Tags = append(Scrape.Tags, strings.TrimPrefix(el.Attr("data-octo-dimensions"), "topic:"))
+		})
 	})
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
 		Scrape.Readme = e.ChildText("a[href*='#readme']")

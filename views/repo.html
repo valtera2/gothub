@@ -15,7 +15,10 @@
     <p>This repository is a fork of <a href="/{{.Parent}}">{{.Parent}}</a>.</p>
     {{ end }} {{ if .Description }}
     <p>{{.Description}}</p>
-    {{ end }} {{ if .License }}
+    {{ end }} {{ if .Link }} <a href="{{.Link}}">{{.Link}}</a> {{end}} {{ if
+    .Tags }}
+    <p>Tags: {{range .Tags}} {{.}} {{end}}</p>
+    {{end}} {{ if .License }}
     <p>
       ⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🌿
       {{.DefaultBranch}}
@@ -36,7 +39,11 @@
       <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="filesList">
-			<a href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}" class="filesA">{{.Path}} (directory)</a>
+          <a
+            href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
+            class="filesA"
+            >{{.Path}} (directory)</a
+          >
         </li>
         {{ else }}
         <li class="filesList">

@@ -3,12 +3,14 @@
 <main>
   {{ if .dir }} {{ range $key, $value := .dir}}
   <div class="buttonParent">
-	  <a href="https://github.com/{{.Fullname}}/tree/{{.DirName}}" class="button">View on GitHub</a>
-    	<a href="/{{.Fullname}}" class="button">Back to {{.Fullname}}</a>
+    <a href="https://github.com/{{.Fullname}}/tree/{{.DirName}}" class="button"
+      >View on GitHub</a
+    >
+    <a href="/{{.Fullname}}" class="button">Back to {{.Fullname}}</a>
   </div>
 
   <div class="userProfile">
-	  <h1>{{.Fullname}} | {{.DirName}}</h1>
+    <h1>{{.Fullname}} | {{.DirName}}</h1>
   </div>
   {{end}} {{ if .files}}
   <div class="userReadme">
@@ -17,11 +19,15 @@
       <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="filesList">
-			<a href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}" class="filesA">{{.Path}} (directory)</a>
+          <a
+            href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}"
+            class="filesA"
+            >{{.Path}} (directory)</a
+          >
         </li>
         {{ else }}
         <li class="filesList">
-			<a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
+          <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
             >{{.Path}}</a
           >
         </li>
