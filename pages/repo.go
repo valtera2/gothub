@@ -26,6 +26,7 @@ type Repo struct {
 	Readme        string
 	Link          string
 	Tags          []string
+	Branch        []string
 }
 
 type RepoFiles struct {
@@ -39,8 +40,11 @@ type RepoFiles struct {
 func HandleRepo(c *fiber.Ctx) error {
 	var repoArray []Repo
 	var repoFilesArray []RepoFiles
-
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo"))
+	branchExists := ""
+	if strings.Count(c.Params("branch"), "")-1 > 0 {
+		branchExists = "/tree/" + c.Params("branch")
+	}
+	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + branchExists)
 	if statusErr != nil {
 		log.Println(statusErr)
 	}
@@ -48,7 +52,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
-			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
+			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + branchExists + " not found",
 		})
 	}
 
@@ -105,7 +109,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		})
 	})
 
-	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/")
+	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + branchExists)
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)
 
@@ -124,7 +128,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
 
 	return c.Render("repo", fiber.Map{
-		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo"),
+		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo") + branchExists,
 		"repo":   repoArray,
 		"files":  repoFilesArray,
 		"readme": string(readmeOutput),
