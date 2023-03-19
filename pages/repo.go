@@ -44,7 +44,8 @@ func HandleRepo(c *fiber.Ctx) error {
 	if strings.Count(c.Params("branch"), "")-1 > 0 {
 		branchExists = "/tree/" + c.Params("branch")
 	}
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + branchExists)
+	repoUrl := strings.TrimSuffix(c.Params("repo"), ".git")
+	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
 	if statusErr != nil {
 		log.Println(statusErr)
 	}
@@ -52,7 +53,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
-			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + branchExists + " not found",
+			"error": "Repository " + c.Params("user") + "/" + repoUrl + branchExists + " not found",
 		})
 	}
 
@@ -66,11 +67,11 @@ func HandleRepo(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	sc.OnHTML("div.Layout-sidebar", func(e *colly.HTMLElement) {
-		Scrape.Fullname = c.Params("user") + "/" + c.Params("repo")
+		Scrape.Fullname = c.Params("user") + "/" + repoUrl
 		Scrape.Description = e.ChildText("p.f4")
-		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i] strong")
-		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/watchers' i] strong")
-		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/forks' i] strong")
+		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
+		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
+		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/forks' i] strong")
 		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
 		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
@@ -108,15 +109,14 @@ func HandleRepo(c *fiber.Ctx) error {
 			})
 		})
 	})
-
-	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + branchExists)
+	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)
 
 	// README
 	var readmee string
 	err := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + Scrape.DefaultBranch + "/" + Scrape.Readme).
+		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + repoUrl + "/" + Scrape.DefaultBranch + "/" + Scrape.Readme).
 		ToString(&readmee).
 		Fetch(context.Background())
 	if err != nil {
@@ -128,7 +128,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
 
 	return c.Render("repo", fiber.Map{
-		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo") + branchExists,
+		"title":  "Repository " + c.Params("user") + "/" + repoUrl + branchExists,
 		"repo":   repoArray,
 		"files":  repoFilesArray,
 		"readme": string(readmeOutput),
