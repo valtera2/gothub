@@ -1,13 +1,23 @@
 version: "3"
 services:
+
   gothub:
     image: codeberg.org/gothub/gothub:latest
     # image: codeberg.org/gothub/gothub:dev    # Dev branch
     restart: unless-stopped
     ports:
       - "3000:3000"
+    user: 65534:65534 # equivalent to the nobody user
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     healthcheck:
       test: wget -nv --tries=1 --spider http://127.0.0.1:3000/api/v1/version || exit 1
       interval: 30s
       timeout: 5s
       retries: 2
+
+networks:
+  gothub:
