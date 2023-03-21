@@ -3,10 +3,10 @@
 <main>
   {{ if .dir }} {{ range $key, $value := .dir}}
   <div class="buttonParent">
-    <a href="https://github.com/{{.Fullname}}/tree/{{.DirName}}" class="button"
+	  <a href="https://github.com/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}" class="button"
       >View on GitHub</a
     >
-    <a href="/{{.Fullname}}/tree/{{.Branch}}" class="button"
+	<a href="/{{.Fullname}}/tree/{{.Branch}}/{{.Branch}}" class="button"
       >Back to {{.Fullname}}</a
     >
   </div>
