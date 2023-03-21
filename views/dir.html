@@ -21,14 +21,16 @@
       <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="filesList">
+          📁
           <a
             href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}"
             class="filesA"
-            >{{.Path}} (directory)</a
+            >{{.Path}}</a
           >
         </li>
         {{ else }}
         <li class="filesList">
+          🗒️
           <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
             >{{.Path}}</a
           >

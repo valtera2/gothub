@@ -67,14 +67,16 @@ func DirView(c *fiber.Ctx) error {
 			} else {
 				FileType = "file"
 			}
-			dirFilesArray = append(dirFilesArray, DirFiles{
-				Name:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-				Path:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-				Type:     FileType,
-				Fullname: Scrape.Fullname,
-				DirName:  Scrape.DirName,
-				Branch:   Scrape.Branch,
-			})
+			if el.ChildText("div.flex-auto span.d-block a.js-navigation-open") != "" {
+				dirFilesArray = append(dirFilesArray, DirFiles{
+					Name:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+					Path:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+					Type:     FileType,
+					Fullname: Scrape.Fullname,
+					DirName:  Scrape.DirName,
+					Branch:   Scrape.Branch,
+				})
+			}
 		})
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
