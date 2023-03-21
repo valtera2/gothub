@@ -57,7 +57,7 @@ func DirView(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
-		Scrape.Readme = e.ChildText("a[href*='#readme']")
+		Scrape.Readme = e.ChildText("a[href='#readme']")
 	})
 	sc.OnHTML("div.js-details-container div.Details-content--hidden-not-important", func(e *colly.HTMLElement) {
 		e.ForEach("div.js-navigation-item", func(i int, el *colly.HTMLElement) {

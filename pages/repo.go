@@ -79,7 +79,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		})
 	})
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
-		Scrape.Readme = e.ChildText("a[href*='#readme']")
+		Scrape.Readme = e.ChildText("a[href='#readme']")
 	})
 	sc.OnHTML("div.BorderGrid-cell ul.list-style-none", func(e *colly.HTMLElement) {
 		e.ForEach("li.d-inline .d-inline-flex", func(i int, el *colly.HTMLElement) {
