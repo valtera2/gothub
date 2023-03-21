@@ -35,6 +35,9 @@ type RepoFiles struct {
 	Type          string
 	Fullname      string
 	DefaultBranch string
+	CommitDesc    string
+	CommitHash    string
+	CommitDate    string
 }
 
 func HandleRepo(c *fiber.Ctx) error {
@@ -106,6 +109,9 @@ func HandleRepo(c *fiber.Ctx) error {
 				Type:          FileType,
 				Fullname:      Scrape.Fullname,
 				DefaultBranch: Scrape.DefaultBranch,
+				CommitDesc:    el.ChildText("div[role*='gridcell'] span.markdown-title"),
+				CommitHash:    strings.TrimPrefix(el.ChildAttr("div[role*='gridcell'] span.markdown-title a", "href"), "/"+strings.ToLower(c.Params("user"))+"/"+strings.ToLower(repoUrl)+"/commit/"),
+				CommitDate:    el.ChildText("div[role*='gridcell'] relative-time"),
 			})
 		})
 	})
