@@ -18,12 +18,14 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 ``dev`` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Cloudflare | Country |         ISP |         Branch | 
 | -------- | ---------- | ----------- | ----- | ----- |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) (official) | No | 🇱🇺/🇮🇳/🇺🇸 (GeoDNS) | BuyVM/Bharti Airtel/Digital Ocean | master |
 | [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | master |
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | 🇺🇸 | Comcast | master |
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | 🇺🇸  | Hetzner | master |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | 🇩🇪 | Unesty | master |
 | [gh.phreedom.club](https://gh.phreedom.club) | No | 🇮🇸 | Flokinet | master |
+| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) (official) | No | 🇱🇺 | BuyVM | dev |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | dev |
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud | dev |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | dev |
