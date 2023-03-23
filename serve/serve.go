@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"os"
+	"regexp"
 	"runtime"
 	"time"
 
@@ -42,9 +43,10 @@ func Serve() {
 			if e, ok := err.(*fiber.Error); ok {
 				code = e.Code
 			}
-
+			_, link := regexp.MatchString(`\/.*\ `, err.Error())
 			err = ctx.Status(code).Render("error", fiber.Map{
 				"error": err,
+				"link":  link,
 			})
 			if err != nil {
 				return ctx.Status(fiber.StatusInternalServerError).SendString("Internal Server Error")

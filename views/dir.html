@@ -3,10 +3,10 @@
 <main>
   {{ if .dir }} {{ range $key, $value := .dir}}
   <div class="buttonParent">
-    <a href="https://github.com/{{.Fullname}}/tree/{{.DirName}}" class="button"
+	  <a rel="noreferrer" href="https://github.com/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}" class="button"
       >View on GitHub</a
     >
-    <a href="/{{.Fullname}}/tree/{{.Branch}}" class="button"
+	<a href="/{{.Fullname}}/tree/{{.Branch}}/{{.Branch}}" class="button"
       >Back to {{.Fullname}}</a
     >
   </div>
@@ -21,14 +21,16 @@
       <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="filesList">
+          📁
           <a
             href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}"
             class="filesA"
-            >{{.Path}} (directory)</a
+            >{{.Path}}</a
           >
         </li>
         {{ else }}
         <li class="filesList">
+          🗒️
           <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
             >{{.Path}}</a
           >
