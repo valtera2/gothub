@@ -6,7 +6,9 @@
     <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="button"
       >Download (zip)</a
     >
-    <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button">View on GitHub</a>
+    <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button"
+      >View on GitHub</a
+    >
   </div>
 
   <div class="userProfile">
@@ -36,25 +38,48 @@
   <div class="userReadme">
     <h3>Files</h3>
     <div class="userReadmeText">
-      <ul class="filesUList">
+      <table style="width: 100%">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
-        <li class="filesList">
-          📁
-          <a
-            href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
-            class="filesA"
-            >{{.Path}}</a
-          >
-        </li>
+        <tr>
+          <td>
+            📁
+            <a
+              href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
+              class="filesA"
+              >{{.Path}}</a
+            >
+          </td>
+          <td>
+            <a
+              href="/{{.Fullname}}/commit/{{.CommitHash}}"
+              title="{{.CommitDescFull}}"
+              >{{.CommitDesc}}</a
+            >
+          </td>
+        </tr>
         {{ else }}
-        <li class="filesList">
-          🗒️
-          <a href="/{{.Fullname}}/blob/{{.DefaultBranch}}/{{.Path}}"
-            >{{.Path}}</a
-          >
-        </li>
-        {{ end }} {{ end }}
-      </ul>
+        <tr>
+          <td>
+            🗒️
+            <a href="/{{.Fullname}}/blob/{{.DefaultBranch}}/{{.Path}}"
+              >{{.Path}}</a
+            >
+          </td>
+          <td>
+            <a
+              href="/{{.Fullname}}/commit/{{.CommitHash}}"
+              title="{{.CommitDescFull}}"
+              >{{.CommitDesc}}</a
+            >
+          </td>
+          <td>
+            <a href="/raw/{{.Fullname}}/{{.DefaultBranch}}/{{.Path}}">Raw</a>
+          </td>
+          <td></td>
+        </tr>
+
+        {{ end }}{{ end }}
+      </table>
     </div>
   </div>
   {{ end }} {{ if .readme}}

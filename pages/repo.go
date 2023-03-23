@@ -40,14 +40,15 @@ type Repo struct {
 }
 
 type RepoFiles struct {
-	Name          string
-	Path          string
-	Type          string
-	Fullname      string
-	DefaultBranch string
-	CommitDesc    string
-	CommitHash    string
-	CommitDate    string
+	Name           string
+	Path           string
+	Type           string
+	Fullname       string
+	DefaultBranch  string
+	CommitDesc     string
+	CommitDescFull string
+	CommitHash     string
+	CommitDate     string
 }
 
 func HandleRepo(c *fiber.Ctx) error {
@@ -114,14 +115,15 @@ func HandleRepo(c *fiber.Ctx) error {
 				FileType = "file"
 			}
 			repoFilesArray = append(repoFilesArray, RepoFiles{
-				Name:          el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-				Path:          el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-				Type:          FileType,
-				Fullname:      Scrape.Fullname,
-				DefaultBranch: Scrape.DefaultBranch,
-				CommitDesc:    el.ChildText("div[role*='gridcell'] span.markdown-title"),
-				CommitHash:    strings.TrimPrefix(el.ChildAttr("div[role*='gridcell'] span.markdown-title a", "href"), "/"+strings.ToLower(c.Params("user"))+"/"+strings.ToLower(repoUrl)+"/commit/"),
-				CommitDate:    el.ChildText("div[role*='gridcell'] relative-time"),
+				Name:           el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Path:           el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Type:           FileType,
+				Fullname:       Scrape.Fullname,
+				DefaultBranch:  Scrape.DefaultBranch,
+				CommitDesc:     el.ChildText("div[role*='gridcell'] span.markdown-title"),
+				CommitDescFull: el.ChildAttr("div[role*='gridcell'] span.markdown-title a", "title"),
+				CommitHash:     strings.TrimPrefix(el.ChildAttr("div[role*='gridcell'] span.markdown-title a", "href"), "/"+strings.ToLower(c.Params("user"))+"/"+strings.ToLower(repoUrl)+"/commit/"),
+				CommitDate:     el.ChildText("div[role*='gridcell'] relative-time"),
 			})
 		})
 	})
