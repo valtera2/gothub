@@ -12,6 +12,8 @@ RUN GOOS=linux GOARCH=$TARGETARCH go build -o /src/gothub
 FROM scratch as bin
 
 WORKDIR /app
+COPY --from=build /usr/share/ca-certificates /usr/share/ca-certificates
+COPY --from=build /etc/ssl/certs /etc/ssl/certs
 COPY --from=build /src/gothub .
 COPY --from=build /src/views ./views
 COPY --from=build /src/public ./public
