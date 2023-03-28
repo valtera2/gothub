@@ -109,7 +109,7 @@ func Serve(port string) {
 		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		return nil
 	})
-	app.Get("/:user/:repo", ratelimiter, func(c *fiber.Ctx) error {
+	app.Get("/:user/:repo", func(c *fiber.Ctx) error {
 		u, err := url.Parse(c.Request().URI().String())
 		if err != nil {
 			return err
