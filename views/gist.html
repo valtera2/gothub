@@ -41,10 +41,10 @@
             {{ if .readme}}
             <div class="userReadme">
                 {{ if .repo }}
-                {{ range $key, $value := .repo}}
+                        {{ range $key, $value := .repo}}
                         <h3>{{.Readme}}</h3>
                         {{end}}
-                        {{end}}
+                {{end}}
                 <div class="userReadmeText">
                     {{ unescape .readme}}
                 </div>
