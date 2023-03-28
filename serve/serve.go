@@ -3,6 +3,7 @@ package serve
 import (
 	"html/template"
 	"log"
+	"net/url"
 	"os"
 	"regexp"
 	"runtime"
@@ -108,7 +109,19 @@ func Serve(port string) {
 		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		return nil
 	})
-	app.Get("/:user/:repo", pages.HandleRepo)
+	app.Get("/:user/:repo", ratelimiter, func(c *fiber.Ctx) error {
+		u, err := url.Parse(c.Request().URI().String())
+		if err != nil {
+			return err
+		}
+		params, _ := url.ParseQuery(u.RawQuery)
+		typ := params.Get("type")
+
+		if typ == "gist" {
+			return pages.HandleGist(c)
+		}
+		return pages.HandleRepo(c)
+	})
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
