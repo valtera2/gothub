@@ -18,9 +18,6 @@
     <p>{{.Description}}</p>
     {{ end }}
     <p>⭐ {{.Stars}} 🍴 {{.Forks}}</p>
-    {{ if .Language }}
-    <p>🗒️ {{range .Language}} {{.}} {{end}}</p>
-    {{end}}
   </div>
   {{end}} {{ if .files}}
   <div class="userReadme">
