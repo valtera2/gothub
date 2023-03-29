@@ -1,29 +1,37 @@
 package pages
 
 import (
+	"bufio"
+	"bytes"
+	"context"
+	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/alecthomas/chroma/v2/lexers"
+	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/carlmjohnson/requests"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
+	"html/template"
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
+	"strings"
 )
 
 type Gist struct {
-	Fullname      string
-	Refname       string
-	Description   string
-	DownloadLink  string
-	Parent        string
-	Stars         string
-	Forks         string
-	Language      []string
-	License       string
-	DefaultBranch string
-	Readme        string
+	Fullname     string
+	Refname      string
+	Description  string
+	DownloadLink string
+	Parent       string
+	Stars        string
+	Forks        string
 }
 
 type GistFiles struct {
 	Name string
+	File template.HTML
+	Css  template.CSS
 }
 
 func HandleGist(c *fiber.Ctx) error {
@@ -71,9 +79,49 @@ func HandleGist(c *fiber.Ctx) error {
 	})
 
 	sc.OnHTML("div.repository-content.gist-content", func(e *colly.HTMLElement) {
-		e.ForEach("strong.user-select-contain.gist-blob-name.css-truncate-target", func(i int, el *colly.HTMLElement) {
+		e.ForEach("div.file-header", func(i int, el *colly.HTMLElement) {
+			var file string
+			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.btn-sm", "href")
+			err := requests.
+				URL(url).
+				ToString(&file).
+				Fetch(context.Background())
+			if err != nil {
+				log.Println(err)
+			}
+
+			lexer := lexers.Match(el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"))
+			if lexer == nil {
+				lexer = lexers.Fallback
+			}
+			formatter := htmlfmt.New(
+				htmlfmt.WithClasses(true),
+				htmlfmt.ClassPrefix(strings.TrimPrefix(filepath.Ext(el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target")), ".")),
+				htmlfmt.WithLineNumbers(true),
+				htmlfmt.PreventSurroundingPre(false),
+			)
+			buf := bytes.Buffer{}
+			writer := bufio.NewWriter(&buf)
+			style := styles.Get("native")
+
+			tokens, err := lexer.Tokenise(nil, file)
+			if err != nil {
+				log.Println(err)
+			}
+			formatter.Format(writer, style, tokens)
+			cssbuf := bytes.Buffer{}
+			cssw := bufio.NewWriter(&cssbuf)
+			formatter.WriteCSS(cssw, style)
+			cssw.Flush()
+			writer.Flush()
+
+			fileFmt := template.HTML(buf.String())
+			cssFmt := template.CSS(cssbuf.String())
+
 			gistFilesArray = append(gistFilesArray, GistFiles{
-				Name: el.Text,
+				Name: el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"),
+				File: fileFmt,
+				Css:  cssFmt,
 			})
 		})
 	})
