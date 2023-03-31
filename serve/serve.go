@@ -3,7 +3,6 @@ package serve
 import (
 	"html/template"
 	"log"
-	"net/url"
 	"os"
 	"regexp"
 	"runtime"
@@ -110,14 +109,7 @@ func Serve(port string) {
 		return nil
 	})
 	app.Get("/:user/:repo", func(c *fiber.Ctx) error {
-		u, err := url.Parse(c.Request().URI().String())
-		if err != nil {
-			return err
-		}
-		params, _ := url.ParseQuery(u.RawQuery)
-		typ := params.Get("type")
-
-		if typ == "gist" {
+		if c.Query("type") == "gist" {
 			return pages.HandleGist(c)
 		}
 		return pages.HandleRepo(c)
