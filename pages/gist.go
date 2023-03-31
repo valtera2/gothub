@@ -22,7 +22,7 @@ type Gist struct {
 	Fullname     string
 	Refname      string
 	Description  string
-	DownloadLink string
+	Revision     string
 	Parent       string
 	Stars        string
 	Forks        string
@@ -63,7 +63,8 @@ func HandleGist(c *fiber.Ctx) error {
 	sc.OnHTML("div.gisthead", func(e *colly.HTMLElement) {
 		Scrape.Refname = c.Params("user") + "/" + c.Params("repo")
 		Scrape.Fullname = c.Params("user") + "/" + e.ChildText("a[href='/"+c.Params("user")+"/"+c.Params("repo")+"' i]")
-		Scrape.DownloadLink = e.ChildAttr("a[href$='.zip']", "href")
+		dl := e.ChildAttr("a[href$='.zip']", "href")
+		Scrape.Revision = dl[strings.LastIndex(dl,"/")+1 : len(dl)-len(".zip")]
 		Scrape.Stars = e.ChildText("ul li a:first")
 		Scrape.Stars = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i]")
 		Scrape.Parent = e.ChildText("span.note a")

@@ -118,7 +118,15 @@ func Serve(port string) {
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
 	app.Get("/download/:user/:repo/:branch", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
+		var baseURL string
+		if c.Query("type") == "gist" {
+			baseURL = "https://gist.github.com/"
+		} else {
+			baseURL = "https://github.com/"
+		}
+
+		url := baseURL + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
+		utils.ProxyRequest(c, url)
 		return nil
 	})
 	app.Get("/raw/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
