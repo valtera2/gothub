@@ -32,7 +32,7 @@ type Vars struct {
 }
 
 func setup() {
-	fmt.Println("GotHub setup wizard - v1.0.0")
+	fmt.Println("GotHub setup wizard")
 	fmt.Println("This wizard will help you setup your GotHub instance.")
 
 	// Docker check
