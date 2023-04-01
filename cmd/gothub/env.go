@@ -12,7 +12,7 @@ import (
 var envCmd = &cobra.Command{
 	Use:   "env",
 	Short: "Get environment variable status",
-	Long:  `gothub env will show you the status of all environment variables that are used by GotHub.`,
+	Long:  `This command will show you the status of all environment variables that are used by GotHub.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		env()
 	},

@@ -10,7 +10,7 @@ import (
 var setupCmd = &cobra.Command{
 	Use:   "setup",
 	Short: "Interactive GotHub instance setup wizard",
-	Long:  `gothub setup allows you to setup your GotHub instance in an interactive way. It will ask you a few questions and then set environment variables for you.`,
+	Long:  `This command allows you to setup your GotHub instance in an interactive way. It will ask you a few questions and then set environment variables for you.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		setup()
 	},
