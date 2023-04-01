@@ -37,6 +37,7 @@ require (
 	github.com/honmaple/org-golang v0.0.0-20230228095001-29f0e7ec1f5f // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/jawher/mow.cli v1.2.0 // indirect
+	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/kennygrant/sanitize v1.2.4 // indirect
 	github.com/klauspost/compress v1.15.14 // indirect
 	github.com/m4tty/cajun v0.0.0-20150303030909-35de273cc87b // indirect

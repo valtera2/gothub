@@ -17,6 +17,8 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/limiter"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/template/html"
+
+	_ "github.com/joho/godotenv/autoload"
 )
 
 func Serve() {
