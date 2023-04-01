@@ -3,7 +3,7 @@
 <main>
   {{ if .gist }} {{ range $key, $value := .gist}}
   <div class="buttonParent">
-    <a href="/download/{{.Refname}}/{{.Revision}}?type=gist" class="button"
+    <a href="/download/gist/{{.Refname}}/{{$value.Revision}}" class="button"
       >Download (zip)</a
     >
     <a href="https://gist.github.com/{{.Refname}}" class="button"

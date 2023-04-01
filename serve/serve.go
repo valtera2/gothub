@@ -108,27 +108,20 @@ func Serve(port string) {
 		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		return nil
 	})
-	app.Get("/:user/:repo", func(c *fiber.Ctx) error {
-		if c.Query("type") == "gist" {
-			return pages.HandleGist(c)
-		}
-		return pages.HandleRepo(c)
-	})
+	app.Get("/:user/:repo", pages.HandleRepo)
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
 	app.Get("/download/:user/:repo/:branch", func(c *fiber.Ctx) error {
-		var baseURL string
-		if c.Query("type") == "gist" {
-			baseURL = "https://gist.github.com/"
-		} else {
-			baseURL = "https://github.com/"
-		}
-
-		url := baseURL + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip"
-		utils.ProxyRequest(c, url)
+		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
+	app.Get("/gist/:user/:gistID", pages.HandleGist)
+	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
+		utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+		return nil
+	})
+
 	app.Get("/raw/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
 		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
 		return nil

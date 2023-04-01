@@ -38,7 +38,7 @@ func HandleGist(c *fiber.Ctx) error {
 	var gistArray []Gist
 	var gistFilesArray []GistFiles
 
-	resp, statusErr := http.Get("https://gists.github.com/" + c.Params("user") + "/" + c.Params("repo"))
+	resp, statusErr := http.Get("https://gists.github.com/" + c.Params("user") + "/" + c.Params("gistID"))
 	if statusErr != nil {
 		log.Println(statusErr)
 	}
@@ -46,7 +46,7 @@ func HandleGist(c *fiber.Ctx) error {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
-			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
+			"error": "Gist repository " + c.Params("user") + "/" + c.Params("gistID") + " not found",
 		})
 	}
 
@@ -61,17 +61,16 @@ func HandleGist(c *fiber.Ctx) error {
 	sc := colly.NewCollector(colly.AllowedDomains("gist.github.com"), colly.UserAgent(UserAgent))
 
 	sc.OnHTML("div.gisthead", func(e *colly.HTMLElement) {
-		Scrape.Refname = c.Params("user") + "/" + c.Params("repo")
-		Scrape.Fullname = c.Params("user") + "/" + e.ChildText("a[href='/"+c.Params("user")+"/"+c.Params("repo")+"' i]")
+		Scrape.Refname = c.Params("user") + "/" + c.Params("gistID")
+		Scrape.Fullname = c.Params("user") + "/" + e.ChildText("a[href='/"+c.Params("user")+"/"+c.Params("gistID")+"' i]")
 		dl := e.ChildAttr("a[href$='.zip']", "href")
 		Scrape.Revision = dl[strings.LastIndex(dl,"/")+1 : len(dl)-len(".zip")]
-		Scrape.Stars = e.ChildText("ul li a:first")
-		Scrape.Stars = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i]")
+		Scrape.Stars = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("gistID") + "/stargazers' i]")
 		Scrape.Parent = e.ChildText("span.note a")
 		Scrape.Forks = e.ChildText("li span.social-count")
 		// I need a better way to do this
 		if Scrape.Forks == "" {
-			Scrape.Forks = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/forks' i]")
+			Scrape.Forks = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("gistID") + "/forks' i]")
 		}
 	})
 
@@ -127,12 +126,12 @@ func HandleGist(c *fiber.Ctx) error {
 		})
 	})
 
-	sc.Visit("https://gist.github.com/" + c.Params("user") + "/" + c.Params("repo") + "/")
+	sc.Visit("https://gist.github.com/" + c.Params("user") + "/" + c.Params("gistID") + "/")
 	// Add scrape-based info to gistArray
 	gistArray = append(gistArray, Scrape)
 
 	return c.Render("gist", fiber.Map{
-		"title": "Repository " + c.Params("user") + "/" + c.Params("repo"),
+		"title": "Repository " + c.Params("user") + "/" + c.Params("gistID"),
 		"gist":  gistArray,
 		"files": gistFilesArray,
 	})
