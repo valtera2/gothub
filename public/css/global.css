@@ -154,7 +154,7 @@ a:hover {
 .mainRepos {
   background-color: var(--background);
   padding: 8px;
-  border-radius: 4x;
+  border-radius: 4px;
   margin: 8px;
 }
 
