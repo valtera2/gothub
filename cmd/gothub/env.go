@@ -24,7 +24,11 @@ func init() {
 
 func env() {
 	// Docker check
-	fmt.Println("Docker: " + os.Getenv("DOCKER"))
+	if os.Getenv("DOCKER") == "true" {
+		fmt.Println("Docker: true")
+	} else {
+		fmt.Println("Docker: false")
+	}
 	// IP logging
 	fmt.Println("IP logging: " + os.Getenv("GOTHUB_IP_LOGGED"))
 	// URL request logging
