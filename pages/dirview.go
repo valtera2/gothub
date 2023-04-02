@@ -2,14 +2,19 @@ package pages
 
 import (
 	"bytes"
-	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+
+	"codeberg.org/gothub/gothub/utils"
 	"github.com/bytesparadise/libasciidoc"
 	"github.com/bytesparadise/libasciidoc/pkg/configuration"
 	"github.com/carlmjohnson/requests"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	"github.com/hhatto/gorst"
+	rst "github.com/hhatto/gorst"
 	"github.com/honmaple/org-golang"
 	"github.com/m4tty/cajun"
 	"github.com/sirupsen/logrus"
@@ -17,10 +22,6 @@ import (
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer/html"
-	"log"
-	"net/http"
-	"os"
-	"strings"
 )
 
 type Dir struct {
@@ -145,7 +146,12 @@ func DirView(c *fiber.Ctx) error {
 		libasciidoc.Convert(readmeReader, readmeWriter, adocconfig)
 		mightBeUnsafe = []byte(readmeWriter.String())
 	} else {
-		readme := "<pre>\n" + readmee + "\n</pre>"
+		var readme string
+		if Scrape.Readme == "" {
+			readme = ""
+		} else {
+			readme = "<pre>\n" + readmee + "\n</pre>"
+		}
 		mightBeUnsafe = []byte(readme)
 	}
 	// Trust Nobody
