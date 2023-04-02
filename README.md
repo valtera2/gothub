@@ -30,7 +30,6 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | 🇫🇷 | OVHcloud (Trolling Solutions) | dev |
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | 🇨🇦 | OVHcloud | dev |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | 🇩🇪 | OVHcloud | dev |
-| [gh.777.tf](https://gh.777.tf) | No | 🇫🇮 | Own ISP | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
