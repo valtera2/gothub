@@ -21,7 +21,7 @@ import (
 	_ "github.com/joho/godotenv/autoload"
 )
 
-func Serve() {
+func Serve(port string) {
 	engine := html.New("./views", ".html")
 
 	engine.AddFunc(
@@ -134,6 +134,9 @@ func Serve() {
 	val, ok := os.LookupEnv("GOTHUB_PORT")
 	if !ok {
 		val = "3000"
+	}
+	if port != "" {
+		val = port
 	}
 	log.Fatal(app.Listen(":" + val))
 }
