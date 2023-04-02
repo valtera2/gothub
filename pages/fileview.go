@@ -4,12 +4,13 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"html/template"
+
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
 	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
-	"html/template"
 )
 
 // FileView is the file view page
@@ -56,7 +57,7 @@ func FileView(c *fiber.Ctx) error {
 	writer.Flush()
 	cssw.Flush()
 	return c.Render("file", fiber.Map{
-		"title":    "File " + c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"title":    c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
 		"file":     template.HTML(buf.String()),
 		"css":      template.CSS(cssbuf.String()),
 		"fullname": c.Params("user") + "/" + c.Params("repo"),

@@ -89,6 +89,10 @@ You can also set the GOTHUB_USER_AGENT envvar in order to set the user agent wit
 
 By default, we use the user agent of Chrome 110 on Windows 10.
 
+## Funding
+
+Our domain [gothub.app](https://gothub.app) is funded by the [Project Segfault](https://projectsegfau.lt) team, which is our only expense other than blood, sweat and tears. So, if you'd like to donate to GotHub, you can donate it to your favourite instance host or [Project Segfault](https://projectsegfau.lt/donate).
+
 ## DMCA/Legal notice
 
 All content shown on a GotHub instance is from GitHub. Any issues with content shown on a GotHub instance need to be reported to GitHub, not the instance host's internet or domain provider.
