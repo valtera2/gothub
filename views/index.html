@@ -2,6 +2,11 @@
 
 <main>
   <h2>GotHub is an alternative front-end for GitHub.</h2>
+  {{ if not .setupstatus }}
+    <div class="setup-notice">
+        <b>GotHub is not set up!</b> Please look at <a href="https://codeberg.org/gothub/gothub/issues/92">this issue</a> to see how to set up GotHub, or set the GOTHUB_SETUP_COMPLETE environment variable to true to suppress this message. If you are a user of this instance, please contact the instance maintainer.
+    </div>
+  {{ end}}
   <h3>Features</h3>
   <ul>
     <li>Lightweight - for both you and the instance host</li>

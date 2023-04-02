@@ -6,6 +6,7 @@
   --secondary-background: #353535;
   --background-darker: #151515;
   --accent: #00b7c3;
+  --yellow: #8B8000;
   color-scheme: dark;
 }
 
@@ -88,6 +89,24 @@ a {
 
 a:hover {
   color: var(--accent);
+}
+
+.setup-notice {
+  background-color: var(--yellow);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  color: var(--text);
+}
+
+.setup-notice > a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.setup-notice > a:hover {
+  color: var(--text);
+  opacity: 1;
 }
 
 /* URI: /explore */
@@ -254,6 +273,7 @@ a:hover {
     --secondary-background: #f5f5f5;
     --background-darker: #dddddd;
     --accent: #005ec3;
+    --yellow: #f5f5a5;
     color-scheme: light;
   }
   a {

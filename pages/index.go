@@ -1,6 +1,7 @@
 package pages
 
 import (
+	"os"
 	"runtime"
 
 	"codeberg.org/gothub/gothub/utils"
@@ -13,5 +14,6 @@ func HandleIndex(c *fiber.Ctx) error {
 		"version":      utils.Version(),
 		"fiberversion": fiber.Version,
 		"goversion":    runtime.Version(),
+		"setupstatus":  os.Getenv("GOTHUB_SETUP_COMPLETE"),
 	})
 }
