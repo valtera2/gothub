@@ -9,7 +9,7 @@ Alternative front-end for GitHub written with Go. (WIP)
 ## Features
 - Lightweight - for both you and the instance host
 - No JavaScript - pure HTML and CSS goodness
-- No requests made to Micro$oft - they won't even know you made a request!
+- No requests made to GitHub from the client side - they won't even know you made a request!
 - Open source - for peer review & trustworthiness
 - Save bandwidth - no JavaScript/tracking bloat loaded!
 
