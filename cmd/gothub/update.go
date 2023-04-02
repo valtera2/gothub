@@ -2,6 +2,7 @@ package gothub
 
 import (
 	"bytes"
+	"fmt"
 
 	"github.com/spf13/cobra"
 
@@ -25,7 +26,7 @@ func init() {
 
 func update() {
 	if os.Getenv("DOCKER") == "true" {
-		println("The GotHub update command does not work on Docker. Please re-create the container with a new image instead.")
+		fmt.Println("The GotHub update command does not work on Docker. Please re-create the container with a new image instead.")
 		os.Exit(1)
 	}
 	gitPull := exec.Command("git", "pull")
@@ -33,29 +34,29 @@ func update() {
 	gitPull.Stdout = &out
 	err := gitPull.Run()
 	if out.String() == "Already up to date.\r" {
-		println("GotHub is already up to date.")
+		fmt.Println("GotHub is already up to date.")
 		os.Exit(0)
 	}
 	if err != nil {
-		println("Couldn't run Git pull. Are you using Git?", err)
+		fmt.Println("Couldn't run Git pull. Are you using Git?", err)
 		os.Exit(1)
 	}
 	if runtime.GOOS == "windows" {
 		err := exec.Command("go", "build", "-o", "gothub.exe").Run()
 		if err != nil {
-			println("Couldn't build GotHub.", err)
+			fmt.Println("Couldn't build GotHub.", err)
 			os.Exit(1)
 		} else {
-			println("GotHub updated successfully.")
+			fmt.Println("GotHub updated successfully.")
 			os.Exit(0)
 		}
 	} else {
 		err := exec.Command("go", "build").Run()
 		if err != nil {
-			println("Couldn't build GotHub.", err)
+			fmt.Println("Couldn't build GotHub.", err)
 			os.Exit(1)
 		} else {
-			println("GotHub updated successfully.")
+			fmt.Println("GotHub updated successfully.")
 			os.Exit(0)
 		}
 	}

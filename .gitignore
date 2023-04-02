@@ -28,3 +28,6 @@ tmp/
 
 # Fiber compressed files
 *.fiber.gz
+
+# Env files
+*.env
