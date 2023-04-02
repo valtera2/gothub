@@ -1,11 +1,5 @@
 /* god bless you */
 
-@font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Regular.ttf");
-  font-display: swap;
-}
-
 :root {
   --text: #fff;
   --background: #252525;
@@ -16,7 +10,7 @@
 }
 
 body {
-  font-family: "Lato", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
   color: #fff;
   background-color: #151515;
   transition: ease-in-out 0.25s;

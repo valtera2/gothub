@@ -98,7 +98,6 @@ func Serve() {
 
 	app.Get("/", pages.HandleIndex)
 	app.Static("/css", "./public/css", staticConfig)
-	app.Static("/fonts", "./public/fonts", staticConfig)
 	app.Static("/robots.txt", "./public/robots.txt", staticConfig)
 	app.Static("/favicon.ico", "./public/assets/favicon.ico", staticConfig)
 	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
