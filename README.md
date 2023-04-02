@@ -3,6 +3,7 @@
 Alternative front-end for GitHub written with Go. (WIP)
 
 [Matrix](https://matrix.to/#/%23gothub%3Atrygve.me?via=projectsegfau.lt&via=vern.cc&via=matrix.org&via=trygve.me)
+[![Go Report Card](https://goreportcard.com/badge/codeberg.org/gothub/gothub)](https://goreportcard.com/report/codeberg.org/gothub/gothub)
 
 ## Features
 - Lightweight - for both you and the instance host
@@ -87,6 +88,10 @@ This makes it hard for gothub to get ratelimited.
 You can also set the GOTHUB_USER_AGENT envvar in order to set the user agent with which GotHub makes requests to Github.
 
 By default, we use the user agent of Chrome 110 on Windows 10.
+
+## Funding
+
+Our domain [gothub.app](https://gothub.app) is funded by the [Project Segfault](https://projectsegfau.lt) team, which is our only expense other than blood, sweat and tears. So, if you'd like to donate to GotHub, you can donate it to your favourite instance host or [Project Segfault](https://projectsegfau.lt/donate).
 
 ## DMCA/Legal notice
 
