@@ -2,14 +2,14 @@
 
 <main>
   {{ if .repo }} {{ range $key, $value := .repo}}
-  <div class="buttonParent">
+  <div class="button-parent">
     <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="button"
       >Download (zip)</a
     >
     <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button">View on GitHub</a>
   </div>
 
-  <div class="userProfile">
+  <div class="user-profile">
     <h1>{{.Fullname}}</h1>
     {{ if .Parent }}
     <p>This repository is a fork of <a href="/{{.Parent}}">{{.Parent}}</a>.</p>
@@ -33,12 +33,12 @@
     {{end}}
   </div>
   {{end}} {{ if .files}}
-  <div class="userReadme">
+  <div class="user-readme">
     <h3>Files</h3>
-    <div class="userReadmeText">
-      <ul class="filesUList">
+    <div class="user-readme-text">
+      <ul class="file-u-list">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
-        <li class="filesList">
+        <li class="file-list">
           📁
           <a
             href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
@@ -47,7 +47,7 @@
           >
         </li>
         {{ else }}
-        <li class="filesList">
+        <li class="file-list">
           🗒️
           <a href="/{{.Fullname}}/blob/{{.DefaultBranch}}/{{.Path}}"
             >{{.Path}}</a
@@ -58,11 +58,11 @@
     </div>
   </div>
   {{ end }} {{ if .readme}}
-  <div class="userReadme">
+  <div class="user-readme">
     {{ if .repo }} {{ range $key, $value := .repo}}
     <h3>{{.Readme}}</h3>
     {{end}} {{end}}
-    <div class="userReadmeText">{{ unescape .readme}}</div>
+    <div class="user-readme-text">{{ unescape .readme}}</div>
   </div>
   {{ end }} {{ else }}
   <h2>Repository not found</h2>

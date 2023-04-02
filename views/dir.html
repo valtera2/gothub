@@ -2,7 +2,7 @@
 
 <main>
   {{ if .dir }} {{ range $key, $value := .dir}}
-  <div class="buttonParent">
+  <div class="button-parent">
 	  <a rel="noreferrer" href="https://github.com/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}" class="button"
       >View on GitHub</a
     >
@@ -11,25 +11,25 @@
     >
   </div>
 
-  <div class="userProfile">
+  <div class="user-profile">
     <h1>{{.Fullname}} | {{.DirName}}</h1>
   </div>
   {{end}} {{ if .files}}
-  <div class="userReadme">
+  <div class="user-readme">
     <h3>Files</h3>
-    <div class="userReadmeText">
-      <ul class="filesUList">
+    <div class="user-readme-text">
+      <ul class="file-u-list">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
-        <li class="filesList">
+        <li class="file-list">
           📁
           <a
             href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}"
-            class="filesA"
+            class="file-a"
             >{{.Path}}</a
           >
         </li>
         {{ else }}
-        <li class="filesList">
+        <li class="file-list">
           🗒️
           <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
             >{{.Path}}</a
@@ -40,11 +40,11 @@
     </div>
   </div>
   {{ end }} {{ if .readme}}
-  <div class="userReadme">
+  <div class="user-readme">
     {{ if .dir }} {{ range $key, $value := .dir }}
     <h3>{{.Readme}}</h3>
     {{end}} {{end}}
-    <div class="userReadmeText">{{ unescape .readme}}</div>
+    <div class="user-readme-text">{{ unescape .readme}}</div>
   </div>
   {{ end }} {{ else }}
   <h2>Directory not found</h2>
