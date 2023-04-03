@@ -20,7 +20,7 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 ``dev`` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Cloudflare | Country |         ISP |         Branch | 
 | -------- | ---------- | ----------- | ----- | ----- |
-| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) (official) | No | GeoDNS (USA/Luxembourg/India) | BuyVM/Digital Ocean/Airtel | master |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) (official) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
 | [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | USA | Comcast | master |
 | [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | USA | Hetzner | master |
