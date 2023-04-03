@@ -33,18 +33,18 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 ``dev`` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Cloudflare | Country |         ISP |         Branch | 
 | -------- | ---------- | ----------- | ----- | ----- |
-| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) (official) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
-| [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
-| [gh.riverside.rocks](https://gh.riverside.rocks) | No | USA | Comcast | master |
-| [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | USA | Hetzner | master |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | Germany | Unesty | master |
+| [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
 | [gh.phreedom.club](https://gh.phreedom.club) | No | Iceland | Flokinet | master |
-| [gh.creller.net](https://gh.creller.net) | No | Finland | Hetzner | dev |
-| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) (official) | No | Luxembourg | BuyVM | dev |
-| [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
-| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | dev |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
+| [gh.riverside.rocks](https://gh.riverside.rocks) | No | USA | Comcast | master |
+| [gh.vern.cc](https://gh.vern.cc)[^1]     |    No       | USA | Hetzner | master |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | Germany | OVHcloud | dev |
+| [gh.creller.net](https://gh.creller.net) | No | Finland | Hetzner | dev |
+| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | dev |
+| [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
+| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
