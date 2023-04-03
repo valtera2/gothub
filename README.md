@@ -27,6 +27,7 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | Germany | Unesty | master |
 | [gh.phreedom.club](https://gh.phreedom.club) | No | Iceland | Flokinet | master |
+| [gh.creller.net](https://gh.creller.net) | No | Finland | Hetzner | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) (official) | No | Luxembourg | BuyVM | dev |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | dev |
