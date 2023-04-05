@@ -2,7 +2,7 @@
 
 <main>
   {{ if .gist }} {{ range $key, $value := .gist}}
-  <div class="buttonParent">
+  <div class="button-parent">
     <a href="/download/gist/{{.Refname}}/{{$value.Revision}}" class="button"
       >Download (zip)</a
     >
@@ -10,7 +10,7 @@
       >View on GitHub</a
     >
   </div>
-  <div class="userProfile">
+  <div class="user-profile">
     <h1>{{.Fullname}}</h1>
     {{ if .Parent }}
     <p>This repository is a fork of <a href="/{{.Parent}}">{{.Parent}}</a>.</p>
@@ -20,7 +20,7 @@
     <p>⭐ {{.Stars}} 🍴 {{.Forks}}</p>
   </div>
   {{end}} {{ if .files}}
-  <div class="userReadme">
+  <div class="user-readme">
     {{ range $key, $value := .files}}
 	<p><a id="{{.Name}}" href="#{{.Name}}">{{.Name}}</a></p>
     <style>
@@ -30,11 +30,11 @@
     {{.File}} {{ end }}
   </div>
   {{ end }} {{ if .readme}}
-  <div class="userReadme">
+  <div class="user-readme">
     {{ if .repo }} {{ range $key, $value := .repo}}
     <h3>{{.Readme}}</h3>
     {{end}} {{end}}
-    <div class="userReadmeText">{{ unescape .readme}}</div>
+    <div class="user-readme-text">{{ unescape .readme}}</div>
   </div>
   {{ end }} {{ else }}
   <h2>Repository not found</h2>
