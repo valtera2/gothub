@@ -81,7 +81,7 @@ func HandleGist(c *fiber.Ctx) error {
 	sc.OnHTML("div.repository-content.gist-content", func(e *colly.HTMLElement) {
 		e.ForEach("div.file-header", func(i int, el *colly.HTMLElement) {
 			var file string
-			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.btn-sm", "href")
+			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.Button", "href")
 			err := requests.
 				URL(url).
 				ToString(&file).
