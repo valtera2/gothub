@@ -3,7 +3,9 @@
 <main>
   {{ if .user }} {{ range $key, $value := .user}}
   <div class="button-parent">
-    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button">View on GitHub</a>
+    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button"
+      >View on GitHub</a
+    >
   </div>
   <div class="user-profile">
     <img
@@ -71,12 +73,11 @@
   </div>
   {{ end }} {{ if .MainRepos }}
   <div class="user-readme">
-    <h3>{{.PinOrPopular}} repositories</h2>
+    <h3>{{.PinOrPopular}} repositories</h3>
     {{range .MainRepos}}
     <a class="user-repo-card" href="/{{.Name}}">
       <p class="user-repo-header">{{.Name}}</p>
-      {{if .ForkOf}}
-      Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
+      {{if .ForkOf}} Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
       {{else}} {{end}} {{if .Desc}}
       <p class="">{{.Desc}}</p>
       {{else}} {{end}}

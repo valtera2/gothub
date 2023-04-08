@@ -29,7 +29,7 @@ type Vars struct {
 	InstanceCountry   string
 	InstanceProvider  string
 	CloudflareStatus  string
-	Proxying	string
+	Proxying          string
 }
 
 func setup() {
