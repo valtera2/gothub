@@ -136,9 +136,9 @@ func setup() {
 	var proxying string
 	fmt.Scanln(&proxying)
 	if proxying == "y" {
-		vars.Proxying = true
+		vars.Proxying = "true"
 	} else {
-		vars.Proxying = false
+		vars.Proxying = "false"
 	}
 
 	// save to .env file

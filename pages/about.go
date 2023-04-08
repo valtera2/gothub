@@ -8,6 +8,7 @@ import (
 )
 
 type PrivacyInfo struct {
+	ProxyEnabled  string
 	IPAddr        string
 	ReqURL        string
 	UserAgent     string
