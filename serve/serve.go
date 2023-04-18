@@ -123,14 +123,12 @@ func Serve(port string) {
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
-	app.Get("/download/:user/:repo/:branch", func(c *fiber.Ctx) error {
-		log.Println(proxying)
+	app.Get("/:user/:repo/archive/:branch", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch"))
 			return nil
 		} else {
-			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch") + ".zip")
-			log.Println("no proxi")
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch"))
 			return nil
 		}
 	})

@@ -3,7 +3,7 @@
 <main>
   {{ if .repo }} {{ range $key, $value := .repo}}
   <div class="button-parent">
-    <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="button"
+    <a href="/{{.Fullname}}/archive/{{.DefaultBranch}}.zip" class="button"
       >Download (zip)</a
     >
     <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button"
