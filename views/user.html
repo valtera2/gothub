@@ -3,7 +3,9 @@
 <main>
   {{ if .user }} {{ range $key, $value := .user}}
   <div class="button-parent">
-    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button">View on GitHub</a>
+    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button"
+      >View on GitHub</a
+    >
   </div>
   <div class="user-profile">
     <img
