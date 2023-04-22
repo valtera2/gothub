@@ -19,13 +19,13 @@ import (
 )
 
 type Gist struct {
-	Fullname     string
-	Refname      string
-	Description  string
-	Revision     string
-	Parent       string
-	Stars        string
-	Forks        string
+	Fullname    string
+	Refname     string
+	Description string
+	Revision    string
+	Parent      string
+	Stars       string
+	Forks       string
 }
 
 type GistFiles struct {
@@ -64,7 +64,7 @@ func HandleGist(c *fiber.Ctx) error {
 		Scrape.Refname = c.Params("user") + "/" + c.Params("gistID")
 		Scrape.Fullname = c.Params("user") + "/" + e.ChildText("a[href='/"+c.Params("user")+"/"+c.Params("gistID")+"' i]")
 		dl := e.ChildAttr("a[href$='.zip']", "href")
-		Scrape.Revision = dl[strings.LastIndex(dl,"/")+1 : len(dl)-len(".zip")]
+		Scrape.Revision = dl[strings.LastIndex(dl, "/")+1 : len(dl)-len(".zip")]
 		Scrape.Stars = e.ChildText("li a[href*='/" + c.Params("user") + "/" + c.Params("gistID") + "/stargazers' i]")
 		Scrape.Parent = e.ChildText("span.note a")
 		Scrape.Forks = e.ChildText("li span.social-count")
