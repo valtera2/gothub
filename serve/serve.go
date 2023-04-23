@@ -141,6 +141,16 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/gist/:user/:gistID", pages.HandleGist)
+	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+			return nil
+		} else {
+			c.Redirect("https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+			return nil
+		}
+	})
 
 	api := app.Group("/api")
 	v1 := api.Group("/v1")
