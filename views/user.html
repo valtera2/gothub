@@ -73,15 +73,22 @@
   </div>
   {{ end }} {{ if .MainRepos }}
   <div class="user-readme">
-    <h3>{{.PinOrPopular}} repositories</h2>
+    <h3>{{.PinOrPopular}} repositories</h3>
     {{range .MainRepos}}
-    <a class="user-repo-card" href="/{{.Name}}">
-      <p class="user-repo-header">{{.Name}}</p>
-      {{if .ForkOf}}
-      Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
-      {{else}} {{end}} {{if .Desc}}
+    <a class="user-repo-card" href="{{.Link}}">
+      <p class="user-repo-header">{{.Name}} ({{.Type}})</p>
+      {{if .ForkOf}} Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
+      {{else}} {{end}} {{if .Desc}} {{if eq .Type "Gist"}}
+      <style>
+        pre {
+          white-space: pre-wrap;
+          word-wrap: break-word;
+        }
+      </style>
+      <pre> {{.Desc}} </pre>
+      {{else}}
       <p class="">{{.Desc}}</p>
-      {{else}} {{end}}
+      {{end}} {{else}} {{end}}
       <p class="">
         {{if .Stars}}⭐ {{.Stars}}{{else}}{{end}} {{if .Forks}} 🍴 {{.Forks}}
         {{else}}{{end}} {{if .Lang}} 🗒️ {{.Lang}} {{else}}{{end}}

@@ -22,14 +22,14 @@
   {{end}} {{ if .files}}
   <div class="user-readme">
     {{ range $key, $value := .files}}
-	<p><a id="{{.Name}}" href="#{{.Name}}">{{.Name}}</a></p>
+    <p><a id="{{.Name}}" href="#{{.Name}}">{{.Name}}</a></p>
     <style>
-    // prettier-ignore
-	{{.Css}}
-    pre {
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
+      // prettier-ignore
+      {{.Css}}
+      pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
     </style>
     {{.File}} {{ end }}
   </div>
