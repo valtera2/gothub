@@ -40,6 +40,7 @@ type User struct {
 type RepoList struct {
 	Name   string
 	Type   string
+	Link   string
 	Desc   string
 	Lang   string
 	Stars  string
@@ -154,15 +155,30 @@ func HandleUser(c *fiber.Ctx) error {
 			var MainRepo RepoList
 			MainRepo = RepoList{} // Clear data if old data is present
 			MainRepo.Name = strings.TrimPrefix(el.ChildAttr("div.width-full a", "href"), "/")
-			MainRepo.Type = el.ChildText("div.width-full span.Label")
+			MainRepo.Link = el.ChildAttr("div.width-full a", "href")
+			if strings.Contains(MainRepo.Name, "https://gist.github.com/") {
+				MainRepo.Name = el.ChildAttr("div.width-full a span", "title")
+				MainRepo.Link = "/gist" + strings.TrimPrefix(el.ChildAttr("div.width-full a", "href"), "https://gist.github.com")
+			}
+			if strings.Contains(MainRepo.Link, "/gist") {
+				MainRepo.Type = "Gist"
+			} else {
+				MainRepo.Type = "Repository"
+			}
 			MainRepo.Desc = el.ChildText("p.pinned-item-desc")
+			if MainRepo.Type == "Gist" {
+				MainRepo.Desc = ""
+				el.ForEach("div.rounded-bottom-2 div.flex-items-center", func(in int, ele *colly.HTMLElement) {
+					MainRepo.Desc = MainRepo.Desc + "\n" + ele.ChildText("pre")
+				})
+			}
 			MainRepo.Lang = el.ChildText("p.color-fg-muted span[itemprop*='programmingLanguage']")
 			MainRepo.Stars = el.ChildText("p.color-fg-muted a[href*='/stargazers' i]")
 			MainRepo.Forks = el.ChildText("p.color-fg-muted a[href*='/forks' i]")
 			MainRepo.ForkOf = el.ChildText("p.text-small a.Link--muted")
 			Scrape.MainRepos = append(Scrape.MainRepos, MainRepo)
 		})
-		Scrape.PinOrPopular = e.ChildText("h2.text-normal")
+		Scrape.PinOrPopular = strings.TrimSuffix(e.ChildText("h2.text-normal"), " repositories")
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/")
 	// Fixing the output a bit
