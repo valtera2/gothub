@@ -1,0 +1,17 @@
+{{ template "header" .}}
+
+<main>
+  {{ if .wiki }} {{ range $key, $value := .wiki}}
+	  <p>RepoUser: {{.RepoUser}}</p>
+	  <p>RepoName: {{.RepoName}}</p>
+	  <p>Title: {{.Title}}</p>
+	  <p>LastEdit: {{.LastEdit}}</p>
+	  <p>LastEditor: {{.LastEditor}}</p>
+	  <p>RevisionNum: {{.RevisionNum}}</p>
+	  <p>Sidebar: {{.Sidebar}}</p>
+  {{ end }} {{ else }}
+  <h2>Wiki not found</h2>
+  <p>That wiki doesn't exist.</p>
+  {{ end }}
+</main>
+{{ template "footer" .}}
