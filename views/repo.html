@@ -6,9 +6,7 @@
     <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="button"
       >Download (zip)</a
     >
-    <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button"
-      >View on GitHub</a
-    >
+    <a href="https://github.com/{{.Fullname}}" class="button">View on GitHub</a>
   </div>
 
   <div class="userProfile">
@@ -38,47 +36,23 @@
   <div class="userReadme">
     <h3>Files</h3>
     <div class="userReadmeText">
-      <table style="width: 100%">
+      <ul class="filesUList">
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
-        <tr>
-          <td>
-            📁
-            <a
-              href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
-              class="filesA"
-              >{{.Path}}</a
-            >
-          </td>
-          <td>
-            <a
-              href="/{{.Fullname}}/commit/{{.CommitHash}}"
-              title="{{.CommitDescFull}}"
-              >{{.CommitDesc}}</a
-            >
-          </td>
-        </tr>
+        <li class="filesList">
+          <a
+            href="/{{.Fullname}}/tree/{{.DefaultBranch}}/{{.Path}}"
+            class="filesA"
+            >{{.Path}} (directory)</a
+          >
+        </li>
         {{ else }}
-        <tr>
-          <td>
-            🗒️
-            <a href="/{{.Fullname}}/blob/{{.DefaultBranch}}/{{.Path}}"
-              >{{.Path}}</a
-            >
-          </td>
-          <td>
-            <a
-              href="/{{.Fullname}}/commit/{{.CommitHash}}"
-              title="{{.CommitDescFull}}"
-              >{{.CommitDesc}}</a
-            >
-          </td>
-          <td>
-            <a href="/raw/{{.Fullname}}/{{.DefaultBranch}}/{{.Path}}">Raw</a>
-          </td>
-        </tr>
-
-        {{ end }}{{ end }}
-      </table>
+        <li class="filesList">
+          <a href="/{{.Fullname}}/blob/{{.DefaultBranch}}/{{.Path}}"
+            >{{.Path}}</a
+          >
+        </li>
+        {{ end }} {{ end }}
+      </ul>
     </div>
   </div>
   {{ end }} {{ if .readme}}

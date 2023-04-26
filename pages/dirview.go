@@ -1,26 +1,15 @@
 package pages
 
 import (
-	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
-	"github.com/bytesparadise/libasciidoc"
-	"github.com/bytesparadise/libasciidoc/pkg/configuration"
 	"github.com/carlmjohnson/requests"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	"github.com/hhatto/gorst"
-	"github.com/honmaple/org-golang"
-	"github.com/m4tty/cajun"
-	"github.com/sirupsen/logrus"
-	"github.com/yuin/goldmark"
-	"github.com/yuin/goldmark/extension"
-	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/renderer/html"
+	"github.com/gomarkdown/markdown"
 	"log"
 	"net/http"
 	"os"
-	"strings"
 )
 
 type Dir struct {
@@ -68,7 +57,7 @@ func DirView(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
-		Scrape.Readme = e.ChildText("a[href='#readme']")
+		Scrape.Readme = e.ChildText("a[href*='#readme']")
 	})
 	sc.OnHTML("div.js-details-container div.Details-content--hidden-not-important", func(e *colly.HTMLElement) {
 		e.ForEach("div.js-navigation-item", func(i int, el *colly.HTMLElement) {
@@ -78,16 +67,14 @@ func DirView(c *fiber.Ctx) error {
 			} else {
 				FileType = "file"
 			}
-			if el.ChildText("div.flex-auto span.d-block a.js-navigation-open") != "" {
-				dirFilesArray = append(dirFilesArray, DirFiles{
-					Name:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-					Path:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-					Type:     FileType,
-					Fullname: Scrape.Fullname,
-					DirName:  Scrape.DirName,
-					Branch:   Scrape.Branch,
-				})
-			}
+			dirFilesArray = append(dirFilesArray, DirFiles{
+				Name:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Path:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
+				Type:     FileType,
+				Fullname: Scrape.Fullname,
+				DirName:  Scrape.DirName,
+				Branch:   Scrape.Branch,
+			})
 		})
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
@@ -104,50 +91,7 @@ func DirView(c *fiber.Ctx) error {
 		readmee = ""
 		log.Println(err)
 	}
-	ext := strings.TrimPrefix(strings.ToLower(Scrape.Readme), "readme.")
-	var mightBeUnsafe []byte
-	if ext == "md" || ext == "markdown" || ext == "mdown" || ext == "mkdn" {
-		md := goldmark.New(
-			goldmark.WithExtensions(extension.GFM),
-			goldmark.WithParserOptions(
-				parser.WithAutoHeadingID(),
-			),
-			goldmark.WithRendererOptions(
-				html.WithHardWraps(),
-				html.WithXHTML(),
-			),
-		)
-		var buf bytes.Buffer
-		if err := md.Convert([]byte(readmee), &buf); err != nil {
-			log.Println(err)
-		}
-		mightBeUnsafe = []byte(buf.String())
-	} else if ext == "org" {
-		readmeReader := strings.NewReader(readmee)
-		readme := org.HTML(readmeReader)
-		mightBeUnsafe = []byte(readme)
-	} else if ext == "creole" {
-		output, _ := cajun.Transform(readmee)
-		mightBeUnsafe = []byte(output)
-	} else if ext == "rst" {
-		readmeReader := strings.NewReader(readmee)
-		readmeWriter := &strings.Builder{}
-		p := rst.NewParser(nil)
-		p.ReStructuredText(readmeReader, rst.ToHTML(readmeWriter))
-		mightBeUnsafe = []byte(readmeWriter.String())
-	} else if ext == "asciidoc" || ext == "adoc" || ext == "asc" {
-		readmeReader := strings.NewReader(readmee)
-		readmeWriter := &strings.Builder{}
-		logrus.SetLevel(logrus.ErrorLevel)
-		adocconfig := configuration.NewConfiguration(
-			configuration.WithBackEnd("html5"),
-			configuration.WithHeaderFooter(false))
-		libasciidoc.Convert(readmeReader, readmeWriter, adocconfig)
-		mightBeUnsafe = []byte(readmeWriter.String())
-	} else {
-		readme := "<pre>\n" + readmee + "\n</pre>"
-		mightBeUnsafe = []byte(readme)
-	}
+	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
 	// Trust Nobody
 	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
 
