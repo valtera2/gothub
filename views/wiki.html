@@ -8,7 +8,10 @@
 	  <p>LastEdit: {{.LastEdit}}</p>
 	  <p>LastEditor: {{.LastEditor}}</p>
 	  <p>RevisionNum: {{.RevisionNum}}</p>
+	  <p>PageNum: {{.PageNum}}</p>
 	  <p>Sidebar: {{.Sidebar}}</p>
+	  <p>Content:</p>
+	  {{ unescape .PageContent }}
   {{ end }} {{ else }}
   <h2>Wiki not found</h2>
   <p>That wiki doesn't exist.</p>
