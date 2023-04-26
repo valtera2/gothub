@@ -2,15 +2,27 @@
 
 <main>
   <h2>GotHub is an alternative front-end for GitHub.</h2>
+  {{ if not .setupstatus }}
+  <div class="setup-notice">
+    <b>GotHub is not set up!</b> Please look at
+    <a href="https://codeberg.org/gothub/gothub/issues/92">this issue</a> to see
+    how to set up GotHub, or set the GOTHUB_SETUP_COMPLETE environment variable
+    to true to suppress this message. If you are a user of this instance, please
+    contact the instance maintainer.
+  </div>
+  {{ end}}
   <h3>Features</h3>
   <ul>
     <li>Lightweight - for both you and the instance host</li>
-    <li>No JavaScript - pure HTML and CSS goodness</li>
+    <li>No JavaScript - pure HTML and CSS awesomeness</li>
     <li>
-      No requests made to Micro$oft - they won't even know you made a request!
+      No requests made to GitHub from the client side - they won't even know you
+      made a request!
     </li>
     <li>Open source - for peer review & trustworthiness</li>
-    <li>Save bandwidth - no JavaScript/tracking bloat loaded!</li>
+    <li>
+      Save bandwidth - no JavaScript, tracking bloat or extra fonts loaded.
+    </li>
   </ul>
   <h3>Privacy</h3>
   <p>
@@ -20,15 +32,15 @@
       target="_blank"
       >If you care, you can read GitHub's privacy policy here</a
     >
-    or
-    <a href="https://tosdr.org/en/service/297" target="_blank"
-      >if you don't care enough to read all that and want it condensed</a
-    >. GotHub solves this by proxying all GitHub requests for you!
+    <a href="https://tosdr.org/en/service/297" target="_blank">(TOS;DR)</a>.
+    GotHub solves this by proxying all GitHub requests for you!
   </p>
   <h3>Usage</h3>
   <p>
-    Just replace <code class="indexGitHub">github.com</code> with
-    <code class="indexGitHub">{{.host}}</code>!
+    Just replace <code class="index-gh">github.com</code> with
+    <code class="index-gh">{{.host}}</code> or
+    <code class="index-gh">gist.github.com</code> with
+    <code class="index-gh">{{.host}}/gist</code>!
   </p>
   <h3>DMCA/Copyright Notice</h3>
   <p>
@@ -49,7 +61,11 @@
     yourself private from them instead.</i
   >
   <h3>Credits</h3>
-  <a href="https://midou36o.github.io">Midou36O</a> - desigining the GotHub logo
+  <a href="https://midou.dev">Midou36O</a> - desigining the GotHub logo<br />
+  <a href="https://odyssey346.dev">Odyssey346</a> - majority of the code,
+  <b>main</b>tainer<br />
+  <a href="https://arya.projectsegfau.lt">Arya</a> - code contributions and
+  second maintainer<br />
   <h3>Info</h3>
   {{ if eq .version "unknown, please build with Go 1.13+ or use Git"}} GotHub
   version: <code>unknown</code> {{ else }} GotHub version:

@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"os"
+	"regexp"
 	"runtime"
 	"time"
 
@@ -16,9 +17,11 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/limiter"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/template/html"
+
+	_ "github.com/joho/godotenv/autoload"
 )
 
-func Serve() {
+func Serve(port string) {
 	engine := html.New("./views", ".html")
 
 	engine.AddFunc(
@@ -42,9 +45,10 @@ func Serve() {
 			if e, ok := err.(*fiber.Error); ok {
 				code = e.Code
 			}
-
+			_, link := regexp.MatchString(`\/.*\ `, err.Error())
 			err = ctx.Status(code).Render("error", fiber.Map{
 				"error": err,
+				"link":  link,
 			})
 			if err != nil {
 				return ctx.Status(fiber.StatusInternalServerError).SendString("Internal Server Error")
@@ -94,7 +98,6 @@ func Serve() {
 
 	app.Get("/", pages.HandleIndex)
 	app.Static("/css", "./public/css", staticConfig)
-	app.Static("/fonts", "./public/fonts", staticConfig)
 	app.Static("/robots.txt", "./public/robots.txt", staticConfig)
 	app.Static("/favicon.ico", "./public/assets/favicon.ico", staticConfig)
 	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
@@ -114,6 +117,12 @@ func Serve() {
 		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
+	app.Get("/gist/:user/:gistID", pages.HandleGist)
+	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
+		utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+		return nil
+	})
+
 	app.Get("/raw/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
 		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
 		return nil
@@ -132,6 +141,9 @@ func Serve() {
 	val, ok := os.LookupEnv("GOTHUB_PORT")
 	if !ok {
 		val = "3000"
+	}
+	if port != "" {
+		val = port
 	}
 	log.Fatal(app.Listen(":" + val))
 }

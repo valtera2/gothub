@@ -2,10 +2,12 @@
 
 <main>
   {{ if .user }} {{ range $key, $value := .user}}
-  <div class="buttonParent">
-    <a href="https://github.com/{{.Login}}" class="button">View on GitHub</a>
+  <div class="button-parent">
+    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button"
+      >View on GitHub</a
+    >
   </div>
-  <div class="userProfile">
+  <div class="user-profile">
     <img
       src="{{ .AvatarUrl }}"
       alt="{{.Login}}'s avatar"
@@ -32,7 +34,7 @@
     {{ end }} {{ if .Email }}
     <p>✉️ {{.Email}}</p>
     {{ end }} {{ if .Social }}
-    <div class="sociallinks">
+    <div class="social-links">
       {{range .Social}}
       <p>🔗 <a href="{{.}}" target="_blank">{{.}}</a></p>
       {{ end }}
@@ -60,33 +62,38 @@
   </div>
 
   {{ if .Bio }}
-  <div class="userBio">
+  <div class="user-bio">
     <h3>Bio</h3>
-    <p class="userBioText">{{.Bio}}</p>
+    <p class="user-bio-text">{{.Bio}}</p>
   </div>
   {{ end }} {{ if .Readme }}
-  <div class="userReadme">
+  <div class="user-readme">
     <h3>README</h3>
-    <div class="userReadmeText">{{ unescape .Readme}}</div>
+    <div class="user-readme-text">{{ unescape .Readme}}</div>
   </div>
   {{ end }} {{ if .MainRepos }}
-  <div>
-    <h2>{{.PinOrPopular}}:</h2>
+  <div class="user-readme">
+    <h3>{{.PinOrPopular}} repositories</h3>
     {{range .MainRepos}}
-    <div class="mainRepos">
-      <h3 class=""><a href="/{{.Name}}">{{.Name}}</a></h3>
-      {{if .ForkOf}}
-      <p class="mainReposTextDim">
-        Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
-      </p>
-      {{else}} {{end}} {{if .Desc}}
+    <a class="user-repo-card" href="{{.Link}}">
+      <p class="user-repo-header">{{.Name}} ({{.Type}})</p>
+      {{if .ForkOf}} Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
+      {{else}} {{end}} {{if .Desc}} {{if eq .Type "Gist"}}
+      <style>
+        pre {
+          white-space: pre-wrap;
+          word-wrap: break-word;
+        }
+      </style>
+      <pre> {{.Desc}} </pre>
+      {{else}}
       <p class="">{{.Desc}}</p>
-      {{else}} {{end}}
+      {{end}} {{else}} {{end}}
       <p class="">
         {{if .Stars}}⭐ {{.Stars}}{{else}}{{end}} {{if .Forks}} 🍴 {{.Forks}}
         {{else}}{{end}} {{if .Lang}} 🗒️ {{.Lang}} {{else}}{{end}}
       </p>
-    </div>
+    </a>
     {{ end }}
   </div>
   {{ end }} {{ end }} {{ else }}
