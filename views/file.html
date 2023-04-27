@@ -27,6 +27,9 @@
     </div>
     {{ .file}}
   </div>
+  {{ else }}
+  <h2>File not found</h2>
+  <p>That file doesn't exist.</p>
   {{end}}
 </main>
 {{ template "footer" .}}
