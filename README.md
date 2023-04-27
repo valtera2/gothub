@@ -45,6 +45,7 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | dev |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
+| [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweeden | Vultr | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
