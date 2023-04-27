@@ -10,9 +10,9 @@ require (
 	github.com/gocolly/colly v1.2.0
 	github.com/gofiber/fiber/v2 v2.43.0
 	github.com/gofiber/template v1.8.0
-	github.com/gomarkdown/markdown v0.0.0-20230322041520-c84983bdbf2a
 	github.com/hhatto/gorst v0.0.0-20181029133204-ca9f730cac5b
 	github.com/honmaple/org-golang v0.0.0-20230228095001-29f0e7ec1f5f
+	github.com/joho/godotenv v1.5.1
 	github.com/m4tty/cajun v0.0.0-20150303030909-35de273cc87b
 	github.com/microcosm-cc/bluemonday v1.0.23
 	github.com/sirupsen/logrus v1.9.0
@@ -23,7 +23,6 @@ require (
 
 require (
 	github.com/PuerkitoBio/goquery v1.8.1 // indirect
-	github.com/alecthomas/chroma v0.10.0 // indirect
 	github.com/andybalholm/brotli v1.0.5 // indirect
 	github.com/andybalholm/cascadia v1.3.1 // indirect
 	github.com/antchfx/htmlquery v1.3.0 // indirect
@@ -40,8 +39,6 @@ require (
 	github.com/google/uuid v1.3.0 // indirect
 	github.com/gorilla/css v1.0.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/jawher/mow.cli v1.2.0 // indirect
-	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/kennygrant/sanitize v1.2.4 // indirect
 	github.com/klauspost/compress v1.16.3 // indirect
 	github.com/mattn/go-colorable v0.1.13 // indirect

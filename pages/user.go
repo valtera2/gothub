@@ -1,17 +1,13 @@
 package pages
 
 import (
-	"context"
-	"log"
 	"os"
 	"strings"
 
 	"codeberg.org/gothub/gothub/utils"
-	"github.com/carlmjohnson/requests"
 	"github.com/enescakir/emoji"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	"github.com/gomarkdown/markdown"
 )
 
 type User struct {
@@ -34,6 +30,7 @@ type User struct {
 	Type          string
 	Contributions string
 	Readme        string
+	ReadmeUrl     string
 	MainRepos     []RepoList
 	PinOrPopular  string
 }
@@ -53,30 +50,8 @@ func HandleUser(c *fiber.Ctx) error {
 	// Declare Array used for displaying data
 	var userArray []User
 
-	// User README
-	var readmee string
-	err0 := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("user") + "/master/README.md").
-		ToString(&readmee).
-		Fetch(context.Background())
-	if err0 != nil {
-		err2 := requests.
-			URL("https://raw.githubusercontent.com/" + c.Params("user") + "/.github/master/profile/README.md").
-			ToString(&readmee).
-			Fetch(context.Background())
-		if err2 != nil {
-			readmee = ""
-			log.Println(err0)
-		}
-	}
-	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
-	// Sanitize the user README incase there is any weird shit in it
-	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
-
 	// Scraping
-	Scrape := User{
-		Readme: string(readmeOutput),
-	}
+	Scrape := User{}
 
 	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
 	if !ok {
@@ -179,6 +154,13 @@ func HandleUser(c *fiber.Ctx) error {
 			Scrape.MainRepos = append(Scrape.MainRepos, MainRepo)
 		})
 		Scrape.PinOrPopular = strings.TrimSuffix(e.ChildText("h2.text-normal"), " repositories")
+	})
+	sc.OnHTML("article.markdown-body", func(e *colly.HTMLElement) {
+		Content, _ := e.DOM.Html()
+		Scrape.Readme = strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1)
+	})
+	sc.OnHTML("div.text-mono", func(e *colly.HTMLElement) {
+		Scrape.ReadmeUrl = strings.Replace(e.ChildAttr("a", "href"), "tree", "blob", -1)
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/")
 	// Fixing the output a bit
