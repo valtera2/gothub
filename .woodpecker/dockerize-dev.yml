@@ -5,7 +5,7 @@ pipeline:
       branch: dev
     image: woodpeckerci/plugin-docker-buildx
     settings:
-      dockerfile: Dockerfile
+      dockerfile: DockerfileDev
       registry: https://codeberg.org/v2
       repo: codeberg.org/gothub/gothub
       platforms: linux/amd64,linux/arm64
