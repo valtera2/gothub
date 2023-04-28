@@ -110,9 +110,17 @@ func UGCPolicy() *bluemonday.Policy {
 	p.AllowAttrs("shape").Matching(
 		regexp.MustCompile(`(?i)^(default|circle|rect|poly)$`),
 	).OnElements("area")
+
+	// "img" is permitted
+	p.AllowImages()
 	p.AllowAttrs("usemap").Matching(
 		regexp.MustCompile(`(?i)^#[\p{L}\p{N}_-]+$`),
 	).OnElements("img")
+	p.AllowAttrs("src").Matching(
+		regexp.MustCompile(`(?i)^\/[\p{L}\p{N}\/\.]+$`),
+	).OnElements("img")
+	p.AllowAttrs("style").OnElements("img")
+	p.AllowAttrs("alt").OnElements("img")
 
 	// "link" is not permitted
 

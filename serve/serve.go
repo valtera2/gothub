@@ -141,6 +141,15 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
+			return nil
+		} else {
+			c.Redirect("https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
+			return nil
+		}
+	})
 	app.Get("/gist/:user/:gistID", pages.HandleGist)
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
 		if proxying == "true" {

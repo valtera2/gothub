@@ -68,7 +68,7 @@
   </div>
   {{ end }} {{ if .Readme }}
   <div class="user-readme">
-    <h3>README</h3>
+    <h3><a href="{{.ReadmeUrl}}">README</a></h3>
     <div class="user-readme-text">{{ unescape .Readme}}</div>
   </div>
   {{ end }} {{ if .MainRepos }}

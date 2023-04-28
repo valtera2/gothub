@@ -32,7 +32,8 @@
     </p>
     {{ end }} {{ if .Language }}
     <p>🗒️ {{range .Language}} {{.}} {{end}}</p>
-    {{end}}
+    {{end}} {{ if .CommitsBehind }} This repository is {{.CommitsBehind}}
+    commits behind its parent. {{end}}
   </div>
   {{end}} {{ if .files}}
   <div class="user-readme">
