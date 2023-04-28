@@ -1,27 +1,14 @@
 package pages
 
 import (
-	"bytes"
-	"context"
 	"log"
 	"net/http"
 	"os"
 	"strings"
 
 	"codeberg.org/gothub/gothub/utils"
-	"github.com/bytesparadise/libasciidoc"
-	"github.com/bytesparadise/libasciidoc/pkg/configuration"
-	"github.com/carlmjohnson/requests"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	rst "github.com/hhatto/gorst"
-	"github.com/honmaple/org-golang"
-	"github.com/m4tty/cajun"
-	"github.com/sirupsen/logrus"
-	"github.com/yuin/goldmark"
-	"github.com/yuin/goldmark/extension"
-	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/renderer/html"
 )
 
 type Dir struct {
@@ -43,6 +30,7 @@ type DirFiles struct {
 func DirView(c *fiber.Ctx) error {
 	var dirArray []Dir
 	var dirFilesArray []DirFiles
+	var readmeOutput string
 
 	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 	if statusErr != nil {
@@ -71,6 +59,10 @@ func DirView(c *fiber.Ctx) error {
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
 		Scrape.Readme = e.ChildText("a[href='#readme']")
 	})
+	sc.OnHTML("div#readme div.Box-body", func(e *colly.HTMLElement) {
+		Content, _ := e.DOM.Html()
+		readmeOutput = strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
+	})
 	sc.OnHTML("div.js-details-container div.Details-content--hidden-not-important", func(e *colly.HTMLElement) {
 		e.ForEach("div.js-navigation-item", func(i int, el *colly.HTMLElement) {
 			var FileType string
@@ -94,69 +86,6 @@ func DirView(c *fiber.Ctx) error {
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 	// Add scrape-based info to dirArray
 	dirArray = append(dirArray, Scrape)
-
-	// README
-	var readmee string
-	err := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+") + "/" + Scrape.Readme).
-		ToString(&readmee).
-		Fetch(context.Background())
-	if err != nil {
-		readmee = ""
-		log.Println(err)
-	}
-	ext := strings.TrimPrefix(strings.ToLower(Scrape.Readme), "readme.")
-	var mightBeUnsafe []byte
-	if ext == "md" || ext == "markdown" || ext == "mdown" || ext == "mkdn" {
-		md := goldmark.New(
-			goldmark.WithExtensions(extension.GFM),
-			goldmark.WithParserOptions(
-				parser.WithAutoHeadingID(),
-			),
-			goldmark.WithRendererOptions(
-				html.WithHardWraps(),
-				html.WithXHTML(),
-			),
-		)
-		var buf bytes.Buffer
-		if err := md.Convert([]byte(readmee), &buf); err != nil {
-			log.Println(err)
-		}
-		mightBeUnsafe = []byte(buf.String())
-	} else if ext == "org" {
-		readmeReader := strings.NewReader(readmee)
-		readme := org.HTML(readmeReader)
-		mightBeUnsafe = []byte(readme)
-	} else if ext == "creole" {
-		output, _ := cajun.Transform(readmee)
-		mightBeUnsafe = []byte(output)
-	} else if ext == "rst" {
-		readmeReader := strings.NewReader(readmee)
-		readmeWriter := &strings.Builder{}
-		p := rst.NewParser(nil)
-		p.ReStructuredText(readmeReader, rst.ToHTML(readmeWriter))
-		mightBeUnsafe = []byte(readmeWriter.String())
-	} else if ext == "asciidoc" || ext == "adoc" || ext == "asc" {
-		readmeReader := strings.NewReader(readmee)
-		readmeWriter := &strings.Builder{}
-		logrus.SetLevel(logrus.ErrorLevel)
-		adocconfig := configuration.NewConfiguration(
-			configuration.WithBackEnd("html5"),
-			configuration.WithHeaderFooter(false))
-		libasciidoc.Convert(readmeReader, readmeWriter, adocconfig)
-		mightBeUnsafe = []byte(readmeWriter.String())
-	} else {
-		var readme string
-		if Scrape.Readme == "" {
-			readme = ""
-		} else {
-			readme = "<pre>\n" + readmee + "\n</pre>"
-		}
-		mightBeUnsafe = []byte(readme)
-	}
-	// Trust Nobody
-	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
-
 	return c.Render("dir", fiber.Map{
 		"title":  "Directory " + c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
 		"dir":    dirArray,
