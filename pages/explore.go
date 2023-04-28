@@ -36,7 +36,8 @@ func HandleExplore(c *fiber.Ctx) error {
 	}
 
 	return c.Render("explore", fiber.Map{
-		"title": "Explore",
-		"repos": trendingReposArray,
+		"title":  "Explore",
+		"branch": utils.Branch,
+		"repos":  trendingReposArray,
 	})
 }

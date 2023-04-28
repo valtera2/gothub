@@ -11,6 +11,7 @@ import (
 func HandleIndex(c *fiber.Ctx) error {
 	return c.Render("index", fiber.Map{
 		"host":         c.Hostname(),
+		"branch":       utils.Branch,
 		"version":      utils.Version(),
 		"fiberversion": fiber.Version,
 		"goversion":    runtime.Version(),
