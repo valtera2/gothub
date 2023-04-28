@@ -17,6 +17,7 @@ type Repo struct {
 	Parent        string
 	Stars         string
 	Forks         string
+	CommitsBehind string
 	Watchers      string
 	Language      []string
 	License       string
@@ -76,6 +77,9 @@ func HandleRepo(c *fiber.Ctx) error {
 		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
 			Scrape.Tags = append(Scrape.Tags, strings.TrimPrefix(el.Attr("data-octo-dimensions"), "topic:"))
 		})
+	})
+	sc.OnHTML("div.Box-body div.d-flex div span", func(e *colly.HTMLElement) {
+		Scrape.CommitsBehind = strings.TrimSuffix(e.ChildText("a"), " commits behind")
 	})
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
 		Scrape.Readme = e.ChildText("a[href='#readme']")
