@@ -3,7 +3,9 @@
 <main>
   {{ if .user }} {{ range $key, $value := .user}}
   <div class="button-parent">
-    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button">View on GitHub</a>
+    <a rel="noreferrer" href="https://github.com/{{.Login}}" class="button"
+      >View on GitHub</a
+    >
   </div>
   <div class="user-profile">
     <img
@@ -66,20 +68,27 @@
   </div>
   {{ end }} {{ if .Readme }}
   <div class="user-readme">
-    <h3>README</h3>
+    <h3><a href="{{.ReadmeUrl}}">README</a></h3>
     <div class="user-readme-text">{{ unescape .Readme}}</div>
   </div>
   {{ end }} {{ if .MainRepos }}
   <div class="user-readme">
-    <h3>{{.PinOrPopular}} repositories</h2>
+    <h3>{{.PinOrPopular}} repositories</h3>
     {{range .MainRepos}}
-    <a class="user-repo-card" href="/{{.Name}}">
-      <p class="user-repo-header">{{.Name}}</p>
-      {{if .ForkOf}}
-      Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
-      {{else}} {{end}} {{if .Desc}}
+    <a class="user-repo-card" href="{{.Link}}">
+      <p class="user-repo-header">{{.Name}} ({{.Type}})</p>
+      {{if .ForkOf}} Forked from: <a href="/{{.ForkOf}}">{{.ForkOf}}</a>
+      {{else}} {{end}} {{if .Desc}} {{if eq .Type "Gist"}}
+      <style>
+        pre {
+          white-space: pre-wrap;
+          word-wrap: break-word;
+        }
+      </style>
+      <pre> {{.Desc}} </pre>
+      {{else}}
       <p class="">{{.Desc}}</p>
-      {{else}} {{end}}
+      {{end}} {{else}} {{end}}
       <p class="">
         {{if .Stars}}⭐ {{.Stars}}{{else}}{{end}} {{if .Forks}} 🍴 {{.Forks}}
         {{else}}{{end}} {{if .Lang}} 🗒️ {{.Lang}} {{else}}{{end}}

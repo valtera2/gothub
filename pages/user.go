@@ -1,17 +1,13 @@
 package pages
 
 import (
-	"context"
-	"log"
 	"os"
 	"strings"
 
 	"codeberg.org/gothub/gothub/utils"
-	"github.com/carlmjohnson/requests"
 	"github.com/enescakir/emoji"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	"github.com/gomarkdown/markdown"
 )
 
 type User struct {
@@ -34,12 +30,14 @@ type User struct {
 	Type          string
 	Contributions string
 	Readme        string
+	ReadmeUrl     string
 	MainRepos     []RepoList
 	PinOrPopular  string
 }
 type RepoList struct {
 	Name   string
 	Type   string
+	Link   string
 	Desc   string
 	Lang   string
 	Stars  string
@@ -52,30 +50,8 @@ func HandleUser(c *fiber.Ctx) error {
 	// Declare Array used for displaying data
 	var userArray []User
 
-	// User README
-	var readmee string
-	err0 := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("user") + "/master/README.md").
-		ToString(&readmee).
-		Fetch(context.Background())
-	if err0 != nil {
-		err2 := requests.
-			URL("https://raw.githubusercontent.com/" + c.Params("user") + "/.github/master/profile/README.md").
-			ToString(&readmee).
-			Fetch(context.Background())
-		if err2 != nil {
-			readmee = ""
-			log.Println(err0)
-		}
-	}
-	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
-	// Sanitize the user README incase there is any weird shit in it
-	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
-
 	// Scraping
-	Scrape := User{
-		Readme: string(readmeOutput),
-	}
+	Scrape := User{}
 
 	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
 	if !ok {
@@ -154,15 +130,37 @@ func HandleUser(c *fiber.Ctx) error {
 			var MainRepo RepoList
 			MainRepo = RepoList{} // Clear data if old data is present
 			MainRepo.Name = strings.TrimPrefix(el.ChildAttr("div.width-full a", "href"), "/")
-			MainRepo.Type = el.ChildText("div.width-full span.Label")
+			MainRepo.Link = el.ChildAttr("div.width-full a", "href")
+			if strings.Contains(MainRepo.Name, "https://gist.github.com/") {
+				MainRepo.Name = el.ChildAttr("div.width-full a span", "title")
+				MainRepo.Link = "/gist" + strings.TrimPrefix(el.ChildAttr("div.width-full a", "href"), "https://gist.github.com")
+			}
+			if strings.Contains(MainRepo.Link, "/gist") {
+				MainRepo.Type = "Gist"
+			} else {
+				MainRepo.Type = "Repository"
+			}
 			MainRepo.Desc = el.ChildText("p.pinned-item-desc")
+			if MainRepo.Type == "Gist" {
+				MainRepo.Desc = ""
+				el.ForEach("div.rounded-bottom-2 div.flex-items-center", func(in int, ele *colly.HTMLElement) {
+					MainRepo.Desc = MainRepo.Desc + "\n" + ele.ChildText("pre")
+				})
+			}
 			MainRepo.Lang = el.ChildText("p.color-fg-muted span[itemprop*='programmingLanguage']")
 			MainRepo.Stars = el.ChildText("p.color-fg-muted a[href*='/stargazers' i]")
 			MainRepo.Forks = el.ChildText("p.color-fg-muted a[href*='/forks' i]")
 			MainRepo.ForkOf = el.ChildText("p.text-small a.Link--muted")
 			Scrape.MainRepos = append(Scrape.MainRepos, MainRepo)
 		})
-		Scrape.PinOrPopular = e.ChildText("h2.text-normal")
+		Scrape.PinOrPopular = strings.TrimSuffix(e.ChildText("h2.text-normal"), " repositories")
+	})
+	sc.OnHTML("article.markdown-body", func(e *colly.HTMLElement) {
+		Content, _ := e.DOM.Html()
+		Scrape.Readme = strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
+	})
+	sc.OnHTML("div.text-mono", func(e *colly.HTMLElement) {
+		Scrape.ReadmeUrl = strings.Replace(e.ChildAttr("a", "href"), "tree", "blob", -1)
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/")
 	// Fixing the output a bit
@@ -183,7 +181,8 @@ func HandleUser(c *fiber.Ctx) error {
 	userArray = append(userArray, Scrape)
 
 	return c.Render("user", fiber.Map{
-		"title": c.Params("user"),
-		"user":  userArray,
+		"title":  c.Params("user"),
+		"branch": utils.Branch,
+		"user":   userArray,
 	})
 }

@@ -47,8 +47,9 @@ func Serve(port string) {
 			}
 			_, link := regexp.MatchString(`\/.*\ `, err.Error())
 			err = ctx.Status(code).Render("error", fiber.Map{
-				"error": err,
-				"link":  link,
+				"error":  err,
+				"link":   link,
+				"branch": utils.Branch,
 			})
 			if err != nil {
 				return ctx.Status(fiber.StatusInternalServerError).SendString("Internal Server Error")
@@ -73,7 +74,8 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 		LimitReached: func(c *fiber.Ctx) error {
 			return c.Status(429).Render("ratelimit_gt", fiber.Map{
-				"Title": "Rate limit exceeded",
+				"Title":  "Rate limit exceeded",
+				"branch": utils.Branch,
 			})
 		},
 	})
@@ -116,6 +118,16 @@ func Serve(port string) {
 		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
+	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
+		utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
+		return nil
+	})
+	app.Get("/gist/:user/:gistID", pages.HandleGist)
+	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
+		utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+		return nil
+	})
+
 	app.Get("/raw/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
 		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
 		return nil
