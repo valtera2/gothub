@@ -147,6 +147,7 @@ a:hover {
   margin: 4px;
   word-wrap: nowrap;
   text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .user-profile h2 {
