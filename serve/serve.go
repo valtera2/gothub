@@ -116,6 +116,10 @@ func Serve(port string) {
 		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
 		return nil
 	})
+	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
+		utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
+		return nil
+	})
 	app.Get("/gist/:user/:gistID", pages.HandleGist)
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
 		utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
