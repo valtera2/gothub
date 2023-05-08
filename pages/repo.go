@@ -1,15 +1,14 @@
 package pages
 
 import (
-	"codeberg.org/gothub/gothub/utils"
-	"context"
-	"github.com/carlmjohnson/requests"
-	"github.com/gocolly/colly"
-	"github.com/gofiber/fiber/v2"
-	"github.com/gomarkdown/markdown"
 	"log"
 	"net/http"
 	"os"
+	"strings"
+
+	"codeberg.org/gothub/gothub/utils"
+	"github.com/gocolly/colly"
+	"github.com/gofiber/fiber/v2"
 )
 
 type Repo struct {
@@ -18,11 +17,15 @@ type Repo struct {
 	Parent        string
 	Stars         string
 	Forks         string
+	CommitsBehind string
 	Watchers      string
 	Language      []string
 	License       string
 	DefaultBranch string
 	Readme        string
+	Link          string
+	Tags          []string
+	Branch        []string
 }
 
 type RepoFiles struct {
@@ -36,8 +39,13 @@ type RepoFiles struct {
 func HandleRepo(c *fiber.Ctx) error {
 	var repoArray []Repo
 	var repoFilesArray []RepoFiles
-
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo"))
+	var readmeOutput string
+	branchExists := ""
+	if strings.Count(c.Params("branch"), "")-1 > 0 {
+		branchExists = "/tree/" + c.Params("branch")
+	}
+	repoUrl := strings.TrimSuffix(c.Params("repo"), ".git")
+	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
 	if statusErr != nil {
 		log.Println(statusErr)
 	}
@@ -45,7 +53,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
-			"error": "Repository " + c.Params("user") + "/" + c.Params("repo") + " not found",
+			"error": "Repository " + c.Params("user") + "/" + repoUrl + branchExists + " not found",
 		})
 	}
 
@@ -59,15 +67,26 @@ func HandleRepo(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	sc.OnHTML("div.Layout-sidebar", func(e *colly.HTMLElement) {
-		Scrape.Fullname = c.Params("user") + "/" + c.Params("repo")
+		Scrape.Fullname = c.Params("user") + "/" + repoUrl
 		Scrape.Description = e.ChildText("p.f4")
-		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/stargazers' i] strong")
-		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/watchers' i] strong")
-		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + c.Params("repo") + "/network/members' i] strong")
+		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
+		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
+		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/forks' i] strong")
+		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
+		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
+			Scrape.Tags = append(Scrape.Tags, strings.TrimPrefix(el.Attr("data-octo-dimensions"), "topic:"))
+		})
+	})
+	sc.OnHTML("div.Box-body div.d-flex div span", func(e *colly.HTMLElement) {
+		Scrape.CommitsBehind = strings.TrimSuffix(e.ChildText("a"), " commits behind")
 	})
 	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
-		Scrape.Readme = e.ChildText("a[href*='#readme']")
+		Scrape.Readme = e.ChildText("a[href='#readme']")
+	})
+	sc.OnHTML("div#readme div.Box-body", func(e *colly.HTMLElement) {
+		Content, _ := e.DOM.Html()
+		readmeOutput = strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
 	})
 	sc.OnHTML("div.BorderGrid-cell ul.list-style-none", func(e *colly.HTMLElement) {
 		e.ForEach("li.d-inline .d-inline-flex", func(i int, el *colly.HTMLElement) {
@@ -97,29 +116,14 @@ func HandleRepo(c *fiber.Ctx) error {
 			})
 		})
 	})
-
-	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/")
+	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)
-
-	// README
-	var readmee string
-	err := requests.
-		URL("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + Scrape.DefaultBranch + "/" + Scrape.Readme).
-		ToString(&readmee).
-		Fetch(context.Background())
-	if err != nil {
-		readmee = ""
-		log.Println(err)
-	}
-	mightBeUnsafe := markdown.ToHTML([]byte(readmee), nil, nil)
-	// Trust Nobody
-	readmeOutput := utils.UGCPolicy().SanitizeBytes(mightBeUnsafe)
-
 	return c.Render("repo", fiber.Map{
-		"title":  "Repository " + c.Params("user") + "/" + c.Params("repo"),
+		"title":  c.Params("user") + "/" + repoUrl + branchExists,
+		"branch": utils.Branch,
 		"repo":   repoArray,
 		"files":  repoFilesArray,
-		"readme": string(readmeOutput),
+		"readme": readmeOutput,
 	})
 }

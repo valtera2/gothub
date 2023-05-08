@@ -10,7 +10,7 @@ import (
 var rootCmd = &cobra.Command{
 	Use:   "gothub",
 	Short: "An alternative front-end for GitHub.",
-	Long:  `An alternative front-end for GitHub, written by Odyssey346 and Midou360.`,
+	Long:  `An alternative front-end for GitHub, maintained by Odyssey346, Midou36O and Arya.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		cmd.Help()
 	},

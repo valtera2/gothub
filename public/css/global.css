@@ -1,277 +1,316 @@
 /* god bless you */
 
-@font-face {
-    font-family: 'Lato';
-    src: url('/fonts/Lato-Regular.ttf');
-    font-display: swap;
-}
-
 :root {
-    --text: #fff;
-    --background: #252525;
-    --secondary-background: #353535;
-    --background-darker: #151515;
-    --accent: #00b7c3;
-    color-scheme: dark;
+  --text: #fff;
+  --background: #252525;
+  --secondary-background: #353535;
+  --background-darker: #151515;
+  --accent: #00b7c3;
+  --yellow: #8B8000;
+  color-scheme: dark;
 }
 
 body {
-    font-family: 'Lato', sans-serif;
-    color: #FFF;
-    background-color: #151515;
-    transition: ease-in-out .25s;
-    margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  color: var(--text);
+  background-color: var(--background-darker);
+  transition: ease-in-out 0.25s;
+  margin: 0;
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 10px;
+  width: 8px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-    border-radius: 8px;
-    background: #252525;
+  border-radius: 8px;
+  background: var(--background);
 }
 
 main {
-    margin: 0 24vw;
+  margin: 0 24vw;
 }
 
 .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-direction: row;
-    padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  padding: 8px;
 
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 
-    background-color: var(--background);
+  background-color: var(--background);
 }
 
-.indexGitHub {
-    background: #252525;
-    color: #fff;
-    padding: 4px;
-    border-radius: 8px;
+.index-gh {
+  background: var(--background);
+  color: var(--text);
+  padding: 4px;
+  border-radius: 8px;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: ease-in-out .25s;
-    color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: ease-in-out 0.25s;
+  color: var(--text);
 }
 
-.navbarSlogan:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
+.navbar-slogan:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .brand:hover {
-    color: var(--text);
-    text-decoration: underline;
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .error {
-    background-color: #252525;
-    padding: 8px;
-    border-radius: 4px;
-    font-family: 'Lato', sans-serif;
-    color: #fff;
+  background-color: var(--background);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  color: var(--text);
 }
 
 .center {
-    text-align: center;
+  text-align: center;
 }
 
 a {
-    color: white;
-    text-decoration: underline;
-    text-underline-offset: 5px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 a:hover {
-    color: #00b7c3;
+  color: var(--accent);
+}
+
+.setup-notice {
+  background-color: var(--yellow);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  color: var(--text);
+}
+
+.setup-notice > a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.setup-notice > a:hover {
+  color: var(--text);
+  opacity: 1;
 }
 
 /* URI: /explore */
 
-.exploreIDontKnowWhatToNameThisDiv {
-    background-color: #252525;
-    padding: 8px;
-    border-radius: 4px;
-    margin: 8px 0 8px 0;
+.explore-card, .user-repo-card {
+  background-color: var(--background);
+  padding: 8px;
+  border-radius: 4px;
+  margin: 8px 0 8px 0;
 
-    text-overflow: ellipsis;
-    white-space: wrap;
-    text-decoration: none;
-    display: flex;
+  text-overflow: ellipsis;
+  white-space: wrap;
+  text-decoration: none;
+  display: flex;
 
-    transition: ease-in-out .25s;
+  transition: ease-in-out 0.25s;
 }
 
-.exploreIDontKnowWhatToNameThisDiv:hover {
-    background-color: var(--secondary-background);
-    color: var(--text);
+.explore-card:hover, .user-repo-card:hover {
+  background-color: var(--secondary-background);
+  color: var(--text);
 }
 
 /* URI: /:user */
 
-.userProfile {
-    background-color: var(--background);
-    padding: 8px;
-    border-radius: 4px;
-    margin: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.user-profile {
+  background-color: var(--background);
+  padding: 8px;
+  border-radius: 4px;
+  margin: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.userProfile h1 {
-    color: #00b7c3;
-    margin: 4px;
-    word-wrap: nowrap;
-    text-overflow: ellipsis;
+.user-profile h1 {
+  color: var(--accent);
+  margin: 4px;
+  word-wrap: nowrap;
+  text-overflow: ellipsis;
 }
 
-.userProfile h2  {
-    margin: 4px;
+.user-profile h2 {
+  margin: 4px;
 }
 
-.userProfile p {
-    margin: 4px;
+.user-profile p {
+  margin: 4px;
 }
 
-.userProfile img {
-    border: 4px solid #00b7c3;
-    border-radius: 50%;
+.user-profile img {
+  border: 4px solid var(--accent);
+  border-radius: 50%;
 }
 
-.userBio, .userReadme {
-    background-color: var(--background);
-    padding: 8px;
-    border-radius: 4x;
-    margin: 8px;
+.user-bio,
+.user-readme {
+  background-color: var(--background);
+  padding: 8px;
+  border-radius: 4px;
+  margin: 8px;
 }
 
-.userBioText, .userReadmeText {
-    background-color: var(--background-darker);
-    padding: 8px;
-    border-radius: 4px;
-    margin-bottom: 0;
+.user-bio-text,
+.user-readme-text {
+  background-color: var(--background-darker);
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 0;
 }
 
-.userReadmeText {
-    margin-top: 0;
+.user-readme-text {
+  margin-top: 0;
 }
 
-.sociallinks {
-    display: flex;
-    flex-direction: row;
+.social-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-repo-card {
+  background-color: var(--background-darker);
+  padding: 4px;
+  border-radius: 4px;
+  margin: 8px 0 8px 0;
+
+  text-overflow: ellipsis;
+  white-space: wrap;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+
+  transition: ease-in-out 0.25s;
+}
+
+.user-repo-card > p {
+  margin: 8px;
+}
+
+.user-repo-card:hover {
+  background-color: var(--secondary-background);
+  color: var(--text);
 }
 
 /* URI: /:user/:repo */
 .button {
-    background-color: var(--background);
-    padding: 8px;
-    border-radius: 4px;
-    margin: 8px;
-    color: var(--text);
-    text-decoration: none;
-    text-align: center;
-    display: inline-block;
+  background-color: var(--background);
+  padding: 8px;
+  border-radius: 4px;
+  margin: 8px;
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  display: inline-block;
 }
 
 .button:hover {
-    background-color: var(--secondary-background);
-    color: var(--text);
+  background-color: var(--secondary-background);
+  color: var(--text);
 }
 
-.buttonParent {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
+.button-parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
 }
 
-.filesList {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+.file-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
-.filesUList {
-    padding: 0;
-    margin: 0;
-    list-style-type: none;
+.file-u-list {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
 }
 
 /* URI: /file/:user/:repo/:file */
-.userReadme pre {
-    padding: 8px;
-    border-radius: 4px;
-    /*white-space: pre-wrap;*/
-    overflow-x: auto;
+.user-readme pre {
+  padding: 8px;
+  border-radius: 4px;
+  /*white-space: pre-wrap;*/
+  overflow-x: auto;
 }
 
-.userContainer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+.user-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
-
 
 .secondary {
-    background-color: var(--secondary-background);
+  background-color: var(--secondary-background);
 }
 
 @media screen and (prefers-color-scheme: light) {
-    :root {
-        --text: #000;
-        --background: #ececec;
-        --secondary-background: #f5f5f5;
-        --background-darker: #dddddd;
-        color-scheme: light;
-    }
-    body {
-        background-color: var(--background-darker);
-        color: #000;
-    }
-    a {
-        color: black;
-    }
-    a:hover {
-        color: #00b7c3;
-    }
-    .exploreIDontKnowWhatToNameThisDiv {
-        background-color: var(--background);
-        color: #000;
-    }
+  :root {
+    --text: #000;
+    --background: #ececec;
+    --secondary-background: #f5f5f5;
+    --background-darker: #dddddd;
+    --accent: #005ec3;
+    --yellow: #f5f5a5;
+    color-scheme: light;
+  }
+  a {
+    color: black;
+  }
+  a:hover {
+    color: #005ec3;
+  }
+  .explore-card {
+    background-color: var(--background);
+    color: #000;
+  }
 }
 
 @media screen and (max-width: 900px) {
-    main {
-        margin: 8px;
-    }
+  main {
+    margin: 8px;
+  }
 
-    .navbarSlogan {
-        display: none;
-    }
+  .navbar-slogan {
+    display: none;
+  }
 
-    .navbarImg {
-        height: 40px;
-    }
+  .navbarImg {
+    height: 40px;
+  }
 
-    .exploreIDontKnowWhatToNameThisDiv {
-        margin-left: 0;
-        margin-bottom: 8px;
-        margin-right: 0;
-    }
+  .explore-card {
+    margin-left: 0;
+    margin-bottom: 8px;
+    margin-right: 0;
+  }
 
-    .sociallinks {
-        flex-direction: column;
-    }
+  .social-links {
+    flex-direction: column;
+  }
+}
+.cl {
+	padding-left: 8px
 }

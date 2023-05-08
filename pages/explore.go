@@ -20,9 +20,9 @@ type Items struct {
 func HandleExplore(c *fiber.Ctx) error {
 	// get trending repos
 	trendingRepos := utils.GetRequest("https://api.github.com/search/repositories?q=code&sort=stars&order=desc&per_page=25")
-	bruh2 := trendingRepos.Get("items").Array() // gjson.Result when I ask for an array. idiots, anyway so I have to do jank shit like this and I hate it. at least it works and is fast enough
+	gjsonArray := trendingRepos.Get("items").Array() // gjson.Result when I ask for an array. idiots, anyway so I have to do jank shit like this and I hate it. at least it works and is fast enough
 	var trendingReposArray []Items
-	for _, item := range bruh2 {
+	for _, item := range gjsonArray {
 		trendingReposArray = append(trendingReposArray, Items{
 			Fullname:    item.Get("full_name").String(),
 			Description: item.Get("description").String(),
@@ -36,7 +36,8 @@ func HandleExplore(c *fiber.Ctx) error {
 	}
 
 	return c.Render("explore", fiber.Map{
-		"title": "Explore",
-		"repos": trendingReposArray,
+		"title":  "Explore",
+		"branch": utils.Branch,
+		"repos":  trendingReposArray,
 	})
 }

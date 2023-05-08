@@ -3,14 +3,14 @@ package pages
 import (
 	"bufio"
 	"bytes"
+	"codeberg.org/gothub/gothub/utils"
 	"context"
-	"html/template"
-
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
 	"github.com/carlmjohnson/requests"
 	"github.com/gofiber/fiber/v2"
+	"html/template"
 )
 
 // FileView is the file view page
@@ -27,7 +27,7 @@ func FileView(c *fiber.Ctx) error {
 		})
 	}
 
-	lexer := lexers.Match(c.Params("file"))
+	lexer := lexers.Match(c.Params("+"))
 	if lexer == nil {
 		lexer = lexers.Fallback
 	}
@@ -56,12 +56,13 @@ func FileView(c *fiber.Ctx) error {
 
 	writer.Flush()
 	cssw.Flush()
-
 	return c.Render("file", fiber.Map{
-		"file":     template.HTML(buf.String()),
-		"css":      template.CSS(cssbuf.String()),
-		"fullname": c.Params("user") + "/" + c.Params("repo"),
-		"name":     c.Params("file"),
-		"branch":   c.Params("branch"),
+		"title":      c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"branch":     utils.Branch,
+		"file":       template.HTML(buf.String()),
+		"css":        template.CSS(cssbuf.String()),
+		"fullname":   c.Params("user") + "/" + c.Params("repo"),
+		"name":       c.Params("+"),
+		"fileBranch": c.Params("branch"),
 	})
 }

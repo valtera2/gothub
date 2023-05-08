@@ -4,6 +4,8 @@ import (
 	"runtime/debug"
 )
 
+var Branch = "Alpha"
+
 // Version returns the git commit hash of the current build. Taken from https://git.vern.cc/pjals/bestofbot.
 func Version() string {
 	if info, ok := debug.ReadBuildInfo(); ok {

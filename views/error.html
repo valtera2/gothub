@@ -1,9 +1,20 @@
 {{ template "header" .}}
 <main>
-<div class="center">
-    <h1 style="color: red;">Error</h1>
-    <h2>Someone pushed to production. Just kidding, that's probably not what happened. Here's the error:</h2>
+  <div class="center">
+    <h1 style="color: red">Error</h1>
+    <h2>
+      Someone pushed to production. Just kidding, that's probably not what
+      happened. Here's the error:
+    </h2>
     <pre class="error">{{.error}}</pre>
-    <h3>Think this is a bug? <a href="https://codeberg.org/gothub/gothub/issues" target="_blank">Create an issue on Codeberg.</a></h3>
-</div>
+    <h3>
+      Think this is a bug?
+      <a href="https://codeberg.org/gothub/gothub/issues" target="_blank"
+        >Create an issue on Codeberg.</a
+      >
+      {{ if .link }} Or view this page on
+      <a rel="noreferrer" href="https://github.com{{.link}}">GitHub</a> {{end}}
+    </h3>
+  </div>
 </main>
+{{ template "footer" .}}
