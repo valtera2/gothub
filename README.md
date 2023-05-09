@@ -34,6 +34,7 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | Link | Cloudflare | Country |         ISP |         Branch | 
 | -------- | ---------- | ----------- | ----- | ----- |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
+| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | master |
 | [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
 | [gh.phreedom.club](https://gh.phreedom.club) | No | Iceland | Flokinet | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
@@ -43,7 +44,6 @@ The ``master`` branch runs on the master branch of GotHub. This means that the i
 | [gothub.xbdm.fun](https://gothub.xbdm.fun) | Yes | Germany | Hetzner | master |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | Germany | OVHcloud | dev |
 | [gh.creller.net](https://gh.creller.net) | No | Scotland | British Telecommunications PLC | dev |
-| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | dev |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | dev |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
