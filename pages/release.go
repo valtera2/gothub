@@ -1,0 +1,97 @@
+package pages
+
+import (
+	"codeberg.org/gothub/gothub/utils"
+	"github.com/gocolly/colly"
+	"github.com/gofiber/fiber/v2"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+)
+
+type Release struct {
+	ReleasedOn     string
+	ReleasedBy     string
+	CommitSince    string
+	Tree           string
+	Commit         string
+	ReleaseContent string
+	Type           string
+	Contributors   []string
+	AssetCount     string
+	Assets         []Assets
+	TotalReactions string
+	Reactions      []Reactions
+}
+type Assets struct {
+	Name       string
+	Link       string
+	Size       string
+	ReleasedOn string
+}
+type Reactions struct {
+	Name      string
+	Count     string
+	Reactants []string
+}
+
+func ReleaseView(c *fiber.Ctx) error {
+	var releaseArray []Release
+
+	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/" + c.Params("release"))
+	if statusErr != nil {
+		log.Println(statusErr)
+	}
+	if resp.StatusCode == 404 {
+		// I need a better way to do this
+		return c.Status(404).Render("error", fiber.Map{
+			"title": "Error",
+			"error": "Release" + c.Params("release") + "not found",
+		})
+	}
+
+	// Scraping
+	Scrape := Release{}
+
+	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
+	if !ok {
+		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
+	}
+
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc.OnHTML("div.flex-items-end", func(e *colly.HTMLElement) {
+		Scrape.ReleasedBy = e.ChildText("a.text-bold")
+		Scrape.ReleasedOn = e.ChildText("relative-time")
+		Scrape.CommitSince = strings.TrimSuffix(e.ChildText("a[href*='/']"), " commits")
+		Scrape.CommitSince = strings.TrimSuffix(e.ChildText("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/compare/']"), " commits")
+		Scrape.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/tree/']", "href")
+		Scrape.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/commit/']", "href")
+	})
+	sc.OnHTML("div.flex-1 span.Label--large", func(e *colly.HTMLElement) {
+		Scrape.Type = e.Text
+	})
+	sc.OnHTML("div.Box-body div.markdown-body", func(e *colly.HTMLElement) {
+		Content, _ := e.DOM.Html()
+		Scrape.ReleaseContent = strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
+	})
+	sc.OnHTML("div.Box-footer", func(e *colly.HTMLElement) {
+		Scrape.AssetCount = e.ChildText("details summary span.Counter")
+		e.ForEach("ul li", func(i int, el *colly.HTMLElement) {
+			Scrape.Assets = append(Scrape.Assets, Assets{
+				Name:       el.ChildText("div.flex-justify-start a span.text-bold"),
+				Link:       el.ChildAttr("div.flex-justify-start a", "href"),
+				Size:       el.ChildText("div.flex-justify-end span.text-sm-left"),
+				ReleasedOn: el.ChildText("div.flex-justify-end span.text-right relative-time"),
+			})
+		})
+	})
+	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/" + c.Params("release"))
+	// Add scrape-based info to releaseArray
+	releaseArray = append(releaseArray, Scrape)
+
+	return c.Render("release", fiber.Map{
+		"title":   "Release " + c.Params("release") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"release": releaseArray,
+	})
+}

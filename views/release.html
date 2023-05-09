@@ -1,0 +1,23 @@
+{{ template "header" .}}
+
+<main>
+  {{ if .release }} {{ range $key, $value := .release}}
+	  <p>ReleasedOn: {{.ReleasedOn}}</p>
+	  <p>ReleasedBy: {{.ReleasedBy}}</p>
+	  <p>CommitSince: {{.CommitSince}}</p>
+	  <p>Tree: {{.Tree}}</p>
+	  <p>Commit: {{.Commit}}</p>
+	  <p>Type: {{.Type}}</p>
+	  <p>Contributors: {{.Contributors}}</p>
+	  <p>AssetCount: {{.AssetCount}}</p>
+	  <p>Assets: {{.Assets}}</p>
+	  <p>TotalReactions: {{.TotalReactions}}</p>
+	  <p>Reactions: {{.Reactions}}</p>
+	  <p>Content:</p>
+	  {{ unescape .ReleaseContent }}
+  {{ end }} {{ else }}
+  <h2>Release not found</h2>
+  <p>That release doesn't exist.</p>
+  {{ end }}
+</main>
+{{ template "footer" .}}
