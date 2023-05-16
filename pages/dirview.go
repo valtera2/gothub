@@ -88,6 +88,7 @@ func DirView(c *fiber.Ctx) error {
 	dirArray = append(dirArray, Scrape)
 	return c.Render("dir", fiber.Map{
 		"title":  "Directory " + c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"branch": utils.Branch,
 		"dir":    dirArray,
 		"files":  dirFilesArray,
 		"readme": string(readmeOutput),

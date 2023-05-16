@@ -41,6 +41,7 @@ func HandleAbout(c *fiber.Ctx) error {
 
 	return c.Render("about", fiber.Map{
 		"title":              "About this instance",
+		"branch":             utils.Branch,
 		"privacyInformation": privacyInfoArray,
 	})
 }

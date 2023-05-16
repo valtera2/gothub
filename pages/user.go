@@ -181,7 +181,8 @@ func HandleUser(c *fiber.Ctx) error {
 	userArray = append(userArray, Scrape)
 
 	return c.Render("user", fiber.Map{
-		"title": c.Params("user"),
-		"user":  userArray,
+		"title":  c.Params("user"),
+		"branch": utils.Branch,
+		"user":   userArray,
 	})
 }

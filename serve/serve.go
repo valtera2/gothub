@@ -4,8 +4,8 @@ import (
 	"html/template"
 	"log"
 	"os"
-	"regexp"
 	"runtime"
+	"strings"
 	"time"
 
 	"codeberg.org/gothub/gothub/pages"
@@ -45,10 +45,11 @@ func Serve(port string) {
 			if e, ok := err.(*fiber.Error); ok {
 				code = e.Code
 			}
-			_, link := regexp.MatchString(`\/.*\ `, err.Error())
+			link := strings.TrimPrefix(err.Error(), "Cannot GET ")
 			err = ctx.Status(code).Render("error", fiber.Map{
-				"error": err,
-				"link":  link,
+				"error":  err,
+				"link":   link,
+				"branch": utils.Branch,
 			})
 			if err != nil {
 				return ctx.Status(fiber.StatusInternalServerError).SendString("Internal Server Error")
@@ -73,7 +74,8 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 		LimitReached: func(c *fiber.Ctx) error {
 			return c.Status(429).Render("ratelimit_gt", fiber.Map{
-				"Title": "Rate limit exceeded",
+				"Title":  "Rate limit exceeded",
+				"branch": utils.Branch,
 			})
 		},
 	})

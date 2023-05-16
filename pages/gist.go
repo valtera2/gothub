@@ -3,6 +3,7 @@ package pages
 import (
 	"bufio"
 	"bytes"
+	"codeberg.org/gothub/gothub/utils"
 	"context"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
@@ -131,8 +132,9 @@ func HandleGist(c *fiber.Ctx) error {
 	gistArray = append(gistArray, Scrape)
 
 	return c.Render("gist", fiber.Map{
-		"title": "Repository " + c.Params("user") + "/" + c.Params("gistID"),
-		"gist":  gistArray,
-		"files": gistFilesArray,
+		"title":  "Repository " + c.Params("user") + "/" + c.Params("gistID"),
+		"branch": utils.Branch,
+		"gist":   gistArray,
+		"files":  gistFilesArray,
 	})
 }
