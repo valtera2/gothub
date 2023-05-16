@@ -29,6 +29,8 @@ func env() {
 	} else {
 		fmt.Println("Docker: false")
 	}
+	// Proxying
+	fmt.Println("Proxying: " + os.Getenv("GOTHUB_PROXYING_ENABLED"))
 	// IP logging
 	fmt.Println("IP logging: " + os.Getenv("GOTHUB_IP_LOGGED"))
 	// URL request logging

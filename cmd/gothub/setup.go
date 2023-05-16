@@ -29,6 +29,7 @@ type Vars struct {
 	InstanceCountry   string
 	InstanceProvider  string
 	CloudflareStatus  string
+	Proxying          string
 }
 
 func setup() {
@@ -130,6 +131,16 @@ func setup() {
 		vars.CloudflareStatus = "false"
 	}
 
+	// ask user whether they want proxying enabled
+	fmt.Print("Do you want proxying enabled? (y/n) ")
+	var proxying string
+	fmt.Scanln(&proxying)
+	if proxying == "y" {
+		vars.Proxying = "true"
+	} else {
+		vars.Proxying = "false"
+	}
+
 	// save to .env file
 	fmt.Println("Saving environment variables to .env file...")
 	f, err := os.Create(".env")
@@ -151,6 +162,7 @@ func setup() {
 	f.WriteString("GOTHUB_INSTANCE_COUNTRY=" + vars.InstanceCountry + "\n")
 	f.WriteString("GOTHUB_INSTANCE_PROVIDER=" + vars.InstanceProvider + "\n")
 	f.WriteString("GOTHUB_INSTANCE_CLOUDFLARE=" + vars.CloudflareStatus)
+	f.WriteString("GOTHUB_PROXYING_ENABLED=" + vars.Proxying)
 
 	println("All done! You can now start your GotHub instance with 'gothub serve'.")
 	println("You can review the environment variables with 'gothub env'.")

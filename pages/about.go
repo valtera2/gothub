@@ -8,6 +8,7 @@ import (
 )
 
 type PrivacyInfo struct {
+	ProxyEnabled  string
 	IPAddr        string
 	ReqURL        string
 	UserAgent     string
@@ -24,6 +25,7 @@ type PrivacyInfo struct {
 func HandleAbout(c *fiber.Ctx) error {
 	var privacyInfoArray []PrivacyInfo
 	privacyInfoArray = append(privacyInfoArray, PrivacyInfo{
+		ProxyEnabled:  os.Getenv("GOTHUB_PROXYING_ENABLED"),
 		IPAddr:        os.Getenv("GOTHUB_IP_LOGGED"),
 		ReqURL:        os.Getenv("GOTHUB_REQUEST_URL_LOGGED"),
 		UserAgent:     os.Getenv("GOTHUB_USER_AGENT_LOGGED"),
