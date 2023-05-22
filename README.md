@@ -67,3 +67,8 @@ Our domain [gothub.app](https://gothub.app) is funded by the [Project Segfault](
 All content shown on a GotHub instance is from GitHub. Any issues with content shown on a GotHub instance need to be reported to GitHub, not the instance host's internet or domain provider.
 
 GitHub is a registered trademark of GitHub, Inc. GotHub is not affiliated with GitHub, Inc.
+
+## Credits
+- [Arya](https://aryak.me) - Main maintainer
+- [Midou](https://midou.dev) - GotHub logo and many parts of the frontend
+- [Odyssey346](https://odyssey346.dev) - Creator and ex-maintainer
