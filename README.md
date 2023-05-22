@@ -43,6 +43,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.phreedom.club](https://gh.phreedom.club) | No | Iceland | Flokinet | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
 | [gh.riverside.rocks](https://gh.riverside.rocks) | No | USA | Comcast | master |
+| [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
 | [gh.fascinated.cc](https://gh.fascinated.cc) | Yes | Germany | Contabo | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | Germany | Unesty | master |
 | [gothub.xbdm.fun](https://gothub.xbdm.fun) | Yes | Germany | Hetzner | master |
@@ -50,7 +51,6 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.creller.net](https://gh.creller.net) | No | Scotland | British Telecommunications PLC | dev |
 | [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
-| [gh.bloatcat.tk](https://gh.bloatcat.tk)| No | Iceland | 1984 | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
