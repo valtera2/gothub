@@ -52,3 +52,5 @@ body:
     attributes:
       label: Instance Rules
       description: I have read and accepted the [instance rules](https://codeberg.org/gothub/gothub#instance-rules)
+      options:
+        - label: I have read and accepted the [instance rules](https://codeberg.org/gothub/gothub#instance-rules)
