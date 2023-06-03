@@ -9,6 +9,11 @@
       white-space: pre-wrap;
       word-wrap: break-word;
     }
+    div.user-readme img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
   </style>
   <div class="download-parent">
     <a href="/{{.fullname}}/tree/{{.fileBranch}}" class="button"
@@ -25,7 +30,7 @@
         >Raw</a
       >
     </div>
-    {{ .file}}
+    {{ if eq .type "img" }} {{ unescape .file }} {{else}} {{ .file }} {{end}}
   </div>
   {{end}}
 </main>
