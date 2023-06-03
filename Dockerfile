@@ -5,6 +5,7 @@ ARG TARGETARCH
 WORKDIR /src
 RUN apk --no-cache add git
 RUN git clone https://codeberg.org/gothub/gothub .
+RUN git checkout master
 
 RUN go mod download
 RUN GOOS=linux GOARCH=$TARGETARCH go build -o /src/gothub -ldflags="-X codeberg.org/gothub/gothub/utils.Branch=master"
