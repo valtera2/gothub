@@ -37,7 +37,6 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | Link | Cloudflare | Country | ISP | Branch |
 | -------- | ---------- | ----------- | ----- | ----- |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
-| [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | master |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
 | [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
