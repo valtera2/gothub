@@ -40,9 +40,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.esmailelbob.xyz](https://gothub.esmailelbob.xyz) | No | Canada | OVHcloud | master |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
 | [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
-| [gh.phreedom.club](https://gh.phreedom.club) | No | Iceland | Flokinet | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
-| [gh.riverside.rocks](https://gh.riverside.rocks) | No | USA | Comcast | master |
 | [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
 | [gh.fascinated.cc](https://gh.fascinated.cc) | Yes | Germany | Contabo | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | Yes | Germany | Unesty | master |
