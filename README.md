@@ -18,12 +18,12 @@ Alternative front-end for GitHub written with Go. (WIP)
 
 Tested with PageSpeed Insights. Using ansible/ansible as a test repo.
 
-|                     | [GotHub](https://pagespeed.web.dev/analysis/https-gh-dev-odyssey346-dev-ansible-ansible/2430mn1ece?form_factor=mobile) | [GitHub](https://pagespeed.web.dev/analysis/https-github-com-ansible-ansible/maetxu2zat?form_factor=mobile) |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Performance         | 100                                                                                                                    | 81                                                                                                          |
-| Requests            | 3                                                                                                                      | 88                                                                                                          |
-| Resource Size       | 8kb                                                                                                                    | 629kb                                                                                                       |
-| Time to Interactive | 0.9s                                                                                                                   | 2.7s                                                                                                        |
+|                     | [GotHub](https://pagespeed.web.dev/analysis/https-gh-psf-lt-ansible-ansible/6ssup87ipo?form_factor=mobile) | [GitHub](https://pagespeed.web.dev/analysis/https-github-com-ansible-ansible/maetxu2zat?form_factor=mobile) |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Performance         | 100                                                                                                        | 81                                                                                                          |
+| Requests            | 3                                                                                                          | 88                                                                                                          |
+| Resource Size       | 8kb                                                                                                        | 629kb                                                                                                       |
+| Time to Interactive | 0.9s                                                                                                       | 2.7s                                                                                                        |
 
 Quite the difference, isn't it?
 
@@ -38,7 +38,6 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | -------- | ---------- | ----------- | ----- | ----- |
 | [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
-| [gh.odyssey346.dev](https://gh.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
 | [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
 | [gh.fascinated.cc](https://gh.fascinated.cc) | Yes | Germany | Contabo | master |
@@ -46,7 +45,6 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | Yes | Germany | Hetzner | master |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | Germany | OVHcloud | dev |
 | [gh.creller.net](https://gh.creller.net) | No | Scotland | British Telecommunications PLC | dev |
-| [gh.dev.odyssey346.dev](https://gh.dev.odyssey346.dev) | No | France | OVHcloud (Trolling Solutions) | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
 
 Have an instance you want on the list? Make an issue or PR!
