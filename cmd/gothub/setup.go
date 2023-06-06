@@ -161,7 +161,7 @@ func setup() {
 	f.WriteString("GOTHUB_INSTANCE_PRIVACY_POLICY=" + vars.PrivacyPolicy + "\n")
 	f.WriteString("GOTHUB_INSTANCE_COUNTRY=" + vars.InstanceCountry + "\n")
 	f.WriteString("GOTHUB_INSTANCE_PROVIDER=" + vars.InstanceProvider + "\n")
-	f.WriteString("GOTHUB_INSTANCE_CLOUDFLARE=" + vars.CloudflareStatus)
+	f.WriteString("GOTHUB_INSTANCE_CLOUDFLARE=" + vars.CloudflareStatus + "\n")
 	f.WriteString("GOTHUB_PROXYING_ENABLED=" + vars.Proxying)
 
 	println("All done! You can now start your GotHub instance with 'gothub serve'.")
