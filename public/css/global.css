@@ -314,3 +314,13 @@ a:hover {
 .cl {
 	padding-left: 8px
 }
+
+.ui.segment:last-child {
+  margin-bottom: 0;
+}
+
+.ui.segment {
+  width: 100%;
+  display: inherit;
+  height: 10px;
+}
