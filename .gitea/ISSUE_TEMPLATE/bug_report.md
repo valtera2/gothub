@@ -1,15 +1,14 @@
 ---
 name: Bug report
 about: Create a bug report to help us improve Invidious
-title: '[Bug] '
+title: "[Bug] "
 labels: bug
-assignees: ''
-
+assignees: ""
 ---
 
 <!--
   BEFORE TRYING TO REPORT A BUG:
- 
+
   * Use the search function to check if there is already an issue open for your problem!
   * Read the docs (docs.gothub.app)
 
@@ -17,11 +16,12 @@ assignees: ''
   If you want to suggest an enhancement to an existing feature please use "Enhancement" instead
 -->
 
+### Describe the bug
 
-**Describe the bug**
 <!-- A clear and concise description of what the bug is. -->
 
-**Steps to Reproduce**
+### Steps to Reproduce
+
 <!-- Steps to reproduce the behavior:
 1. Go to '...'
 2. Click on '....'
@@ -29,16 +29,18 @@ assignees: ''
 4. See error
 -->
 
-**Logs**
+### Logs
+
 <!-- If applicable, copy the log that appear in the browser page where the error is reported. -->
 
-**Screenshots**
+### Screenshots
+
 <!-- If applicable, add screenshots to help explain your problem. -->
 
-**Additional context**
+### Additional context
+
 <!-- Add any other context about the problem here.
  - Browser (if applicable):
  - OS (if applicable):
  - Instance: https://gothub.example.com
 -->
-
