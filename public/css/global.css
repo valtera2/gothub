@@ -211,6 +211,20 @@ a:hover {
   color: var(--text);
 }
 
+.lang-bar:last-child {
+  margin-bottom: 0;
+}
+
+.lang-bar {
+  width: 100%;
+  display: inherit;
+  height: 10px;
+  border-radius:4px;
+  overflow: hidden; /* To force the corners to be round. */
+  user-select: none; /* Prevent the selection */
+  -webkit-user-select: none; /* Safari specific fix. */
+}
+
 /* URI: /:user/:repo */
 .button {
   background-color: var(--background);
@@ -313,14 +327,4 @@ a:hover {
 }
 .cl {
 	padding-left: 8px
-}
-
-.ui.segment:last-child {
-  margin-bottom: 0;
-}
-
-.ui.segment {
-  width: 100%;
-  display: inherit;
-  height: 10px;
 }

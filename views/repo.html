@@ -33,7 +33,7 @@
     {{ end }} {{ if .Language }}
     <p>
       {{range $o := .Language}}{{$o.Name}} {{$o.Percent}}, {{end}}
-      <div class="ui segment">{{range $i, $o := .Language}}
+      <div class="lang-bar">{{range $i, $o := .Language}}
         <span style="width: {{$o.Percent}}; background-color: {{$o.Color}}">
           &nbsp;
         </span>
