@@ -31,7 +31,15 @@
       {{.DefaultBranch}}
     </p>
     {{ end }} {{ if .Language }}
-    <p>🗒️ {{range .Language}} {{.}} {{end}}</p>
+    <p>
+      {{range $o := .Language}}{{$o.Name}} {{$o.Percent}}, {{end}}
+      <div class="lang-bar">{{range $i, $o := .Language}}
+        <span style="width: {{$o.Percent}}; background-color: {{$o.Color}}">
+          &nbsp;
+        </span>
+        {{end}}
+      </div>
+    </p>
     {{end}} {{ if .CommitsBehind }} This repository is {{.CommitsBehind}}
     commits behind its parent. {{end}}
   </div>

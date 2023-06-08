@@ -11,6 +11,12 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
+type Languages struct {
+  Name          string
+  Percent       string
+  Color         string
+}
+
 type Repo struct {
 	Fullname      string
 	Description   string
@@ -19,7 +25,7 @@ type Repo struct {
 	Forks         string
 	CommitsBehind string
 	Watchers      string
-	Language      []string
+  Language      []Languages
 	License       string
 	DefaultBranch string
 	Readme        string
@@ -90,7 +96,11 @@ func HandleRepo(c *fiber.Ctx) error {
 	})
 	sc.OnHTML("div.BorderGrid-cell ul.list-style-none", func(e *colly.HTMLElement) {
 		e.ForEach("li.d-inline .d-inline-flex", func(i int, el *colly.HTMLElement) {
-			Scrape.Language = append(Scrape.Language, el.ChildText("span.text-bold")+" "+el.ChildText("span:contains('%')"))
+      var lang Languages
+      lang.Name = el.ChildText("span.text-bold")
+      lang.Percent = el.ChildText("span:contains('%')")
+      lang.Color = strings.ReplaceAll(strings.ReplaceAll(el.ChildAttr("svg", "style"), "color:", ""), ";", "")
+      Scrape.Language = append(Scrape.Language, lang)
 		})
 	})
 	sc.OnHTML("div#repository-container-header", func(e *colly.HTMLElement) {
