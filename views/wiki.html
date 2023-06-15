@@ -1,18 +1,32 @@
 {{ template "header" .}}
 
-<main>
+<!-- prettier-ignore -->
+<main class="no-margin" style="margin: 0 12vw;">
   {{ if .wiki }} {{ range $key, $value := .wiki}}
-	  <p>RepoUser: {{.RepoUser}}</p>
-	  <p>RepoName: {{.RepoName}}</p>
-	  <p>Title: {{.Title}}</p>
-	  <p>LastEdit: {{.LastEdit}}</p>
-	  <p>LastEditor: {{.LastEditor}}</p>
-	  <p>RevisionNum: {{.RevisionNum}}</p>
-	  <p>PageNum: {{.PageNum}}</p>
-	  <p>Sidebar: {{.Sidebar}}</p>
-	  <p>Content:</p>
-	  {{ unescape .PageContent }}
-  {{ end }} {{ else }}
+  <div id="wrap">
+  <div>
+    <h1>{{.Title}}</h1>
+    <h2>{{.RepoUser}}/{{.RepoName}}</h2>
+    <p>
+      {{.LastEditor}} edited this page on {{.LastEdit}} · {{.RevisionNum}} revisions
+    </p>
+    <hr style="border-color: #252525;">
+    <div style="margin-right: auto;">
+      {{ unescape .PageContent }} 
+    <div/>
+  </div>
+  <div class="user-readme float-right">
+    <h3><b>{{.PageNum}}</b> pages</h3>
+     <div class="no-padding user-readme-text">
+      {{ range $key, $value := .Sidebar }}
+      <hr style="border-color: #252525;">
+      <a href="{{.Link}}"><p style="padding:0px 8px 0px 8px;">{{.Name}}</p></a>
+      {{end}}
+     </div>
+  </div>
+  </div>
+    {{ end }}
+  {{ else }}
   <h2>Wiki not found</h2>
   <p>That wiki doesn't exist.</p>
   {{ end }}
