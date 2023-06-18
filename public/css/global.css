@@ -34,6 +34,17 @@ main {
   margin: 0 24vw;
 }
 
+.margin-ow {
+  margin: 0 12vw;
+}
+
+pre {
+  overflow: scroll;
+  background: var(--secondary-background);
+  border-radius: 4px;
+  padding: 4px;
+}
+
 #wrap {
   display: flex;
 }
@@ -323,7 +334,8 @@ a:hover {
   }
 
   #wrap {
-    display: inline-grid;
+    display: flex;
+    flex-direction: column;
   }
 
   .float-right {
