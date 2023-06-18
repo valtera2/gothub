@@ -152,6 +152,11 @@ func Serve(port string) {
 	})
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
+	app.Get("/:user/:repo/wiki", func(c *fiber.Ctx) error {
+		c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/wiki/Home")
+		return nil
+	})
+	app.Get("/:user/:repo/wiki/:page", pages.WikiView)
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
 	app.Get("/:user/:repo/archive/:branch", func(c *fiber.Ctx) error {
 		if proxying == "true" {
