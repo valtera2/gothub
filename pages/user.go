@@ -158,6 +158,7 @@ func HandleUser(c *fiber.Ctx) error {
 	sc.OnHTML("article.markdown-body", func(e *colly.HTMLElement) {
 		Content, _ := e.DOM.Html()
 		Scrape.Readme = strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
+
 	})
 	sc.OnHTML("div.text-mono", func(e *colly.HTMLElement) {
 		Scrape.ReadmeUrl = strings.Replace(e.ChildAttr("a", "href"), "tree", "blob", -1)

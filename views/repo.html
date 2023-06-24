@@ -30,6 +30,7 @@
       ⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🌿
       {{.DefaultBranch}}
     </p>
+	<p><a href=/{{.Fullname}}/wiki>Wiki</a></p>
     {{ end }} {{ if .Language }} {{range $o := .Language}}{{$o.Name}}
     {{$o.Percent}}, {{end}}
     <div class="lang-bar">
