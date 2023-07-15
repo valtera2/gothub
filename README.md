@@ -42,7 +42,6 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
 | [gh.owo.si](https://gh.owo.si/) | No | Germany | Contabo | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
-| [gh.fascinated.cc](https://gh.fascinated.cc) | Yes | Germany | Contabo | master |
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | Yes | Germany | Hetzner | master |
 | [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | Germany | OVHcloud | dev |
 | [gh.creller.net](https://gh.creller.net) | No | Scotland | British Telecommunications PLC | dev |
