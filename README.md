@@ -36,14 +36,12 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 `dev` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Cloudflare | Country | ISP | Branch |
 | -------- | ---------- | ----------- | ----- | ----- |
-| [gh.akisblack.dev](https://gh.akisblack.dev) | No | Germany | OVHcloud | master |
 | [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | No | Germany | Avoro | master |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
 | [gh.owo.si](https://gh.owo.si/) | No | Germany | Contabo | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (Luxembourg/USA/India) | BuyVM/Digital Ocean/Airtel | master |
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | Yes | Germany | Hetzner | master |
-| [dev.gh.akisblack.dev](https://dev.gh.akisblack.dev) | No | Germany | OVHcloud | dev |
 | [gh.creller.net](https://gh.creller.net) | No | Scotland | British Telecommunications PLC | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | Luxembourg | BuyVM | dev |
 
