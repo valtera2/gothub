@@ -37,6 +37,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | Link | Cloudflare | Country | ISP | Branch |
 | -------- | ---------- | ----------- | ----- | ----- |
 | [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
+| [gothub.frontendfriendly.xyz](https://gothub.frontendfriendly.xyz) | No | USA | Hetzner | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | No | Germany | Avoro | master |
 | [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
 | [gh.owo.si](https://gh.owo.si/) | No | Germany | Contabo | master |
