@@ -139,6 +139,7 @@ func Serve(port string) {
 		}
 	})
 	app.Get("/:user/:repo", pages.HandleRepo)
+	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/:user/:repo/info/+", func(c *fiber.Ctx) error {
 		// This is needed but it looks like git doesn't send it. Or maybe i just shouldn't program at midnight
 		param := "?service=git-upload-pack"
