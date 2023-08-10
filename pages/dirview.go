@@ -40,7 +40,7 @@ func DirView(c *fiber.Ctx) error {
 		// I need a better way to do this
 		return c.Status(404).Render("error", fiber.Map{
 			"title": "Error",
-			"error": "Directory" + c.Params("+") + "not found",
+			"error": "Directory " + c.Params("+") + " not found",
 		})
 	}
 
