@@ -1,5 +1,7 @@
 # GotHub
 
+**GotHub is looking for new maintainers. If you are interested, please checkout [#131](https://codeberg.org/gothub/gothub/issues/131).**
+
 Alternative front-end for GitHub written with Go. (WIP)
 
 [![Matrix](https://img.shields.io/matrix/gothub:matrix.org?label=Matrix)](https://matrix.to/#/#gothub:matrix.org)
