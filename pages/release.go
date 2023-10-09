@@ -11,6 +11,7 @@ import (
 )
 
 type Release struct {
+	Name           string
 	ReleasedOn     string
 	ReleasedBy     string
 	CommitSince    string
@@ -106,6 +107,10 @@ func ReleaseView(c *fiber.Ctx) error {
 		})
 	})
 	sc2.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/expanded_assets/" + c.Params("release"))
+	
+	// Set name of release
+	Scrape.Name = c.Params("release")
+	
 	// Add scrape-based info to releaseArray
 	releaseArray = append(releaseArray, Scrape)
 

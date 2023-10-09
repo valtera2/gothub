@@ -5,42 +5,12 @@ import (
 	"net/http"
 	"os"
 	"strings"
-	"fmt"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
 )
 
-type Release2 struct {
-	Name           string
-	Description    string
-	Link           string
-	Type           string
-	Files          []Assets
-	Contributors   []string
-	AssetCount     string
-	TotalReactions string
-	Reactions      []Reactions
-}
-
-/*
-type Release struct {
-	ReleasedOn     string
-	ReleasedBy     string
-	CommitSince    string
-	Tree           string
-	Commit         string
-	ReleaseContent string
-	Type           string
-	Contributors   []string
-	AssetCount     string
-	Assets         []Assets
-	TotalReactions string
-	Reactions      []Reactions
-}*/
-
-
 func ReleasesView(c *fiber.Ctx) error {
-	var releaseList []Release2
+	var releaseList []Release
 	
 	branchExists := ""
 	if strings.Count(c.Params("branch"), "")-1 > 0 {
@@ -67,21 +37,23 @@ func ReleasesView(c *fiber.Ctx) error {
 	}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	
 	sc.OnHTML("div[class='d-flex flex-column flex-md-row my-5 flex-justify-center']", func(e *colly.HTMLElement) {
-		fmt.Println("Found release?")
-		release := Release2{}
+		release := Release{}
+		
 		release.Name = e.ChildText("div[data-pjax='#repo-content-pjax-container'] span[class='f1 text-bold d-inline mr-3'] a")
-		release.Link = e.ChildAttr("div[data-pjax='#repo-content-pjax-container'] span[class='f1 text-bold d-inline mr-3'] a", "href")
+		release.Tree = e.ChildAttr("div[data-pjax='#repo-content-pjax-container'] a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/releases/']", "href")
 	
 		release.Type = e.ChildText("div[data-pjax='#repo-content-pjax-container'] .Label--large")
 		
-		release.Description = e.ChildText(".Box-body div[class='markdown-body my-3']")
+		// Not sure if there's a better way to do this
+		release.ReleaseContent, _ = e.DOM.Find(".Box-body div[class='markdown-body my-3']").First().Html()
 		
 		// Scrape assets from the fragment page
 		sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 		sc2.OnHTML("ul", func(e *colly.HTMLElement) {
 			e.ForEach("li", func(i int, el *colly.HTMLElement) {
-				release.Files = append(release.Files, Assets{
+				release.Assets = append(release.Assets, Assets{
 					Name: el.ChildText("div.col-lg-9 a span"),
 					Link: el.ChildAttr("div.col-lg-9 a", "href"),
 					Size: el.ChildText("div.pl-1 span.text-sm-left"),
@@ -104,7 +76,7 @@ func ReleasesView(c *fiber.Ctx) error {
 			})
 		})
 		
-
+		
 		
 		releaseList = append(releaseList, release)
 		
@@ -112,7 +84,6 @@ func ReleasesView(c *fiber.Ctx) error {
 	
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + "/releases")
 	
-	fmt.Println(releaseList)
 	return c.Render("releases", fiber.Map{
 		"title":  "Releases for " + c.Params("user") + "/" + repoUrl,
 		"path": c.Params("user") + "/" + repoUrl + "/releases",

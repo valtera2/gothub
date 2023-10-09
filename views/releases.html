@@ -5,12 +5,14 @@
     >View on GitHub
   </a>
   {{ if .releases }} {{ range $key, $value := .releases}}
-  	<h2><a href="{{.Link}}" >{{.Name }}</a> </h2>
-  	<b>{{.Type}}</b>
-  	<pre> {{.Description }} </pre>
+  	<h2><a href="{{.Tree}}" >{{.Name }}</a> </h2>
+  	<b>Type: {{.Type}}</b>
+	<blockquote>
+		{{unescape .ReleaseContent}}
+	</blockquote>
   	<b>{{.AssetCount}} files</b><br>
 	<blockquote>
-		{{ range $key, $value := .Files }}
+		{{ range $key, $value := .Assets }}
 			<a href="{{.Link}}">{{.Name}}</a>    {{.Size}}<br>
 		{{ end }}
 	</blockquote>
@@ -27,7 +29,6 @@
 			{{end}}
 		</div>
 	</blockquote>
-	
   {{ end }} {{ else }}
     <h2>Releases not found</h2>
     <p>Doesn't exist.</p>
