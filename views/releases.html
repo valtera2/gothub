@@ -21,14 +21,18 @@
 		{{.Contributors}}
 	</blockquote>
 	<br>
-	<b>{{.TotalReactions}} people reacted.</b>
-	<blockquote>
-		<div>
-			{{ range $key, $value := .Reactions }}
-				<button>{{.Name}} {{.Count}}</button>
-			{{end}}
-		</div>
-	</blockquote>
+	{{ if eq .TotalReactions "" }}
+		<b>No reactions.</b>
+	{{ else }}
+		<b>{{.TotalReactions}} people reacted.</b>
+		<blockquote>
+			<div>
+				{{ range $key, $value := .Reactions }}
+					<button>{{.Name}} {{.Count}}</button>
+				{{end}}
+			</div>
+		</blockquote>
+	{{ end }}
   {{ end }} {{ else }}
     <h2>Releases not found</h2>
     <p>Doesn't exist.</p>
