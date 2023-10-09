@@ -126,6 +126,7 @@ func Serve(port string) {
 	app.Get("/:user/:repo", pages.HandleRepo)
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
+	app.Get("/:user/:repo/releases", pages.ReleasesView)
 	app.Get("/:user/:repo/releases/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/download/:release/:item", func(c *fiber.Ctx) error {
