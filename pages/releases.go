@@ -7,6 +7,7 @@ import (
 	"strings"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
+	"codeberg.org/gothub/gothub/utils"
 )
 
 func ReleasesView(c *fiber.Ctx) error {
@@ -46,8 +47,13 @@ func ReleasesView(c *fiber.Ctx) error {
 	
 		release.Type = e.ChildText("div[data-pjax='#repo-content-pjax-container'] .Label--large")
 		
-		// Not sure if there's a better way to do this
-		release.ReleaseContent, _ = e.DOM.Find(".Box-body div[class='markdown-body my-3']").First().Html()
+		// Not sure if there's a quicker/nicer way to get this html
+		Content, _ := e.DOM.Find(".Box-body div[class='markdown-body my-3']").First().Html()
+		
+		// Run content through html sanitizer. Link replacement based off `release.go`.
+		sanitised := strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1)
+		
+		release.ReleaseContent = sanitised
 		
 		// Scrape assets from the fragment page
 		sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
