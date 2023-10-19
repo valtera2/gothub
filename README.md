@@ -48,6 +48,8 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (France/USA/India) | Orange S.A./Racknerd/Airtel | master |
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | Germany | Hetzner | master |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | France | Orange S.A. | dev |
+| [gh.phreedom.club](https://gh.phreedom.club/) | No | Iceland | Flokinet | dev |
+
 
 Have an instance you want on the list? Make an issue or PR!
 
