@@ -47,6 +47,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.owo.si](https://gh.owo.si/) | No | Germany | Contabo | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (France/USA/India) | Orange S.A./Racknerd/Airtel | master |
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | Germany | Hetzner | master |
+| [gothub.r4fo.com](https://gothub.r4fo.com) | Yes | Netherlands | Oracle | master | 
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | France | Orange S.A. | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | Iceland | Flokinet | dev |
 
