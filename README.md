@@ -50,7 +50,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.r4fo.com](https://gothub.r4fo.com) | No | Netherlands | Oracle | master | 
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | France | Orange S.A. | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | Iceland | Flokinet | dev |
-
+| [gothub.ducks.party](https://gothub.ducks.party) | No | Netherlands | Timeweb | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
