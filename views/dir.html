@@ -9,7 +9,7 @@
       class="button"
       >View on GitHub</a
     >
-    <a href="/{{.Fullname}}/tree/{{.Branch}}/{{.Branch}}" class="button"
+    <a href="/{{.Fullname}}/tree/{{.Branch}}" class="button"
       >Back to {{.Fullname}}</a
     >
   </div>
@@ -21,21 +21,21 @@
   <div class="user-readme">
     <h3>Files</h3>
     <div class="user-readme-text">
-      <ul class="file-u-list">
+      <ul class="file-u-list">		  
         {{ range $key, $value := .files}} {{ if eq .Type "dir" }}
         <li class="file-list">
           📁
           <a
-            href="/{{.Fullname}}/tree/{{.Branch}}/{{.DirName}}/{{.Path}}"
+            href="/{{.Fullname}}/tree/{{.Branch}}/{{.Path}}"
             class="file-a"
-            >{{.Path}}</a
+            >{{.Name}}</a
           >
         </li>
         {{ else }}
         <li class="file-list">
           🗒️
-          <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.DirName}}/{{.Path}}"
-            >{{.Path}}</a
+          <a href="/{{.Fullname}}/blob/{{.Branch}}/{{.Path}}"
+            >{{.Name}}</a
           >
         </li>
         {{ end }} {{ end }}
