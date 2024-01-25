@@ -48,6 +48,13 @@
     </p>
     {{end}}
   </div>
+  <a rel="noreferrer" href="/{{.Fullname}}/search?q=is:issue+is:open" class="button"
+      >Search Issues</a
+    >
+  <a rel="noreferrer" href="/{{.Fullname}}/search?q=is:pull+is:open" class="button"
+      >Search Pull Requests</a
+    >
+    
   {{end}} {{ if .files}}
   <div class="user-readme">
     <h3>Files</h3>

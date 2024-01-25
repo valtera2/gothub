@@ -65,9 +65,9 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 	}))
 	// For debugging purposes
-	// app.Use(logger.New(logger.Config{
+	//app.Use(logger.New(logger.Config{
 	// 	Format: "[${ip}]:${port} ${status} - ${method} ${path} ${queryParams}\n",
-	// }))
+	//}))
 
 	app.Use(compress.New(compress.Config{
 		Level: compress.LevelBestSpeed, // 1
@@ -139,6 +139,15 @@ func Serve(port string) {
 		}
 	})
 	app.Get("/:user/:repo", pages.HandleRepo)
+	app.Get("/:user/:repo/search", pages.HandleSearch)
+	app.Get("/:user/:repo/issues", func(c *fiber.Ctx) error {
+		c.Redirect("search/is:issue+is:open")
+		return nil
+	})
+	app.Get("/:user/:repo/pulls", func(c *fiber.Ctx) error {
+		c.Redirect("search/=is:pull+is:open")
+		return nil
+	})
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
 		if proxying == "true" {

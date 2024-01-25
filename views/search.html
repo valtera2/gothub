@@ -1,0 +1,68 @@
+{{ template "header" .}}
+
+<main>
+    <a href="/{{.fullname}}" class="button"
+      >Back to {{.fullname}}</a
+    >    
+     {{ if .search }}
+		{{ range $key, $value := .search}}
+			<form>
+				<input
+					type="text"
+					name="q"
+					value="{{if .Query}}{{.Query}}{{else}}is:issue is:open{{end}}"
+				>
+				<input type="submit" value="Submit">
+			</form>
+    
+			<label>{{.NumberOpen}}</label>
+			<label>{{.NumberClosed}}</label>
+			
+			 {{ if .SearchResults }}
+				<table>
+					 <tr>
+						<td>Type</td>
+						<td>Status</td>
+						<td>Title</td>
+						<td>Id</td>
+						<td>Message</td>
+						<td>Tags</td>
+						<td>Links</td>
+						<td>Assignees</td>
+						<td>CommentCount</td>
+					 </tr>
+				{{ range $key, $value := .SearchResults}}
+				  <tr>
+					<td>{{.Type}}</td>
+					<td>{{.Status}}</td>
+					<td>{{.Title}}</td>
+					<td>{{.Id}}</td>
+					<td>{{unescape .Message}}</td>
+					<td>{{ if .Tags }}
+							{{ range $key, $value := .Tags}}
+								<a href="{{.FilterLink}}" title="{{.Description}}">{{.Name}}</a>
+								<br>
+							{{end}}
+						{{end}}
+					</td>
+					<td>{{if .Links}}
+							{{ range $key, $value := .Links}}
+								<a href="{{.Url}}">{{.Label}}</a>
+							{{end}}
+						{{end}}
+					</td>
+					<td>{{ if .Assignees }}
+							{{ range $key, $value := .Assignees}}
+								<a href="{{.FilterLink}}">{{.Name}}</a>
+							{{end}}
+						{{end}}
+					</td>
+					<td>{{.CommentCount}}</td>
+				  </tr>
+				{{end}}
+				</table>
+			{{end}}
+		{{end}}
+	{{end}}
+</main>
+{{ template "footer" .}}
