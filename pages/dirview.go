@@ -1,10 +1,10 @@
 package pages
 
 import (
+	"github.com/tidwall/gjson"
 	"log"
 	"net/http"
 	"os"
-	"strings"
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/gocolly/colly"
@@ -24,7 +24,6 @@ type DirFiles struct {
 	Type     string
 	Branch   string
 	Fullname string
-	DirName  string
 }
 
 func DirView(c *fiber.Ctx) error {
@@ -56,33 +55,33 @@ func DirView(c *fiber.Ctx) error {
 	}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
-	sc.OnHTML("div#readme", func(e *colly.HTMLElement) {
-		Scrape.Readme = e.ChildText("a[href='#readme']")
-	})
-	sc.OnHTML("div#readme div.Box-body", func(e *colly.HTMLElement) {
-		Content, _ := e.DOM.Html()
-		readmeOutput = strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://user-images.githubusercontent.com", "/user-images", -1)
-	})
-	sc.OnHTML("div.js-details-container div.Details-content--hidden-not-important", func(e *colly.HTMLElement) {
-		e.ForEach("div.js-navigation-item", func(i int, el *colly.HTMLElement) {
+
+	sc.OnResponse(func(r *colly.Response) {
+		jsonMess := string(r.Body)
+		dirList := gjson.Get(jsonMess, "payload.tree.items")
+
+		dirList.ForEach(func(i, e gjson.Result) bool {
 			var FileType string
-			if el.ChildAttr("div.flex-shrink-0 svg", "aria-label") == "Directory" {
+			if e.Get("contentType").Str == "directory" {
 				FileType = "dir"
 			} else {
 				FileType = "file"
 			}
-			if el.ChildText("div.flex-auto span.d-block a.js-navigation-open") != "" {
-				dirFilesArray = append(dirFilesArray, DirFiles{
-					Name:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-					Path:     el.ChildText("div.flex-auto span.d-block a.js-navigation-open"),
-					Type:     FileType,
-					Fullname: Scrape.Fullname,
-					DirName:  Scrape.DirName,
-					Branch:   Scrape.Branch,
-				})
-			}
+
+			dirFilesArray = append(dirFilesArray, DirFiles{
+				Name: e.Get("name").Str,
+				// Path is the path to the file/folder from the repository root
+				Path:     e.Get("path").Str,
+				Type:     FileType,
+				Branch:   Scrape.Branch,
+				Fullname: Scrape.Fullname,
+			})
+
+			return true //keep iterating
 		})
+
 	})
+
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 	// Add scrape-based info to dirArray
 	dirArray = append(dirArray, Scrape)
