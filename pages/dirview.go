@@ -1,7 +1,6 @@
 package pages
 
 import (
-	"fmt"
 	"github.com/tidwall/gjson"
 	"log"
 	"net/http"
