@@ -3,7 +3,8 @@
 <main>
     <a href="/{{.fullname}}" class="button"
       >Back to {{.fullname}}</a
-    >    
+    >
+    {{$fullname := .fullname}}
      {{ if .search }}
 		{{ range $key, $value := .search}}
 			<form>
@@ -20,24 +21,18 @@
 			
 			 {{ if .SearchResults }}
 				<table>
-					 <tr>
-						<td>Type</td>
-						<td>Status</td>
-						<td>Title</td>
-						<td>Id</td>
-						<td>Message</td>
-						<td>Tags</td>
-						<td>Links</td>
-						<td>Assignees</td>
-						<td>CommentCount</td>
-					 </tr>
+					<tr>
+						<th>Status</th>
+						<th>Name</th>
+						<th>Tags</th>
+						<th>Linked Issues/PRs</th>
+						<th>Assignees</th>
+						<th>Comment count</th>
+					</tr>
 				{{ range $key, $value := .SearchResults}}
 				  <tr>
-					<td>{{.Type}}</td>
 					<td>{{.Status}}</td>
-					<td>{{.Title}}</td>
-					<td>{{.Id}}</td>
-					<td>{{unescape .Message}}</td>
+					<td style="width:70%"><a href="{{$fullname}}/issues/{{.Id}}">{{.Title}}</a><br>{{unescape .Message}}</td>
 					<td>{{ if .Tags }}
 							{{ range $key, $value := .Tags}}
 								<a href="{{.FilterLink}}" title="{{.Description}}">{{.Name}}</a>
