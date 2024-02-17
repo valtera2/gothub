@@ -36,21 +36,21 @@ Quite the difference, isn't it?
 The `master` branch runs on the master branch of GotHub. This means that the instance is running a stable, tested version of GotHub that doesn't get updated as much as `dev`. Doesn't mean they're bad, though.
 
 `dev` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
-| Link | Cloudflare | Country | ISP | Branch |
-| -------- | ---------- | ----------- | ----- | ----- |
-| [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | Iceland | 1984 | master |
-| [gothub.frontendfriendly.xyz](https://gothub.frontendfriendly.xyz) | No | USA | Hetzner | master |
-| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | USA | Linode | master |
-| [gothub.lunar.icu](https://gothub.lunar.icu) | No | Germany | Avoro | master |
-| [gothub.no-logs.com](https://gothub.no-logs.com/) | No | Sweden | Vultr | master |
-| [g.opnxng.com](https://g.opnxng.com/) | No | Singapore | Vultr | master |
-| [gh.owo.si](https://gh.owo.si/) | No | Germany | Contabo | master |
-| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | No | GeoDNS (France/USA/India) | Orange S.A./Racknerd/Airtel | master |
-| [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | Germany | Hetzner | master |
-| [gothub.r4fo.com](https://gothub.r4fo.com) | No | Netherlands | Oracle | master | 
-| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | No | France | Orange S.A. | dev |
-| [gh.phreedom.club](https://gh.phreedom.club/) | No | Iceland | Flokinet | dev |
-| [gothub.ducks.party](https://gothub.ducks.party) | No | Netherlands | Timeweb | dev |
+| Link | Tor | Cloudflare | Country | ISP | Branch |
+| -------- | -------- | ---------- | ----------- | ----- | ----- |
+| [gh.bloatcat.tk](https://gh.bloatcat.tk) | No | No | Iceland | 1984 | master |
+| [gothub.frontendfriendly.xyz](https://gothub.frontendfriendly.xyz) | No | No | USA | Hetzner | master |
+| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
+| [gothub.lunar.icu](https://gothub.lunar.icu) | No | No | Germany | Avoro | master |
+| [gothub.no-logs.com](https://gothub.no-logs.com/) | No | No | Sweden | Vultr | master |
+| [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
+| [gh.owo.si](https://gh.owo.si/) | [Yes](http://gh.pk47sgwhncn5cgidm7bofngmh7lc7ukjdpk5bjwfemmyp27ovl25ikyd.onion/) | No | Germany | Contabo | master |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (France/USA/India) | Orange S.A./Racknerd/Airtel | master |
+| [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | No | Germany | Hetzner | master |
+| [gothub.r4fo.com](https://gothub.r4fo.com) | No | No | Netherlands | Oracle | master | 
+| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | France | Orange S.A. | dev |
+| [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
+| [gothub.ducks.party](https://gothub.ducks.party) | No | No | Netherlands | Timeweb | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
