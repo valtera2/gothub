@@ -47,7 +47,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.owo.si](https://gh.owo.si/) | [Yes](http://gh.pk47sgwhncn5cgidm7bofngmh7lc7ukjdpk5bjwfemmyp27ovl25ikyd.onion/) | No | Germany | Contabo | master |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (France/USA/India) | Orange S.A./Racknerd/Airtel | master |
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | No | Germany | Hetzner | master |
-| [gothub.r4fo.com](https://gothub.r4fo.com) | No | No | Netherlands | Oracle | master | 
+| [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | France | Orange S.A. | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
 | [gothub.ducks.party](https://gothub.ducks.party) | No | No | Netherlands | Timeweb | dev |
