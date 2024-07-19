@@ -3,7 +3,7 @@
 <main>
   {{ if .repo }} {{ range $key, $value := .repo}}
   <div class="button-parent">
-    <a href="/download/{{.Fullname}}/{{.DefaultBranch}}" class="button"
+    <a href="/{{.Fullname}}/archive/{{.DefaultBranch}}.zip" class="button"
       >Download (zip)</a
     >
     <a rel="noreferrer" href="https://github.com/{{.Fullname}}" class="button"
@@ -30,10 +30,23 @@
       ⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ No license 🌿
       {{.DefaultBranch}}
     </p>
-    {{ end }} {{ if .Language }}
-    <p>🗒️ {{range .Language}} {{.}} {{end}}</p>
-    {{end}} {{ if .CommitsBehind }} This repository is {{.CommitsBehind}}
-    commits behind its parent. {{end}}
+    <p><a href="/{{.Fullname}}/wiki">Wiki</a></p>
+    {{ end }} {{ if .Language }} {{range $o := .Language}}{{$o.Name}}
+    {{$o.Percent}}, {{end}}
+    <div class="lang-bar">
+      {{range $i, $o := .Language}}
+      <span style="width: {{$o.Percent}}; background-color: {{$o.Color}}">
+        &nbsp;
+      </span>
+      {{end}}
+    </div>
+    {{end}} {{ if or .CommitsAhead .CommitsBehind }}
+    <p>
+      This repository is {{if .CommitsBehind}} {{.CommitsBehind}} commits behind
+      {{end}} {{if and .CommitsBehind .CommitsAhead}} and {{end}} {{if
+      .CommitsAhead}} {{ .CommitsAhead }} commits ahead of {{end}} its parent.
+    </p>
+    {{end}}
   </div>
   {{end}} {{ if .files}}
   <div class="user-readme">

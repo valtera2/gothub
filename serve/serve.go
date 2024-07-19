@@ -15,6 +15,8 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/cache"
 	"github.com/gofiber/fiber/v2/middleware/compress"
 	"github.com/gofiber/fiber/v2/middleware/limiter"
+	//	For debugging purposes
+	//	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/template/html"
 
@@ -62,6 +64,10 @@ func Serve(port string) {
 	app.Use(cache.New(cache.Config{
 		Expiration: 5 * time.Minute,
 	}))
+	// For debugging purposes
+	// app.Use(logger.New(logger.Config{
+	// 	Format: "[${ip}]:${port} ${status} - ${method} ${path} ${queryParams}\n",
+	// }))
 
 	app.Use(compress.New(compress.Config{
 		Level: compress.LevelBestSpeed, // 1
@@ -86,13 +92,21 @@ func Serve(port string) {
 		MaxAge: 31536000,
 	}
 
+	proxying, ok := os.LookupEnv("GOTHUB_PROXYING_ENABLED")
+	if !ok {
+		proxying = "true"
+	}
 	// add global headers
 	app.Use(func(c *fiber.Ctx) error {
 		c.Set("X-Frame-Options", "SAMEORIGIN")
 		c.Set("X-XSS-Protection", "1; mode=block")
 		c.Set("X-Content-Type-Options", "nosniff")
 		c.Set("Referrer-Policy", "no-referrer")
-		c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
+		if proxying == "true" {
+			c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
+		} else {
+			c.Set("Content-Security-Policy", "default-src 'self' https://camo.githubusercontent.com https://avatars.githubusercontent.com https://user-images.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://gist.github.com; font-src 'self'; connect-src 'self' https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'")
+		}
 		c.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
 
 		return c.Next()
@@ -107,30 +121,98 @@ func Serve(port string) {
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
 	app.Get("/:user", pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
-		return nil
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
+			return nil
+		} else {
+			c.Redirect("https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4")
+			return nil
+		}
+	})
+	app.Get("/user-images/:id/:img", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://user-images.githubusercontent.com/"+c.Params("id")+"/"+c.Params("img")+"?v=4")
+			return nil
+		} else {
+			c.Redirect("https://user-images.githubusercontent.com/" + c.Params("id") + "/" + c.Params("img") + "?v=4")
+			return nil
+		}
 	})
 	app.Get("/:user/:repo", pages.HandleRepo)
+	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
+	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
+			return nil
+		} else {
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".diff")
+			return nil
+		}
+	})
+	app.Get("/:user/:repo/info/+", func(c *fiber.Ctx) error {
+		// This is needed but it looks like git doesn't send it. Or maybe i just shouldn't program at midnight
+		param := "?service=git-upload-pack"
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+".git/info/"+c.Params("+")+param)
+			return nil
+		} else {
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + ".git/info/" + c.Params("+") + param)
+			return nil
+		}
+	})
+	app.Post("/:user/:repo/git-upload-pack", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+".git/git-upload-pack")
+			return nil
+		} else {
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + ".git/git-upload-pack")
+			return nil
+		}
+	})
 	app.Get("/:user/:repo/blob/:branch/+", pages.FileView)
 	app.Get("/:user/:repo/tree/:branch/+", pages.DirView)
-	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
-	app.Get("/download/:user/:repo/:branch", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch")+".zip")
+	app.Get("/:user/:repo/wiki", func(c *fiber.Ctx) error {
+		c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/wiki/Home")
 		return nil
 	})
+	app.Get("/:user/:repo/wiki/:page", pages.WikiView)
+	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
+	app.Get("/:user/:repo/archive/:branch", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch"))
+			return nil
+		} else {
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch"))
+			return nil
+		}
+	})
+	app.Get("/raw/:user/:repo/:branch/+", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("+"))
+			return nil
+		} else {
+			c.Redirect("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+"))
+			return nil
+		}
+	})
 	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
-		return nil
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
+			return nil
+		} else {
+			c.Redirect("https://camo.githubusercontent.com/" + c.Params("p1") + "/" + c.Params("p2"))
+			return nil
+		}
 	})
 	app.Get("/gist/:user/:gistID", pages.HandleGist)
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
-		return nil
-	})
-
-	app.Get("/raw/:user/:repo/:branch/:file", func(c *fiber.Ctx) error {
-		utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("file"))
-		return nil
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
+			return nil
+		} else {
+			c.Redirect("https://gist.github.com/" + c.Params("user") + "/" + c.Params("gistID") + "/archive/" + c.Params("revision") + ".zip")
+			return nil
+		}
 	})
 
 	api := app.Group("/api")

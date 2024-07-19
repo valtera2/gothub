@@ -1,7 +1,7 @@
 version: "3"
 services:
   gothub:
-    image: codeberg.org/gothub/gothub:latest
+    image: codeberg.org/gothub/gothub:latest   # Master branch
     # image: codeberg.org/gothub/gothub:dev    # Dev branch
     restart: unless-stopped
     ports:
@@ -9,6 +9,7 @@ services:
     environment:
       - DOCKER=true
       - GOTHUB_SETUP_COMPLETE=false
+      - GOTHUB_PROXYING_ENABLED=true/false
       - GOTHUB_IP_LOGGED=true/false
       - GOTHUB_REQUEST_URL_LOGGED=true/false
       - GOTHUB_USER_AGENT_LOGGED=true/false
