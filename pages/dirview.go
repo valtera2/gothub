@@ -1,10 +1,11 @@
 package pages
 
 import (
-	"github.com/tidwall/gjson"
 	"log"
 	"net/http"
 	"os"
+
+	"github.com/tidwall/gjson"
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/gocolly/colly"
@@ -12,11 +13,16 @@ import (
 )
 
 type Dir struct {
-	Readme   string
-	Fullname string
-	DirName  string
-	Branch   string
+	Readme            string
+	Fullname          string
+	DirName           string
+	Branch            string
+//	TruncationWarning string
 }
+
+// TODO: Handle repository truncation warning.
+// Example text: "Sorry, we had to truncate this directory to 1,000 files.
+// 718 entries were omitted from the list. Latest commit info may be omitted."
 
 type DirFiles struct {
 	Name     string
@@ -26,6 +32,33 @@ type DirFiles struct {
 	Fullname string
 }
 
+// Given a gjson object, as well as branch name and fullname ('user/repository' format),
+// return an array of directory files
+func return_dir_files_array(dirList gjson.Result, branch string, fullname string) []DirFiles {
+	var dirFilesArray []DirFiles
+
+	dirList.ForEach(func(i, e gjson.Result) bool {
+		var FileType string
+		if e.Get("contentType").Str == "directory" {
+			FileType = "dir"
+		} else {
+			FileType = "file"
+		}
+
+		dirFilesArray = append(dirFilesArray, DirFiles{
+			Name: e.Get("name").Str,
+			// Path is the path to the file/folder from the repository root
+			Path:     e.Get("path").Str,
+			Type:     FileType,
+			Branch:   branch,
+			Fullname: fullname,
+		})
+
+		return true //keep iterating
+	})
+	return dirFilesArray
+
+}
 func DirView(c *fiber.Ctx) error {
 	var dirArray []Dir
 	var dirFilesArray []DirFiles
@@ -56,31 +89,19 @@ func DirView(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 
-	sc.OnResponse(func(r *colly.Response) {
-		jsonMess := string(r.Body)
+	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
+		jsonMess := e.Text
 		dirList := gjson.Get(jsonMess, "payload.tree.items")
-
-		dirList.ForEach(func(i, e gjson.Result) bool {
-			var FileType string
-			if e.Get("contentType").Str == "directory" {
-				FileType = "dir"
-			} else {
-				FileType = "file"
-			}
-
-			dirFilesArray = append(dirFilesArray, DirFiles{
-				Name: e.Get("name").Str,
-				// Path is the path to the file/folder from the repository root
-				Path:     e.Get("path").Str,
-				Type:     FileType,
-				Branch:   Scrape.Branch,
-				Fullname: Scrape.Fullname,
-			})
-
-			return true //keep iterating
-		})
-
+		dirFilesArray = return_dir_files_array(dirList, Scrape.Branch, Scrape.Fullname)
 	})
+
+	// Get repository truncation warning. This only works with js enabled, so it does not work with colly
+	/*
+	sc.OnHTML("[data-testid='repo-truncation-warning']", func(e *colly.HTMLElement) {
+		fmt.Printf("Truncation warning: %s", e.Text)
+		Scrape.TruncationWarning = e.Text
+		})
+	*/
 
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 	// Add scrape-based info to dirArray
