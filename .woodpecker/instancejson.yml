@@ -1,6 +1,6 @@
 # Credit to Hygna (https://codeberg.org/Hygna)
 steps:
-  - name: instancejson
+  instancejson:
     image: python:3-bullseye
     secrets: [ssh_key, mail]
     when:
