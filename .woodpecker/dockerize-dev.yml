@@ -1,5 +1,5 @@
-pipeline:
-  dockerize-dev:
+steps:
+  - name: dockerize-dev
     when:
       event: push
       branch: dev
