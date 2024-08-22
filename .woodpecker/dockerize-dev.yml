@@ -1,4 +1,4 @@
-pipeline:
+steps:
   dockerize-dev:
     when:
       event: push
