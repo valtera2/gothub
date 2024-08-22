@@ -1,5 +1,5 @@
-pipeline:
-  dockerize:
+steps:
+  name: dockerize
     when:
       branch: [ main, master ]
       event: push
