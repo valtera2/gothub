@@ -1,5 +1,5 @@
 steps:
-  name: dockerize
+  - name: dockerize
     when:
       branch: [ main, master ]
       event: push
