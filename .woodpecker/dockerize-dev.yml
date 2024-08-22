@@ -1,5 +1,5 @@
 steps:
-  - name: dockerize-dev
+  dockerize-dev:
     when:
       event: push
       branch: dev
