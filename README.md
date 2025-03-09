@@ -44,6 +44,9 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
 | [gothub.ducks.party](https://gothub.ducks.party) | No | No | Netherlands | Timeweb | dev |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
+| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
+| [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
 
 Have an instance you want on the list? Make an issue or PR!
 
