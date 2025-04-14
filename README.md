@@ -49,6 +49,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | No | Germany | Hetzner | master |
 | [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
 | [gothub.deep-swarm.xyz](https://gothub.deep-swarm.xyz) | [Yes](http://gothub.dswarmsikhttkg7jgsoyfiqpj3ighupfrvuz5ri3lu5q2dlqyrpgk7ad.onion/) | No | Luxembourg | BuyVM | master |
+| [gothub.franklyflawless.org](https://gothub.franklyflawless.org) | No | Germany | Hetzner | master |
 | [gothub.privacyredirect.com](https://gothub.privacyredirect.com) | No | No | Finland | Private WebHost | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
