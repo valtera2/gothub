@@ -1,12 +1,12 @@
-# GotHub
+# github
 
-**GotHub is looking for new maintainers. If you are interested, please checkout [#131](https://codeberg.org/gothub/gothub/issues/131).**
+###############Rishu Tamhanakar
 
 Alternative front-end for GitHub written with Go. (WIP)
 
-[![Matrix](https://img.shields.io/matrix/gothub:matrix.org?label=Matrix)](https://matrix.to/#/#gothub:matrix.org)
-[![Go Report Card](https://goreportcard.com/badge/codeberg.org/gothub/gothub)](https://goreportcard.com/report/codeberg.org/gothub/gothub)
-[![Website](https://img.shields.io/website?down_color=red&down_message=offline&up_color=green&up_message=online&url=https%3A%2F%2Fgothub.app)](https://gothub.app)
+[![Matrix](https://img.shields.io/matrix/github:matrix.org?label=Matrix)](https://matrix.to/#/#github:matrix.org)
+[![Go Report Card](https://goreportcard.com/badge/codeberg.org/github/github)](https://goreportcard.com/report/codeberg.org/github/github)
+[![Website](https://img.shields.io/website?down_color=red&down_message=offline&up_color=green&up_message=online&url=https%3A%2F%2Fgithub.app)](https://github.app)
 
 ## Features
 
@@ -20,7 +20,7 @@ Alternative front-end for GitHub written with Go. (WIP)
 
 Tested with PageSpeed Insights. Using ansible/ansible as a test repo.
 
-|                     | [GotHub](https://pagespeed.web.dev/analysis/https-gh-psf-lt-ansible-ansible/6ssup87ipo?form_factor=mobile) | [GitHub](https://pagespeed.web.dev/analysis/https-github-com-ansible-ansible/maetxu2zat?form_factor=mobile) |
+|                     | [github](https://pagespeed.web.dev/analysis/https-gh-psf-lt-ansible/6ssup87ipo?form_factor=mobile) | [GitHub](https://pagespeed.web.dev/analysis/https-github-com-ansible-ansible/maetxu2zat?form_factor=mobile) |
 | ------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Performance         | 100                                                                                                        | 81                                                                                                          |
 | Requests            | 3                                                                                                          | 88                                                                                                          |
@@ -33,24 +33,24 @@ Quite the difference, isn't it?
 
 ### Difference between branches
 
-The `master` branch runs on the master branch of GotHub. This means that the instance is running a stable, tested version of GotHub that doesn't get updated as much as `dev`. Doesn't mean they're bad, though.
+The `master` branch runs on the master branch of github. This means that the instance is running a stable, tested version of github that doesn't get updated as much as `dev`. Doesn't mean they're bad, though.
 
-`dev` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
+`dev` instances run on the dev branch of github. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Tor | Cloudflare | Country | ISP | Branch |
 | -------- | -------- | ---------- | ----------- | ----- | ----- |
-| [gothub.lunar.icu](https://gothub.lunar.icu) | No | No | Germany | Avoro | master |
+| [github.lunar.icu](https://github.lunar.icu) | No | No | Germany | Avoro | master |
 | [gh.owo.si](https://gh.owo.si/) | [Yes](http://gh.pk47sgwhncn5cgidm7bofngmh7lc7ukjdpk5bjwfemmyp27ovl25ikyd.onion/) | No | Germany | Contabo | master |
-| [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
-| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
+| [github.r4fo.com](https://github.r4fo.com) | [Yes](http://github.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
+| [github.dev.projectsegfau.lt](https://github.dev.projectsegfau.lt) | [Yes](http://github.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
-| [gothub.ducks.party](https://gothub.ducks.party) | No | No | Netherlands | Timeweb | dev |
-| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
-| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
+| [github.ducks.party](https://github.ducks.party) | No | No | Netherlands | Timeweb | dev |
+| [github.projectsegfau.lt](https://github.projectsegfau.lt) | [Yes](http://github.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
+| [github.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
 | [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
 
 Have an instance you want on the list? Make an issue or PR!
 
-You can find a json-list of the same in [gothub/gothub-instances](https://codeberg.org/gothub/gothub-instances).
+You can find a json-list of the same in [github/github-instances](https://codeberg.org/github/github-instances).
 
 ### Instance rules
 
@@ -68,18 +68,21 @@ These rules may change at any time, we will inform the current hosters in the li
 
 ## Setup
 
-See [gothub.app/docs](https://gothub.app/docs) for information about setting up GotHub.
+See [github.app/docs](https://github.app/docs) for information about setting up github.
 
 ## Scraping
 
-GotHub utilizes scraping powered by [Colly](http://go-colly.org/) to retrieve information from GitHub for everything except the explore page. By default, GotHub uses Chrome on Windows 10 as the user agent, but you can change it by setting the `GOTHUB_USER_AGENT` environment variable.
+github utilizes scraping powered by [Colly](http://go-colly.org/) to retrieve information from GitHub for everything except the explore page. By default, github uses Chrome on Windows 10 as the user agent, but you can change it by setting the `github user` environment variable.
 
 ## Funding
 
-Our domain [gothub.app](https://gothub.app) is funded by the [Project Segfault](https://projectsegfau.lt) team, which is our only expense other than blood, sweat and tears. So, if you'd like to donate to GotHub, you can donate it to your favourite instance host or [Project Segfault](https://projectsegfau.lt/donate).
+Our domain [github.app](https://github.app) is funded by the [Project Segfault](https://projectsegfau.lt) team, which is our only expense other than blood, sweat and tears. So, if you'd like to donate to github, you can donate it to your favourite instance host or [Project Segfault](https://projectsegfau.lt/donate).
 
 ## DMCA/Legal notice
 
-All content shown on a GotHub instance is from GitHub. Any issues with content shown on a GotHub instance need to be reported to GitHub, not the instance host's internet or domain provider.
+All content shown on a github instance is from GitHub. Any issues with content shown on a github instance need to be reported to GitHub, not the instance host's internet or domain provider.
 
-GitHub is a registered trademark of GitHub, Inc. GotHub is not affiliated with GitHub, Inc.
+GitHub is a registered trademark of GitHub, Inc. github is not affiliated with GitHub, Inc.
+
+
+###############TRADEMARK BY RISHU
