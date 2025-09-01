@@ -38,22 +38,15 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 `dev` instances run on the dev branch of GotHub. This might mean they are more up-to-date than other instances, but at the same time, they might not be (instance admin might not always update their instance, no auto-updates etc.). You can get the latest and greatest straight out of Git, but you could meet on bugs and other nasty things.
 | Link | Tor | Cloudflare | Country | ISP | Branch |
 | -------- | -------- | ---------- | ----------- | ----- | ----- |
-| [gh.bloat.cat](https://gh.bloat.cat) | No | No | Germany | Datalix | master |
-| [gothub.frontendfriendly.xyz](https://gothub.frontendfriendly.xyz) | No | No | USA | Hetzner | master |
-| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | No | No | Germany | Avoro | master |
-| [gothub.no-logs.com](https://gothub.no-logs.com/) | No | No | Sweden | Vultr | master |
-| [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
 | [gh.owo.si](https://gh.owo.si/) | [Yes](http://gh.pk47sgwhncn5cgidm7bofngmh7lc7ukjdpk5bjwfemmyp27ovl25ikyd.onion/) | No | Germany | Contabo | master |
-| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
-| [gh.whateveritworks.org](https://gh.whateveritworks.org) | No | No | Germany | Hetzner | master |
 | [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
-| [gothub.deep-swarm.xyz](https://gothub.deep-swarm.xyz) | [Yes](http://gothub.dswarmsikhttkg7jgsoyfiqpj3ighupfrvuz5ri3lu5q2dlqyrpgk7ad.onion/) | No | Luxembourg | BuyVM | master |
-| [gothub.franklyflawless.org](https://gothub.franklyflawless.org) | No | Germany | Hetzner | master |
-| [gothub.privacyredirect.com](https://gothub.privacyredirect.com) | No | No | Finland | Private WebHost | dev |
 | [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
 | [gh.phreedom.club](https://gh.phreedom.club/) | No | No | Iceland | Flokinet | dev |
 | [gothub.ducks.party](https://gothub.ducks.party) | No | No | Netherlands | Timeweb | dev |
+| [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
+| [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
+| [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
 
 Have an instance you want on the list? Make an issue or PR!
 
