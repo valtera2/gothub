@@ -48,6 +48,11 @@ pre {
 #wrap {
   display: flex;
 }
+
+nav {
+  background-color: var(--background);
+}
+
 .navbar {
   display: flex;
   align-items: center;
@@ -56,8 +61,6 @@ pre {
   padding: 8px;
 
   margin-bottom: 8px;
-
-  background-color: var(--background);
 }
 
 .index-gh {
@@ -375,6 +378,20 @@ a:hover {
     flex-direction: column;
   }
 }
+
 .cl {
   padding-left: 8px;
+}
+
+.skip-link {
+  text-decoration: underline;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }

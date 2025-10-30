@@ -1,7 +1,7 @@
 {{ template "header" .}}
 
 <!-- prettier-ignore -->
-<main class="margin-ow">
+<main id="main" class="margin-ow">
   {{ if .wiki }} {{ range $key, $value := .wiki}}
   <div id="wrap">
   <div>
@@ -12,7 +12,7 @@
     </p>
     <hr style="border-color: #252525;">
     <div style="margin-right: auto; width: 50vw;">
-      {{ unescape .PageContent }} 
+      {{ unescape .PageContent }}
     </div>
   </div>
   <div class="user-readme float-right">
