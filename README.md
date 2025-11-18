@@ -68,7 +68,7 @@ These rules may change at any time, we will inform the current hosters in the li
 
 ## Setup
 
-See [gothub.app/docs](https://gothub.app/docs) for information about setting up GotHub.
+See [codeberg.org/gothub/docs](https://codeberg.org/gothub/docs) for information about setting up GotHub.
 
 ## Scraping
 
