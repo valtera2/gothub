@@ -47,6 +47,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
 | [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
 | [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
+| [gothub.libre.tw](https://gothub.libre.tw) | No |  No | France | Orange | dev |
 
 Have an instance you want on the list? Make an issue or PR!
 
@@ -68,7 +69,7 @@ These rules may change at any time, we will inform the current hosters in the li
 
 ## Setup
 
-See [gothub.app/docs](https://gothub.app/docs) for information about setting up GotHub.
+See [codeberg.org/gothub/docs](https://codeberg.org/gothub/docs) for information about setting up GotHub.
 
 ## Scraping
 
