@@ -71,7 +71,7 @@ func HandleUser(c *fiber.Ctx) error {
 			Scrape.Login = e.ChildText("span[itemprop*='additionalName']")
 			Scrape.Name = e.ChildText("span[itemprop*='name']")
 			Scrape.Bio = e.ChildText("div[data-bio-text] div")
-			Scrape.AvatarUrl = e.ChildAttr("img[alt*='Avatar']", "src")
+			Scrape.AvatarUrl = e.ChildAttr("img.avatar", "src")
 			// Metadata
 			Scrape.Location = e.ChildText("li[itemprop*='homeLocation'] span")
 			Scrape.Timezone = e.ChildText("li[itemprop*='localTime'] span")
