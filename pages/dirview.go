@@ -91,7 +91,7 @@ func DirView(c *fiber.Ctx) error {
 
 	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text
-		dirList := gjson.Get(jsonMess, "payload.tree.items")
+		dirList := gjson.Get(jsonMess, "payload.codeViewTreeRoute.tree.items")
 		dirFilesArray = return_dir_files_array(dirList, Scrape.Branch, Scrape.Fullname)
 	})
 

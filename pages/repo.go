@@ -95,10 +95,10 @@ func HandleRepo(c *fiber.Ctx) error {
 	})
 
 	// jq '.props.initialPayload.overview.overviewFiles[]|select(.tabName == "README").richText'
-	sc.OnHTML("div.Layout-main react-partial script", func(e *colly.HTMLElement) {
+	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text
 
-		result := gjson.Get(jsonMess, "props.initialPayload.overview.overviewFiles")
+		result := gjson.Get(jsonMess, "payload.codeViewRepoRoute.overview.overviewFiles")
 		result.ForEach(func(i, e gjson.Result) bool {
 			if e.Get("tabName").Str == "README" {
 				unsanitizedOutput := e.Get("richText").Str
@@ -107,7 +107,7 @@ func HandleRepo(c *fiber.Ctx) error {
 			}
 			return true // keep iterating
 		})
-		result = gjson.Get(jsonMess, "props.initialPayload.tree.items")
+		result = gjson.Get(jsonMess, "payload.codeViewRepoRoute.tree.items")
 		//jq '.props.initialPayload.tree.items'
 		result.ForEach(func(i, e gjson.Result) bool {
 			var FileType string
@@ -121,7 +121,7 @@ func HandleRepo(c *fiber.Ctx) error {
 				Name:          e.Get("name").Str,
 				Path:          e.Get("path").Str,
 				Type:          FileType,
-				DefaultBranch: gjson.Get(jsonMess, "props.initialPayload.repo.defaultBranch").Str,
+				DefaultBranch: gjson.Get(jsonMess, "payload.codeViewLayoutRoute.repo.defaultBranch").Str,
 				Fullname:      Scrape.Fullname,
 			})
 
