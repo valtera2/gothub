@@ -1,6 +1,6 @@
 steps:
   - name: dockerize-dev
-		image: woodpeckerci/plugin-docker-buildx:6.0.3
+    image: woodpeckerci/plugin-docker-buildx:6.0.3
     settings:
       repo: codeberg.org/gothub/gothub
       registry: https://codeberg.org/v2
