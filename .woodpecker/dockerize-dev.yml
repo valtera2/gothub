@@ -1,17 +1,16 @@
 steps:
-  dockerize-dev:
-    when:
-      event: push
-      branch: dev
+  - name: dockerize-dev
     image: woodpeckerci/plugin-docker-buildx
     settings:
-      dockerfile: DockerfileDev
-      registry: https://codeberg.org/v2
       repo: codeberg.org/gothub/gothub
+      registry: https://codeberg.org/v2
+      dockerfile: DockerfileDev
       platforms: linux/amd64,linux/arm64
-      tag: dev
+      tag: dev, latest
       username:
         from_secret: user
       password:
         from_secret: passwd
-    secrets: [user, passwd]
+    when:
+      branch: dev
+      event: push
