@@ -1,4 +1,4 @@
-- name: dockerize-dev:
+- name: dockerize-dev
   when:
     event: push
     branch: dev
