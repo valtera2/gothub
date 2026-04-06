@@ -74,8 +74,8 @@ func HandleRepo(c *fiber.Ctx) error {
 	}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	Scrape.Fullname = c.Params("user") + "/" + repoUrl
 	sc.OnHTML("div.Layout-sidebar", func(e *colly.HTMLElement) {
-		Scrape.Fullname = c.Params("user") + "/" + repoUrl
 		Scrape.Description = e.ChildText("p.f4")
 		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
 		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
