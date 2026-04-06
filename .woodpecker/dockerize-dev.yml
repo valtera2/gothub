@@ -6,7 +6,7 @@ steps:
       registry: https://codeberg.org/v2
       dockerfile: DockerfileDev
       platforms: linux/amd64,linux/arm64
-      tag: dev
+			tag: dev, latest
       username:
         from_secret: user
       password:
