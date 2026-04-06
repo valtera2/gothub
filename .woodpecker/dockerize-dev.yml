@@ -2,7 +2,7 @@
   image: woodpeckerci/plugin-docker-buildx
   settings:
     repo: codeberg.org/gothub/gothub
-		registry: https://codeberg.org/v2
+    registry: https://codeberg.org/v2
     dockerfile: DockerfileDev
     platforms: linux/amd64,linux/arm64
     tag: dev
