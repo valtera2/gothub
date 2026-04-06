@@ -1,5 +1,6 @@
 steps:
   - name: dockerize-dev
+		privileged: true
     image: woodpeckerci/plugin-docker-buildx
     settings:
       repo: codeberg.org/gothub/gothub
