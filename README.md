@@ -48,6 +48,8 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.hyperreal.coffee](https://gh.hyperreal.coffee) | No | No | USA | Linode | master |
 | [g.opnxng.com](https://g.opnxng.com/) | No | No | Singapore | Vultr | master |
 | [gothub.libre.tw](https://gothub.libre.tw) | No |  No | France | Orange | dev |
+| [gothub.wuemeli.com](https://gothub.wuemeli.com/) | No |  No | Switzerland | Swisscom | master |
+
 
 Have an instance you want on the list? Make an issue or PR!
 
