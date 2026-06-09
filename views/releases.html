@@ -1,0 +1,40 @@
+{{ template "header" .}}
+
+<main>
+	<a rel="noreferrer" href="https://github.com/{{.path}}" class="button">View on GitHub</a>
+	{{ if .releases }} {{ range $key, $value := .releases}}
+		<h2><a href="{{.Tree}}" >{{.Name }}</a></h2>
+		<b>Type: {{.Type}}</b>
+		<blockquote>
+			{{unescape .ReleaseContent}}
+		</blockquote>
+		<b>{{.AssetCount}} files</b><br>
+		<blockquote>
+			{{ range $key, $value := .Assets }}
+				<a href="{{.Link}}">{{.Name}}</a>    {{.Size}}<br>
+			{{ end }}
+		</blockquote>
+		<b>Contributors</b><br>
+		<blockquote>
+			{{.Contributors}}
+		</blockquote>
+		<br>
+		{{ if eq .TotalReactions "" }}
+			<b>No reactions.</b>
+		{{ else }}
+			<b>{{.TotalReactions}} people reacted.</b>
+			<blockquote>
+				<div>
+					{{ range $key, $value := .Reactions }}
+						<button>{{.Name}} {{.Count}}</button>
+					{{end}}
+				</div>
+			</blockquote>
+		{{ end }}
+	{{ end }} {{ else }}
+		<h2>Releases not found</h2>
+		<p>Doesn't exist.</p>
+	{{ end }}
+	</p>
+</main>
+{{ template "footer" .}}
