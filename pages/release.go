@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/gocolly/colly"
@@ -13,6 +14,7 @@ import (
 
 type Release struct {
 	Name           string
+	Link           string
 	ReleasedOn     string
 	ReleasedBy     string
 	CommitSince    string
@@ -60,11 +62,14 @@ func ReleaseView(c *fiber.Ctx) error {
 	}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
-	sc.OnHTML("div.flex-items-end", func(e *colly.HTMLElement) {
+	sc.OnHTML("div.Box-body", func(e *colly.HTMLElement) {
 		Scrape.ReleasedBy = e.ChildText("a.text-bold")
-		Scrape.ReleasedOn = e.ChildText("relative-time")
-		Scrape.CommitSince = strings.TrimSuffix(e.ChildText("a[href*='/']"), " commits")
-		Scrape.CommitSince = strings.TrimSuffix(e.ChildText("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/compare/']"), " commits")
+		dateString := e.ChildAttr("relative-time", "datetime")
+		parsedDate, parsedDateError := time.Parse(time.RFC3339, dateString)
+		if parsedDateError == nil {
+			Scrape.ReleasedOn = parsedDate.Local().Format("2 Jan 2006 15:04:05 MST")
+		}
+		Scrape.CommitSince = strings.TrimSuffix(e.ChildText("div[data-turbo-frame] a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/compare/']"), " commits")
 		Scrape.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/tree/']", "href")
 		Scrape.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/commit/']", "href")
 	})
@@ -77,7 +82,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	})
 	// Check if the release notes are in <pre> form if it isn't markdown
 	if Scrape.ReleaseContent == "" {
-		sc.OnHTML("div.Box-body pre", func(e *colly.HTMLElement) {
+		sc.OnHTML("div.Box-body > pre", func(e *colly.HTMLElement) {
 			Content, _ := e.DOM.Html()
 			Scrape.ReleaseContent = "<pre>" + strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1) + "</pre>"
 		})
@@ -86,7 +91,10 @@ func ReleaseView(c *fiber.Ctx) error {
 		Scrape.AssetCount = e.ChildText("details summary span.Counter")
 		Scrape.TotalReactions = strings.TrimSuffix(e.ChildText("div.comment-reactions div.color-fg-muted"), " people reacted")
 		e.ForEach("ul li", func(i int, el *colly.HTMLElement) {
-			Scrape.Contributors = append(Scrape.Contributors, strings.TrimPrefix(el.ChildAttr("a img", "alt"), "@"))
+			contributor := strings.TrimPrefix(el.ChildAttr("a img", "alt"), "@")
+			if contributor != "" {
+				Scrape.Contributors = append(Scrape.Contributors, contributor)
+			}
 		})
 		e.ForEach("div.js-comment-reactions-options button", func(i int, el *colly.HTMLElement) {
 			Scrape.Reactions = append(Scrape.Reactions, Reactions{
@@ -101,9 +109,9 @@ func ReleaseView(c *fiber.Ctx) error {
 	sc2.OnHTML("ul", func(e *colly.HTMLElement) {
 		e.ForEach("li", func(i int, el *colly.HTMLElement) {
 			Scrape.Assets = append(Scrape.Assets, Assets{
-				Name: el.ChildText("div.col-lg-9 a span"),
-				Link: el.ChildAttr("div.col-lg-9 a", "href"),
-				Size: el.ChildText("div.pl-1 span.text-sm-left"),
+				Name: el.ChildText("a span"),
+				Link: el.ChildAttr("a", "href"),
+				Size: el.ChildText(".Box-row > :last-child > :nth-child(2)"),
 			})
 		})
 	})
@@ -116,7 +124,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	releaseArray = append(releaseArray, Scrape)
 
 	return c.Render("release", fiber.Map{
-		"title":   "Release " + c.Params("release") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"title":   "Release " + c.Params("release") + " for " + c.Params("user") + "/" + c.Params("repo"),
 		"release": releaseArray,
 	})
 }

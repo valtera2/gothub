@@ -1,23 +1,49 @@
 {{ template "header" .}}
 
-<main>
-	{{ if .release }} {{ range $key, $value := .release}}
-		<p>ReleasedOn: {{.ReleasedOn}}</p>
-		<p>ReleasedBy: {{.ReleasedBy}}</p>
-		<p>CommitSince: {{.CommitSince}}</p>
-		<p>Tree: {{.Tree}}</p>
-		<p>Commit: {{.Commit}}</p>
-		<p>Type: {{.Type}}</p>
-		<p>Contributors: {{.Contributors}}</p>
-		<p>AssetCount: {{.AssetCount}}</p>
-		<p>Assets: {{.Assets}}</p>
-		<p>TotalReactions: {{.TotalReactions}}</p>
-		<p>Reactions: {{.Reactions}}</p>
-		<p>Content:</p>
-		{{ unescape .ReleaseContent }}
-	{{ end }} {{ else }}
+<main id="main">
+<h1>{{.title}}</h1>
+{{ if .release }} {{ range $key, $value := .release }}
+	{{ if .ReleasedOn }}
+	<p>Released on: {{.ReleasedOn}}</p>
+	{{ end }}
+	<p>Released by: <a href="/{{.ReleasedBy}}">{{.ReleasedBy}}</a></p>
+	<p>Commits since this release: {{.CommitSince}}</p>
+	<p>Tree: <a href="{{.Tree}}" >{{.Tree}}</a></p>
+	<p>Commit: <a href="{{.Commit}}">{{.Commit}}</a></p>
+	{{ if .Type }}
+	<p>Type: {{.Type}}</p>
+	{{ else }}
+	<p>Type: None</p>
+	{{ end }}
+	<span>Contributors:</span>
+	{{ if .Contributors }}
+	<ul>
+		{{ range .Contributors }} {{ if . }}
+		<li><a href="/{{.}}">{{.}}</a></li>
+		{{ end }} {{ end }}
+	</ul>
+	{{ else }}
+	<span>None</span>
+	{{ end }}
+	<p>Asset count: {{.AssetCount}}</p>
+	<p>Assets:</p>
+	<ul>
+		{{ range .Assets }}
+		<li><a href="{{.Link}}">{{.Name}} {{ if .Size }}({{.Size}}){{ end }}</a></li>
+		{{ end }}
+	</ul>
+	<p>Total reaction count: {{.TotalReactions}}</p>
+	<span>Reactions:</span>
+	{{ range .Reactions }}
+		<span class="index-gh">{{.Name}} {{.Count}}</span>
+	{{ end }}
+	<p>Content:</p>
+	<div class="box">
+	{{ unescape .ReleaseContent }}
+	</div>
+{{ end }} {{ else }}
 	<h2>Release not found</h2>
 	<p>That release doesn't exist.</p>
-	{{ end }}
+{{ end }}
 </main>
 {{ template "footer" .}}
