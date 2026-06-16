@@ -1,0 +1,53 @@
+{{ template "header" .}}
+
+<main id="main">
+<h1>{{.title}}</h1>
+<a rel="noreferrer" href="https://github.com/{{.path}}" class="button"
+	>View on GitHub
+</a>
+{{ if .releases }} {{ range $key, $value := .releases}}
+	<h2><a href="{{.Link}}" >{{.Name}}</a> </h2>
+	{{ if .ReleasedOn }}
+	<p>Released on: {{.ReleasedOn}}</p>
+	{{ end }}
+	<p>Released by: <a href="/{{.ReleasedBy}}">{{.ReleasedBy}}</a></p>
+	<p>Tree: <a href="{{.Tree}}" >{{.Tree}}</a></p>
+	<p>Commit: <a href="{{.Commit}}">{{.Commit}}</a></p>
+	{{ if .Type }}
+	<p>Type: {{.Type}}</p>
+	{{ else }}
+	<p>Type: None</p>
+	{{ end }}
+	<p>Asset count: {{.AssetCount}}</p>
+	<p>Assets:</p>
+	<ul>
+		{{ range .Assets }}
+		<li><a href="{{.Link}}">{{.Name}} {{ if .Size }}({{.Size}}){{ end }}</a></li>
+		{{ end }}
+	</ul>
+	<span>Contributors:</span>
+	{{ if .Contributors }}
+	<ul>
+		{{ range .Contributors }} {{ if . }}
+		<li><a href="/{{.}}">{{.}}</a></li>
+		{{ end }} {{ end }}
+	</ul>
+	{{ else }}
+	<span>None<span>
+	{{ end }}
+	<p>Total reaction count: {{.TotalReactions}}</p>
+	<span>Reactions:</span>
+	{{ range .Reactions }}
+		<span class="index-gh">{{.Name}} {{.Count}}</span>
+	{{ end }}
+	<p>Content:</p>
+	<div class="box">
+	{{unescape .ReleaseContent}}
+	</div>
+{{ end }} {{ else }}
+	<h2>Releases not found</h2>
+	<p>Doesn't exist.</p>
+{{ end }}
+</p>
+</main>
+{{ template "footer" .}}

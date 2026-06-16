@@ -195,6 +195,18 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/:user/:repo/releases", pages.ReleasesView)
+	app.Get("/:user/:repo/releases/:release", pages.ReleaseView)
+	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
+	app.Get("/:user/:repo/releases/download/:release/:item", func(c *fiber.Ctx) error {
+		if proxying == "true" {
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download"+c.Params("release")+"/"+c.Params("item"))
+			return nil
+		} else {
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download" + c.Params("release") + "/" + c.Params("item"))
+			return nil
+		}
+	})
 	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
 		if proxying == "true" {
 			utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
