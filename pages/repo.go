@@ -75,15 +75,19 @@ func HandleRepo(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	Scrape.Fullname = c.Params("user") + "/" + repoUrl
-	sc.OnHTML("div.Layout-sidebar", func(e *colly.HTMLElement) {
+	sc.OnHTML("div[data-selector='repos-split-pane-content']", func(e *colly.HTMLElement) {
 		Scrape.Description = e.ChildText("p.f4")
 		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
 		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
 		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/forks' i] strong")
 		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
+		if Scrape.License == "" {
+			Scrape.License = e.ChildText("div[data-component='PageLayout.Pane'] summary.Link--muted")
+		}
+		Scrape.DefaultBranch = e.ChildText("#ref-picker-repos-header-ref-selector")
 		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
-			Scrape.Tags = append(Scrape.Tags, strings.TrimPrefix(el.Attr("data-octo-dimensions"), "topic:"))
+			Scrape.Tags = append(Scrape.Tags, strings.TrimSpace(el.Text))
 		})
 	})
 	sc.OnHTML("div.Box-body div.d-flex div span", func(e *colly.HTMLElement) {
@@ -140,9 +144,6 @@ func HandleRepo(c *fiber.Ctx) error {
 	})
 	sc.OnHTML("div#repository-container-header", func(e *colly.HTMLElement) {
 		Scrape.Parent = e.ChildText("span.text-small a")
-	})
-	sc.OnHTML("summary[title*='Switch branches or tags']", func(e *colly.HTMLElement) {
-		Scrape.DefaultBranch = e.ChildText("span.css-truncate-target")
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
 
