@@ -83,7 +83,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
 		if Scrape.License == "" {
-			Scrape.License = e.ChildText("div[data-component='PageLayout.Pane'] summary.Link--muted")
+			Scrape.License = strings.Replace(e.ChildText("div[data-component='PageLayout.Pane'] summary.Link--muted"), " found", "", 1)
 		}
 		Scrape.DefaultBranch = e.ChildText("#ref-picker-repos-header-ref-selector")
 		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
