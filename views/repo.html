@@ -22,7 +22,7 @@
     <p>{{.Description}}</p>
     {{ end }} {{ if .Link }} <a href="{{.Link}}">{{.Link}}</a> {{end}} {{ if
     .Tags }}
-    <p>Tags: {{range .Tags}} {{.}} {{end}}</p>
+    <p>Tags: {{range $i, $o := .Tags}}{{if $i}}, {{end}}{{.}}{{end}}</p>
     {{end}} {{ if .License }}
     <p>
       ⭐ {{.Stars}} 🍴 {{.Forks}} 👀 {{.Watchers}} ⚖️ {{.License}} 🌿
@@ -34,8 +34,7 @@
       {{.DefaultBranch}}
     </p>
     <p><a href="/{{.Fullname}}/wiki">Wiki</a></p>
-    {{ end }} {{ if .Language }} {{range $o := .Language}}{{$o.Name}}
-    {{$o.Percent}}, {{end}}
+    {{ end }} {{ if .Language }} {{range $i, $o := .Language}}{{if $i}}, {{end}}{{$o.Name}} {{$o.Percent}}{{end}}
     <div class="lang-bar">
       {{range $i, $o := .Language}}
       <span style="width: {{$o.Percent}}; background-color: {{$o.Color}}">
