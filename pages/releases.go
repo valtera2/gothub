@@ -41,7 +41,7 @@ func ReleasesView(c *fiber.Ctx) error {
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 
-	sc.OnHTML("div[class='d-flex flex-column flex-md-row tmp-my-5 flex-justify-center']", func(e *colly.HTMLElement) {
+	sc.OnHTML("section", func(e *colly.HTMLElement) {
 		release := Release{}
 
 		release.Name = e.ChildText(".Link--primary")

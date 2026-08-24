@@ -311,6 +311,14 @@ a:hover {
   background-color: var(--secondary-background);
 }
 
+/*URI: /:user/:repo/releases */
+.releases {
+  background-color: var(--background);
+  padding: 8px;
+  margin: 8px;
+  border-radius: 4px;
+}
+
 /* Overwrite */
 
 .no-margin {
