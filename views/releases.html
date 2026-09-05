@@ -6,6 +6,7 @@
 	>View on GitHub
 </a>
 {{ if .releases }} {{ range $key, $value := .releases}}
+<div class="releases">
 	<h2><a href="{{.Link}}" >{{.Name}}</a> </h2>
 	{{ if .ReleasedOn }}
 	<p>Released on: {{.ReleasedOn}}</p>
@@ -44,6 +45,7 @@
 	<div class="box">
 	{{unescape .ReleaseContent}}
 	</div>
+</div>
 {{ end }} {{ else }}
 	<h2>Releases not found</h2>
 	<p>Doesn't exist.</p>
