@@ -10,7 +10,7 @@ assignees: ""
   BEFORE TRYING TO REPORT A BUG:
 
   * Use the search function to check if there is already an issue open for your problem!
-  * Read the docs (docs.gothub.app)
+  * Read the docs (codeberg.org/gothub/docs)
 
   If you want to suggest a new feature please use "Feature request" instead
   If you want to suggest an enhancement to an existing feature please use "Enhancement" instead

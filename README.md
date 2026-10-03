@@ -6,7 +6,7 @@ Alternative front-end for GitHub written with Go. (WIP)
 
 [![Matrix](https://img.shields.io/matrix/gothub:matrix.org?label=Matrix)](https://matrix.to/#/#gothub:matrix.org)
 [![Go Report Card](https://goreportcard.com/badge/codeberg.org/gothub/gothub)](https://goreportcard.com/report/codeberg.org/gothub/gothub)
-[![Website](https://img.shields.io/website?down_color=red&down_message=offline&up_color=green&up_message=online&url=https%3A%2F%2Fgothub.app)](https://gothub.app)
+[![Codeberg](https://img.shields.io/badge/Codeberg-gothub%2Fgothub-blue?logo=codeberg)](https://codeberg.org/gothub/gothub)
 
 ## Features
 
@@ -40,10 +40,8 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | -------- | -------- | ---------- | ----------- | ----- | ----- |
 | [gothub.lunar.icu](https://gothub.lunar.icu) | No | No | Germany | Avoro | master |
 | [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
-| [gothub.dev.projectsegfau.lt](https://gothub.dev.projectsegfau.lt) | [Yes](http://gothub.dev.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | India | Airtel | dev |
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
 | [gothub.libre.tw](https://gothub.libre.tw) | No |  No | France | Orange | dev |
-| [gothub.wuemeli.com](https://gothub.wuemeli.com/) | No |  No | Switzerland | Swisscom | master |
 
 
 Have an instance you want on the list? Make an issue or PR!
@@ -74,7 +72,7 @@ GotHub utilizes scraping powered by [Colly](http://go-colly.org/) to retrieve in
 
 ## Funding
 
-Our domain [gothub.app](https://gothub.app) is funded by the [Project Segfault](https://projectsegfau.lt) team, which is our only expense other than blood, sweat and tears. So, if you'd like to donate to GotHub, you can donate it to your favourite instance host or [Project Segfault](https://projectsegfau.lt/donate).
+GotHub has no expenses other than blood, sweat and tears. So, if you'd like to donate to GotHub, you can donate it to your favourite instance host.
 
 ## DMCA/Legal notice
 
