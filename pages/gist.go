@@ -14,7 +14,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
 )
@@ -54,12 +53,7 @@ func HandleGist(c *fiber.Ctx) error {
 	// Scraping
 	Scrape := Gist{}
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("gist.github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("gist.github.com"), colly.UserAgent(utils.UserAgent()))
 
 	sc.OnHTML("div.gisthead", func(e *colly.HTMLElement) {
 		Scrape.Refname = c.Params("user") + "/" + c.Params("gistID")

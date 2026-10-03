@@ -3,7 +3,6 @@ package pages
 import (
 	"log"
 	"net/http"
-	"os"
 	"strings"
 	"time"
 
@@ -34,12 +33,7 @@ func ReleasesView(c *fiber.Ctx) error {
 
 	// Scraping
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 
 	sc.OnHTML("section", func(e *colly.HTMLElement) {
 		release := Release{}
@@ -67,7 +61,7 @@ func ReleasesView(c *fiber.Ctx) error {
 		release.ReleaseContent = sanitised
 
 		// Scrape assets from the fragment page
-		sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+		sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 		sc2.OnHTML("ul", func(e *colly.HTMLElement) {
 			e.ForEach("li", func(i int, el *colly.HTMLElement) {
 				assetNameSpans := strings.Split(el.ChildText("a span"), "(")

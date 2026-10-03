@@ -3,6 +3,7 @@ package pages
 import (
 	"bufio"
 	"bytes"
+	"codeberg.org/gothub/gothub/utils"
 	"context"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
@@ -13,7 +14,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"os"
 	"regexp"
 	"strings"
 )
@@ -88,12 +88,7 @@ func HandleCommit(c *fiber.Ctx) error {
 
 	// Scraping
 	Scrape := Commit{}
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	sc.OnHTML("div.commit", func(e *colly.HTMLElement) {
 		Scrape.CommitName = e.ChildText("div.commit-title")
 		Scrape.CommitDesc = e.ChildText("div.commit-desc pre")

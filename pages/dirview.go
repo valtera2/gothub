@@ -3,7 +3,6 @@ package pages
 import (
 	"log"
 	"net/http"
-	"os"
 
 	"github.com/tidwall/gjson"
 
@@ -82,12 +81,7 @@ func DirView(c *fiber.Ctx) error {
 	Scrape.DirName = c.Params("+")
 	Scrape.Branch = c.Params("branch")
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 
 	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text

@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 
@@ -70,12 +69,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	// Scraping
 	Scrape := Repo{}
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	Scrape.Fullname = c.Params("user") + "/" + repoUrl
 	sc.OnHTML("div[data-selector='repos-split-pane-content']", func(e *colly.HTMLElement) {
 		Scrape.Description = e.ChildText("p.f4")

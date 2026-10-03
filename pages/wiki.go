@@ -6,7 +6,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"log"
 	"net/http"
-	"os"
 	"regexp"
 	"strings"
 )
@@ -45,12 +44,7 @@ func WikiView(c *fiber.Ctx) error {
 	// Scraping
 	Scrape := Wiki{}
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	sc.OnHTML("div#repository-container-header", func(e *colly.HTMLElement) {
 		Scrape.RepoUser = e.ChildText("span.author a")
 		Scrape.RepoName = e.ChildText("strong a")

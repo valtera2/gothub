@@ -3,7 +3,6 @@ package pages
 import (
 	"log"
 	"net/http"
-	"os"
 	"strings"
 	"time"
 
@@ -57,12 +56,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	// Scraping
 	Scrape := Release{}
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	sc.OnHTML("div.Box-body", func(e *colly.HTMLElement) {
 		Scrape.ReleasedBy = e.ChildText("a.text-bold")
 		Scrape.ReleasedByLink = userLink(e.ChildAttr("a.text-bold", "href"))
@@ -107,7 +101,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/" + c.Params("release"))
 	// Scrape assets from the fragment page
-	sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	sc2.OnHTML("ul", func(e *colly.HTMLElement) {
 		e.ForEach("li", func(i int, el *colly.HTMLElement) {
 			Scrape.Assets = append(Scrape.Assets, Assets{
