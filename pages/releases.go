@@ -1,8 +1,6 @@
 package pages
 
 import (
-	"log"
-	"net/http"
 	"strings"
 	"time"
 
@@ -19,21 +17,10 @@ func ReleasesView(c *fiber.Ctx) error {
 		branchExists = "/tree/" + c.Params("branch")
 	}
 	repoUrl := strings.TrimSuffix(c.Params("repo"), ".git")
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + repoUrl + "/releases")
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Releases for " + c.Params("user") + "/" + repoUrl + branchExists + " not found",
-		})
-	}
-
 	// Scraping
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 
 	sc.OnHTML("section", func(e *colly.HTMLElement) {
 		release := Release{}
@@ -102,6 +89,9 @@ func ReleasesView(c *fiber.Ctx) error {
 	})
 
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + "/releases")
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Releases for "+c.Params("user")+"/"+repoUrl+branchExists+" not found")
+	}
 
 	return c.Render("releases", fiber.Map{
 		"title":    "Releases for " + c.Params("user") + "/" + repoUrl,

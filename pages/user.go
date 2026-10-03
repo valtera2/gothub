@@ -52,12 +52,16 @@ func HandleUser(c *fiber.Ctx) error {
 	// Scraping
 	Scrape := User{}
 	sc1 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc1)
 
 	sc1.OnHTML("div[itemscope]", func(e *colly.HTMLElement) {
 		Scrape.Type = e.Attr("itemtype")
 	})
 
 	sc1.Visit("https://github.com/" + c.Params("user") + "/")
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "User "+c.Params("user")+" not found")
+	}
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	if Scrape.Type == "http://schema.org/Person" {
 		sc.OnHTML("div.js-profile-editable-replace", func(e *colly.HTMLElement) {

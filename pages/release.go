@@ -1,8 +1,6 @@
 package pages
 
 import (
-	"log"
-	"net/http"
 	"strings"
 	"time"
 
@@ -41,22 +39,11 @@ type Reactions struct {
 func ReleaseView(c *fiber.Ctx) error {
 	var releaseArray []Release
 
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/" + c.Params("release"))
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Release" + c.Params("release") + "not found",
-		})
-	}
-
 	// Scraping
 	Scrape := Release{}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 	sc.OnHTML("div.Box-body", func(e *colly.HTMLElement) {
 		Scrape.ReleasedBy = e.ChildText("a.text-bold")
 		Scrape.ReleasedByLink = userLink(e.ChildAttr("a.text-bold", "href"))
@@ -100,6 +87,9 @@ func ReleaseView(c *fiber.Ctx) error {
 		})
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/" + c.Params("release"))
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Release "+c.Params("release")+" not found")
+	}
 	// Scrape assets from the fragment page
 	sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	sc2.OnHTML("ul", func(e *colly.HTMLElement) {

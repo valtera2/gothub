@@ -2,8 +2,6 @@ package pages
 
 import (
 	"fmt"
-	"log"
-	"net/http"
 	"strconv"
 	"strings"
 
@@ -55,21 +53,11 @@ func HandleRepo(c *fiber.Ctx) error {
 		branchExists = "/tree/" + c.Params("branch")
 	}
 	repoUrl := strings.TrimSuffix(c.Params("repo"), ".git")
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Repository " + c.Params("user") + "/" + repoUrl + branchExists + " not found",
-		})
-	}
 	// Scraping
 	Scrape := Repo{}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 	Scrape.Fullname = c.Params("user") + "/" + repoUrl
 	sc.OnHTML("div[data-selector='repos-split-pane-content']", func(e *colly.HTMLElement) {
 		Scrape.Description = e.ChildText("p.f4")
@@ -147,6 +135,9 @@ func HandleRepo(c *fiber.Ctx) error {
 		Scrape.Parent = e.ChildText("span.text-small a")
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + branchExists)
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Repository "+c.Params("user")+"/"+repoUrl+branchExists+" not found")
+	}
 
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)

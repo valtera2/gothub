@@ -4,8 +4,6 @@ import (
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/gocolly/colly"
 	"github.com/gofiber/fiber/v2"
-	"log"
-	"net/http"
 	"regexp"
 	"strings"
 )
@@ -29,22 +27,11 @@ type Sidebar struct {
 func WikiView(c *fiber.Ctx) error {
 	var wikiArray []Wiki
 
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/wiki/" + c.Params("page"))
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Wiki" + c.Params("page") + "not found",
-		})
-	}
-
 	// Scraping
 	Scrape := Wiki{}
 
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 	sc.OnHTML("div#repository-container-header", func(e *colly.HTMLElement) {
 		Scrape.RepoUser = e.ChildText("span.author a")
 		Scrape.RepoName = e.ChildText("strong a")
@@ -71,6 +58,9 @@ func WikiView(c *fiber.Ctx) error {
 
 	})
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/wiki/" + c.Params("page"))
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Wiki "+c.Params("page")+" not found")
+	}
 	// Add scrape-based info to wikiArray
 	wikiArray = append(wikiArray, Scrape)
 
