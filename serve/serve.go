@@ -140,6 +140,7 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/gist/:user", pages.HandleGistUser)
 	app.Get("/:user/:repo", pages.HandleRepo)
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {

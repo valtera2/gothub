@@ -1,0 +1,26 @@
+{{ template "header" .}}
+
+<main id="main">
+  <div class="button-parent">
+    <a rel="noreferrer" href="https://gist.github.com/{{.user}}" class="button">View on GitHub</a>
+  </div>
+  <div class="user-readme">
+    <h3>{{.user}}'s gists</h3>
+    {{ range .gists }}
+    <a class="user-repo-card" href="{{.Link}}">
+      <p class="user-repo-header">{{.Name}}</p>
+      {{ if .Description }}
+      <p>{{.Description}}</p>
+      {{ end }}
+    </a>
+    {{ else }}
+    <p>No gists.</p>
+    {{ end }} {{ if .pagination }}
+    <p>
+      {{ range .pagination }}<a href="{{.Link}}" class="button">{{.Label}}</a>
+      {{ end }}
+    </p>
+    {{ end }}
+  </div>
+</main>
+{{ template "footer" .}}
