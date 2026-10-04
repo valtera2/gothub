@@ -77,9 +77,6 @@ func HandleRepo(c *fiber.Ctx) error {
 	Scrape.Fullname = c.Params("user") + "/" + repoUrl
 	sc.OnHTML("div[data-selector='repos-split-pane-content']", func(e *colly.HTMLElement) {
 		Scrape.Description = e.ChildText("p.f4")
-		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
-		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
-		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/forks' i] strong")
 		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
 		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
 		if Scrape.License == "" {
@@ -102,7 +99,18 @@ func HandleRepo(c *fiber.Ctx) error {
 	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text
 
-		result := gjson.Get(jsonMess, "payload.codeViewRepoRoute.overview.overviewFiles")
+		route := gjson.Get(jsonMess, "payload.codeViewRepoRoute")
+		if !route.Exists() {
+			route = gjson.Get(jsonMess, "payload.codeViewTreeRoute")
+		}
+
+		if about := gjson.Get(jsonMess, "payload.sidebarAbout"); about.Exists() {
+			Scrape.Stars = about.Get("stargazerCount").String()
+			Scrape.Watchers = about.Get("watcherCount").String()
+			Scrape.Forks = about.Get("forksCount").String()
+		}
+
+		result := route.Get("overview.overviewFiles")
 		result.ForEach(func(i, e gjson.Result) bool {
 			if e.Get("tabName").Str == "README" {
 				unsanitizedOutput := e.Get("richText").Str
@@ -111,7 +119,7 @@ func HandleRepo(c *fiber.Ctx) error {
 			}
 			return true // keep iterating
 		})
-		result = gjson.Get(jsonMess, "payload.codeViewRepoRoute.tree.items")
+		result = route.Get("tree.items")
 		//jq '.props.initialPayload.tree.items'
 		result.ForEach(func(i, e gjson.Result) bool {
 			var FileType string
