@@ -91,10 +91,12 @@ func HandleUser(c *fiber.Ctx) error {
 			Scrape.Status = e.ChildText("div.user-status-circle-badge div.user-status-message-wrapper div")
 			Scrape.StatusEmoji = e.ChildAttr("div.user-status-circle-badge div.user-status-emoji-container g-emoji", "alias")
 		})
-		// Contributions
-		sc.OnHTML("div.js-yearly-contributions", func(e *colly.HTMLElement) {
-			Scrape.Contributions = e.ChildText("h2")
+		// Contributions (lazy-loaded on the profile page, so fetch the fragment directly)
+		scContrib := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+		scContrib.OnHTML("h2#js-contribution-activity-description", func(e *colly.HTMLElement) {
+			Scrape.Contributions = strings.Join(strings.Fields(e.Text), " ")
 		})
+		scContrib.Visit("https://github.com/users/" + c.Params("user") + "/contributions")
 	} else if Scrape.Type == "http://schema.org/Code" {
 		sc.OnHTML("div.container-xl div.flex-md-items-center div.flex-1", func(e *colly.HTMLElement) {
 			// Main info

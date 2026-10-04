@@ -53,7 +53,7 @@
     </p>
     {{ end }} {{ if .Company }}
     <p>🏢 {{.Company}}</p>
-    {{ end }} {{ if eq .Type "http://schema.org/Person" }}
+    {{ end }} {{ if and (eq .Type "http://schema.org/Person") .Contributions }}
     <p>
       ✏️ {{ if .Name }} {{.Name}} {{ else }} {{.Login}} {{ end }} has made
       {{.Contributions}}
