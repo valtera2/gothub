@@ -87,6 +87,8 @@ func Serve(port string) {
 
 	app.Use(cache.New(cache.Config{
 		Expiration: 5 * time.Minute,
+		// Keep Location on cached redirects
+		StoreResponseHeaders: true,
 	}))
 	// For debugging purposes
 	// app.Use(logger.New(logger.Config{
