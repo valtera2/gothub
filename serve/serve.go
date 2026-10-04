@@ -197,6 +197,9 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/:user/:repo/raw/:branch/+", func(c *fiber.Ctx) error {
+		return c.Redirect("/raw/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+"))
+	})
 	app.Get("/:user/:repo/releases", pages.ReleasesView)
 	app.Get("/:user/:repo/releases/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
