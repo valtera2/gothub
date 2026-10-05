@@ -205,10 +205,10 @@ func Serve(port string) {
 	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/download/:release/:item", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download"+c.Params("release")+"/"+c.Params("item"))
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download/"+c.Params("release")+"/"+c.Params("item"))
 			return nil
 		} else {
-			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download" + c.Params("release") + "/" + c.Params("item"))
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download/" + c.Params("release") + "/" + c.Params("item"))
 			return nil
 		}
 	})
