@@ -280,6 +280,18 @@ a:hover {
   flex-direction: row;
 }
 
+.clone-cmd {
+  display: inline-block;
+  text-align: left;
+  background-color: var(--background-darker);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
 .file-list {
   list-style-type: none;
   padding: 0;
