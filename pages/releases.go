@@ -53,8 +53,8 @@ func ReleasesView(c *fiber.Ctx) error {
 		}
 		release.ReleasedBy = e.ChildText("img.avatar + a")
 
-		release.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/tree/']", "href")
-		release.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/commit/']", "href")
+		release.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/tree/']", "href")
+		release.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/commit/']", "href")
 		release.Type = e.ChildText("[data-pjax='#repo-content-pjax-container'] .Label--large")
 
 		// Not sure if there's a quicker/nicer way to get this html
