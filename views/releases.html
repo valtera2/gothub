@@ -11,7 +11,7 @@
 	{{ if .ReleasedOn }}
 	<p>Released on: {{.ReleasedOn}}</p>
 	{{ end }}
-	<p>Released by: <a href="/{{.ReleasedBy}}">{{.ReleasedBy}}</a></p>
+	<p>Released by: {{ if .ReleasedByLink }}<a href="{{.ReleasedByLink}}">{{.ReleasedBy}}</a>{{ else }}{{.ReleasedBy}}{{ end }}</p>
 	<p>Tree: <a href="{{.Tree}}" >{{.Tree}}</a></p>
 	<p>Commit: <a href="{{.Commit}}">{{.Commit}}</a></p>
 	{{ if .Type }}

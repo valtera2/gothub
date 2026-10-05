@@ -52,6 +52,7 @@ func ReleasesView(c *fiber.Ctx) error {
 			release.ReleasedOn = parsedDate.Local().Format("2 Jan 2006 15:04:05 MST")
 		}
 		release.ReleasedBy = e.ChildText("img.avatar + a")
+		release.ReleasedByLink = userLink(e.ChildAttr("img.avatar + a", "href"))
 
 		release.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/tree/']", "href")
 		release.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/commit/']", "href")
