@@ -25,6 +25,9 @@ func FileView(c *fiber.Ctx) error {
 		ToString(&file).
 		Fetch(context.Background())
 	if err != nil {
+		if requests.HasStatusErr(err, 404) {
+			return c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
+		}
 		return c.Status(404).Render("error", fiber.Map{
 			"error": err,
 		})
