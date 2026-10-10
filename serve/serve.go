@@ -61,36 +61,9 @@ func Serve(port string) {
 		},
 	})
 
-	app.Use(cache.New(cache.Config{
-		Expiration: 5 * time.Minute,
-	}))
-	// For debugging purposes
-	// app.Use(logger.New(logger.Config{
-	// 	Format: "[${ip}]:${port} ${status} - ${method} ${path} ${queryParams}\n",
-	// }))
-
 	app.Use(compress.New(compress.Config{
 		Level: compress.LevelBestSpeed, // 1
 	}))
-
-	app.Use(recover.New())
-
-	ratelimiter := limiter.New(limiter.Config{
-		Max:        5,
-		Expiration: 5 * time.Minute,
-		LimitReached: func(c *fiber.Ctx) error {
-			return c.Status(429).Render("ratelimit_gt", fiber.Map{
-				"Title":  "Rate limit exceeded",
-				"branch": utils.Branch,
-			})
-		},
-	})
-
-	staticConfig := fiber.Static{
-		Compress: true,
-		// Cache-Control: max-age=31536000
-		MaxAge: 31536000,
-	}
 
 	proxying, ok := os.LookupEnv("GOTHUB_PROXYING_ENABLED")
 	if !ok {
@@ -111,6 +84,35 @@ func Serve(port string) {
 
 		return c.Next()
 	})
+
+	app.Use(cache.New(cache.Config{
+		Expiration: 5 * time.Minute,
+		// Keep Location on cached redirects
+		StoreResponseHeaders: true,
+	}))
+	// For debugging purposes
+	// app.Use(logger.New(logger.Config{
+	// 	Format: "[${ip}]:${port} ${status} - ${method} ${path} ${queryParams}\n",
+	// }))
+
+	app.Use(recover.New())
+
+	ratelimiter := limiter.New(limiter.Config{
+		Max:        5,
+		Expiration: 5 * time.Minute,
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(429).Render("ratelimit_gt", fiber.Map{
+				"Title":  "Rate limit exceeded",
+				"branch": utils.Branch,
+			})
+		},
+	})
+
+	staticConfig := fiber.Static{
+		Compress: true,
+		// Cache-Control: max-age=31536000
+		MaxAge: 31536000,
+	}
 
 	app.Get("/", pages.HandleIndex)
 	app.Static("/css", "./public/css", staticConfig)
@@ -195,15 +197,18 @@ func Serve(port string) {
 			return nil
 		}
 	})
+	app.Get("/:user/:repo/raw/:branch/+", func(c *fiber.Ctx) error {
+		return c.Redirect("/raw/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+"))
+	})
 	app.Get("/:user/:repo/releases", pages.ReleasesView)
 	app.Get("/:user/:repo/releases/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/download/:release/:item", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download"+c.Params("release")+"/"+c.Params("item"))
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download/"+c.Params("release")+"/"+c.Params("item"))
 			return nil
 		} else {
-			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download" + c.Params("release") + "/" + c.Params("item"))
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download/" + c.Params("release") + "/" + c.Params("item"))
 			return nil
 		}
 	})

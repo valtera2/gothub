@@ -17,6 +17,7 @@ type Release struct {
 	Link           string
 	ReleasedOn     string
 	ReleasedBy     string
+	ReleasedByLink string
 	CommitSince    string
 	Tree           string
 	Commit         string
@@ -64,6 +65,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
 	sc.OnHTML("div.Box-body", func(e *colly.HTMLElement) {
 		Scrape.ReleasedBy = e.ChildText("a.text-bold")
+		Scrape.ReleasedByLink = userLink(e.ChildAttr("a.text-bold", "href"))
 		dateString := e.ChildAttr("relative-time", "datetime")
 		parsedDate, parsedDateError := time.Parse(time.RFC3339, dateString)
 		if parsedDateError == nil {
@@ -127,4 +129,12 @@ func ReleaseView(c *fiber.Ctx) error {
 		"title":   "Release " + c.Params("release") + " for " + c.Params("user") + "/" + c.Params("repo"),
 		"release": releaseArray,
 	})
+}
+
+// Bots release under /apps/<name>, which GotHub has no page for.
+func userLink(href string) string {
+	if strings.HasPrefix(href, "/apps/") {
+		return ""
+	}
+	return href
 }

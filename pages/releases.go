@@ -46,15 +46,16 @@ func ReleasesView(c *fiber.Ctx) error {
 
 		release.Name = e.ChildText(".Link--primary")
 		release.Link = e.ChildAttr(".Link--primary", "href")
-		dateString := e.ChildAttr("div.mb-2.f4.tmp-mr-3.tmp-mr-md-0.col-12.tmp-pt-1.tmp-pt-sm-0 relative-time", "datetime")
+		dateString := e.ChildAttr("relative-time", "datetime")
 		parsedDate, parsedDateError := time.Parse(time.RFC3339, dateString)
 		if parsedDateError == nil {
 			release.ReleasedOn = parsedDate.Local().Format("2 Jan 2006 15:04:05 MST")
 		}
 		release.ReleasedBy = e.ChildText("img.avatar + a")
+		release.ReleasedByLink = userLink(e.ChildAttr("img.avatar + a", "href"))
 
-		release.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/tree/']", "href")
-		release.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+c.Params("repo")+"/commit/']", "href")
+		release.Tree = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/tree/']", "href")
+		release.Commit = e.ChildAttr("a[href*='/"+c.Params("user")+"/"+repoUrl+"/commit/']", "href")
 		release.Type = e.ChildText("[data-pjax='#repo-content-pjax-container'] .Label--large")
 
 		// Not sure if there's a quicker/nicer way to get this html
@@ -82,7 +83,9 @@ func ReleasesView(c *fiber.Ctx) error {
 			})
 		})
 
-		sc2.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/expanded_assets/" + strings.TrimPrefix(release.Name, c.Params("repo")+" v"))
+		if _, tag, found := strings.Cut(release.Link, "/releases/tag/"); found {
+			sc2.Visit("https://github.com/" + c.Params("user") + "/" + repoUrl + "/releases/expanded_assets/" + tag)
+		}
 
 		release.AssetCount = e.ChildText("details summary span.Counter")
 

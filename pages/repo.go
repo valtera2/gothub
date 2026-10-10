@@ -1,9 +1,11 @@
 package pages
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/tidwall/gjson"
@@ -77,14 +79,7 @@ func HandleRepo(c *fiber.Ctx) error {
 	Scrape.Fullname = c.Params("user") + "/" + repoUrl
 	sc.OnHTML("div[data-selector='repos-split-pane-content']", func(e *colly.HTMLElement) {
 		Scrape.Description = e.ChildText("p.f4")
-		Scrape.Stars = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/stargazers' i] strong")
-		Scrape.Watchers = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/watchers' i] strong")
-		Scrape.Forks = e.ChildText("a[href*='/" + c.Params("user") + "/" + repoUrl + "/forks' i] strong")
 		Scrape.Link = e.ChildAttr("span.css-truncate a.text-bold", "href")
-		Scrape.License = e.ChildText("a[data-analytics-event*='{\"category\":\"Repository Overview\",\"action\":\"click\",\"label\":\"location:sidebar;file:license\"}']")
-		if Scrape.License == "" {
-			Scrape.License = strings.Replace(e.ChildText("div[data-component='PageLayout.Pane'] summary.Link--muted"), " found", "", 1)
-		}
 		Scrape.DefaultBranch = e.ChildText("#ref-picker-repos-header-ref-selector")
 		e.ForEach("a.topic-tag", func(i int, el *colly.HTMLElement) {
 			Scrape.Tags = append(Scrape.Tags, strings.TrimSpace(el.Text))
@@ -102,16 +97,28 @@ func HandleRepo(c *fiber.Ctx) error {
 	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text
 
-		result := gjson.Get(jsonMess, "payload.codeViewRepoRoute.overview.overviewFiles")
+		route := gjson.Get(jsonMess, "payload.codeViewRepoRoute")
+		if !route.Exists() {
+			route = gjson.Get(jsonMess, "payload.codeViewTreeRoute")
+		}
+
+		if about := gjson.Get(jsonMess, "payload.sidebarAbout"); about.Exists() {
+			Scrape.Stars = formatCount(about.Get("stargazerCount").Int())
+			Scrape.Watchers = formatCount(about.Get("watcherCount").Int())
+			Scrape.Forks = formatCount(about.Get("forksCount").Int())
+		}
+
+		result := route.Get("overview.overviewFiles")
 		result.ForEach(func(i, e gjson.Result) bool {
 			if e.Get("tabName").Str == "README" {
 				unsanitizedOutput := e.Get("richText").Str
 				readmeOutput = strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(unsanitizedOutput))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://user-images.githubusercontent.com", "/user-images", -1)
-				return false
+			} else if e.Get("preferredFileType").Str == "license" {
+				Scrape.License = e.Get("tabName").Str
 			}
 			return true // keep iterating
 		})
-		result = gjson.Get(jsonMess, "payload.codeViewRepoRoute.tree.items")
+		result = route.Get("tree.items")
 		//jq '.props.initialPayload.tree.items'
 		result.ForEach(func(i, e gjson.Result) bool {
 			var FileType string
@@ -156,4 +163,15 @@ func HandleRepo(c *fiber.Ctx) error {
 		"files":  repoFilesArray,
 		"readme": readmeOutput,
 	})
+}
+
+func formatCount(n int64) string {
+	switch {
+	case n >= 999_950:
+		return fmt.Sprintf("%.1fm", float64(n)/1_000_000)
+	case n >= 1_000:
+		return fmt.Sprintf("%.1fk", float64(n)/1_000)
+	default:
+		return strconv.FormatInt(n, 10)
+	}
 }
