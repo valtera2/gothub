@@ -49,6 +49,10 @@
       .CommitsAhead}} {{ .CommitsAhead }} commits ahead of {{end}} its parent.
     </p>
     {{end}}
+    <p class="center">
+      Clone:
+      <code class="clone-cmd">git clone https://github.com/{{.Fullname}}.git</code>
+    </p>
   </div>
   {{end}} {{ if .files}}
   <div class="user-readme">
