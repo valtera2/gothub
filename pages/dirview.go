@@ -1,9 +1,6 @@
 package pages
 
 import (
-	"log"
-	"net/http"
-	"os"
 
 	"github.com/tidwall/gjson"
 
@@ -64,30 +61,14 @@ func DirView(c *fiber.Ctx) error {
 	var dirFilesArray []DirFiles
 	var readmeOutput string
 
-	resp, statusErr := http.Get("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Directory " + c.Params("+") + " not found",
-		})
-	}
-
 	// Scraping
 	Scrape := Dir{}
 	Scrape.Fullname = c.Params("user") + "/" + c.Params("repo")
 	Scrape.DirName = c.Params("+")
 	Scrape.Branch = c.Params("branch")
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 
 	sc.OnHTML("react-app script[data-target]", func(e *colly.HTMLElement) {
 		jsonMess := e.Text
@@ -104,6 +85,9 @@ func DirView(c *fiber.Ctx) error {
 	*/
 
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Directory "+c.Params("+")+" not found")
+	}
 	// Add scrape-based info to dirArray
 	dirArray = append(dirArray, Scrape)
 	return c.Render("dir", fiber.Map{

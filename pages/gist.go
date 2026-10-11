@@ -13,8 +13,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"html/template"
 	"log"
-	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
 )
@@ -39,27 +37,11 @@ func HandleGist(c *fiber.Ctx) error {
 	var gistArray []Gist
 	var gistFilesArray []GistFiles
 
-	resp, statusErr := http.Get("https://gists.github.com/" + c.Params("user") + "/" + c.Params("gistID"))
-	if statusErr != nil {
-		log.Println(statusErr)
-	}
-	if resp.StatusCode == 404 {
-		// I need a better way to do this
-		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": "Gist repository " + c.Params("user") + "/" + c.Params("gistID") + " not found",
-		})
-	}
-
 	// Scraping
 	Scrape := Gist{}
 
-	UserAgent, ok := os.LookupEnv("GOTHUB_USER_AGENT")
-	if !ok {
-		UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
-	}
-
-	sc := colly.NewCollector(colly.AllowedDomains("gist.github.com"), colly.UserAgent(UserAgent))
+	sc := colly.NewCollector(colly.AllowedDomains("gist.github.com"), colly.UserAgent(utils.UserAgent()))
+	scrapeErr := utils.WatchScrapeError(sc)
 
 	sc.OnHTML("div.gisthead", func(e *colly.HTMLElement) {
 		Scrape.Refname = c.Params("user") + "/" + c.Params("gistID")
@@ -128,6 +110,9 @@ func HandleGist(c *fiber.Ctx) error {
 	})
 
 	sc.Visit("https://gist.github.com/" + c.Params("user") + "/" + c.Params("gistID") + "/")
+	if scrapeErr.Err != nil {
+		return scrapeErr.Render(c, "Gist repository "+c.Params("user")+"/"+c.Params("gistID")+" not found")
+	}
 	// Add scrape-based info to gistArray
 	gistArray = append(gistArray, Scrape)
 
