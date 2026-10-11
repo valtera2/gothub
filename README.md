@@ -42,6 +42,7 @@ The `master` branch runs on the master branch of GotHub. This means that the ins
 | [gothub.r4fo.com](https://gothub.r4fo.com) | [Yes](http://gothub.r4focoma7gu2zdwwcjjad47ysxt634lg73sxmdbkdozanwqslho5ohyd.onion/) | No | Netherlands | Oracle | master | 
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion/) | No | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
 | [gothub.libre.tw](https://gothub.libre.tw) | No |  No | France | Orange | dev |
+| [gothub.utilibre.org](https://gothub.utilibre.org) | No | Yes | Germany | Hetzner | dev |
 
 
 Have an instance you want on the list? Make an issue or PR!
