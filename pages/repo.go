@@ -142,11 +142,12 @@ func HandleRepo(c *fiber.Ctx) error {
 	// Add scrape-based info to repoArray
 	repoArray = append(repoArray, Scrape)
 	return c.Render("repo", fiber.Map{
-		"title":  c.Params("user") + "/" + repoUrl + branchExists,
-		"branch": utils.Branch,
-		"repo":   repoArray,
-		"files":  repoFilesArray,
-		"readme": readmeOutput,
+		"title":   c.Params("user") + "/" + repoUrl + branchExists,
+		"branch":  utils.Branch,
+		"repo":    repoArray,
+		"files":   repoFilesArray,
+		"readme":  readmeOutput,
+		"baseUrl": c.BaseURL(),
 	})
 }
 
