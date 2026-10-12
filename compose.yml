@@ -18,6 +18,7 @@ services:
       - GOTHUB_INSTANCE_COUNTRY=
       - GOTHUB_INSTANCE_PROVIDER=
       - GOTHUB_INSTANCE_CLOUDFLARE=true/false
+      - GOTHUB_CACHE_MAX_SIZE_MB=0
     healthcheck:
       test: wget -nv --tries=1 --spider http://127.0.0.1:3000/api/v1/version || exit 1
       interval: 30s
