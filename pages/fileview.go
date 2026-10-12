@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"errors"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -33,9 +34,19 @@ func FileView(c *fiber.Ctx) error {
 	url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+")
 	err := requests.
 		URL(url).
-		ToString(&file).
+		Handle(utils.ToStringLimit(&file, utils.MaxHighlightSize)).
 		Fetch(context.Background())
 	if err != nil {
+		if errors.Is(err, utils.ErrTooLarge) {
+			return c.Render("file", fiber.Map{
+				"title":      c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
+				"branch":     utils.Branch,
+				"fullname":   c.Params("user") + "/" + c.Params("repo"),
+				"name":       c.Params("+"),
+				"fileBranch": c.Params("branch"),
+				"tooLarge":   true,
+			})
+		}
 		if requests.HasStatusErr(err, 404) {
 			return c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 		}

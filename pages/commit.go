@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"errors"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -53,12 +54,26 @@ func HandleCommit(c *fiber.Ctx) error {
 	if scrapeErr.Err != nil {
 		return scrapeErr.Render(c, "Commit "+c.Params("commit")+" not found")
 	}
+	if len(Scrape.PreviousCommit) > 7 {
+		Minus := len(Scrape.PreviousCommit) - 7
+		Scrape.PreviousCommit = Scrape.PreviousCommit[:len(Scrape.PreviousCommit)-Minus]
+	}
+	// Add scrape-based info to commitArray
+	commitArray = append(commitArray, Scrape)
+
 	var file string
 	url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".patch"
 	err := requests.
 		URL(url).
-		ToString(&file).
+		Handle(utils.ToStringLimit(&file, utils.MaxHighlightSize)).
 		Fetch(context.Background())
+	if errors.Is(err, utils.ErrTooLarge) {
+		return c.Render("commit", fiber.Map{
+			"title":    "Commit " + Scrape.CommitName + " | " + c.Params("user") + "/" + c.Params("repo"),
+			"commit":   commitArray,
+			"tooLarge": true,
+		})
+	}
 	if err != nil {
 		return c.Status(404).Render("error", fiber.Map{
 			"branch": utils.Branch,
@@ -94,13 +109,6 @@ func HandleCommit(c *fiber.Ctx) error {
 	formatter.WriteCSS(cssw, style)
 	writer.Flush()
 	cssw.Flush()
-
-	if len(Scrape.PreviousCommit) > 7 {
-		Minus := len(Scrape.PreviousCommit) - 7
-		Scrape.PreviousCommit = Scrape.PreviousCommit[:len(Scrape.PreviousCommit)-Minus]
-	}
-	// Add scrape-based info to commitArray
-	commitArray = append(commitArray, Scrape)
 
 	return c.Render("commit", fiber.Map{
 		"branch": utils.Branch,

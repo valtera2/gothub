@@ -1,7 +1,7 @@
 {{ template "header" .}}
 
 <main id="main">
-  {{ if or .file (eq .type "img") }}
+  {{ if or .file (eq .type "img") .tooLarge }}
   <style>
     // prettier-ignore
     {{.css}}
@@ -30,7 +30,9 @@
         >Raw</a
       >
     </div>
-    {{ if eq .type "img" }}
+    {{ if .tooLarge }}
+    <p>This file is too large to display.</p>
+    {{ else if eq .type "img" }}
     <img src="/raw/{{.fullname}}/{{.fileBranch}}/{{.name}}" alt="{{.name}}" />
     {{else}} {{ .file }} {{end}}
   </div>

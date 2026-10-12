@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"errors"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -28,9 +29,10 @@ type Gist struct {
 }
 
 type GistFiles struct {
-	Name string
-	File template.HTML
-	Css  template.CSS
+	Name     string
+	File     template.HTML
+	Css      template.CSS
+	TooLarge bool
 }
 
 func HandleGist(c *fiber.Ctx) error {
@@ -62,16 +64,26 @@ func HandleGist(c *fiber.Ctx) error {
 	})
 
 	sc.OnHTML("div.repository-content.gist-content", func(e *colly.HTMLElement) {
+		// The limit is shared by all files, or many files just under it would add up.
+		var remaining int64 = utils.MaxHighlightSize
 		e.ForEach("div.file-header", func(i int, el *colly.HTMLElement) {
 			var file string
 			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.Button", "href")
 			err := requests.
 				URL(url).
-				ToString(&file).
+				Handle(utils.ToStringLimit(&file, remaining)).
 				Fetch(context.Background())
+			if errors.Is(err, utils.ErrTooLarge) {
+				gistFilesArray = append(gistFilesArray, GistFiles{
+					Name:     el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"),
+					TooLarge: true,
+				})
+				return
+			}
 			if err != nil {
 				log.Println(err)
 			}
+			remaining -= int64(len(file))
 
 			lexer := lexers.Match(el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"))
 			if lexer == nil {

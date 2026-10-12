@@ -38,7 +38,9 @@
       >
     </p>
   </div>
-  {{end}} {{ .file}} {{ else }}
+  {{end}} {{ if .tooLarge }}
+  <p>This diff is too large to display.</p>
+  {{ else }} {{ .file}} {{ end }} {{ else }}
   <h2>Commit not found</h2>
   <p>That commit doesn't exist.</p>
   {{ end }}
