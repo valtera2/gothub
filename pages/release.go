@@ -110,6 +110,7 @@ func ReleaseView(c *fiber.Ctx) error {
 	releaseArray = append(releaseArray, Scrape)
 
 	return c.Render("release", fiber.Map{
+		"branch":  utils.Branch,
 		"title":   "Release " + c.Params("release") + " for " + c.Params("user") + "/" + c.Params("repo"),
 		"release": releaseArray,
 	})

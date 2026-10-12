@@ -122,7 +122,8 @@ func HandleUser(c *fiber.Ctx) error {
 		})
 	} else {
 		return c.Status(404).Render("error", fiber.Map{
-			"error": "User " + c.Params("user") + " not found",
+			"branch": utils.Branch,
+			"error":  "User " + c.Params("user") + " not found",
 		})
 	}
 	sc.OnHTML("div.js-pinned-items-reorder-container", func(e *colly.HTMLElement) {
