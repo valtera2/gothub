@@ -131,6 +131,13 @@ func Serve(port string) {
 	app.Static("/logo.svg", "./public/assets/logo.svg", staticConfig)
 	app.Get("/about", pages.HandleAbout)
 	app.Get("/explore", ratelimiter, pages.HandleExplore)
+	app.Get("/:user.png", func(c *fiber.Ctx) error {
+		url := "https://avatars.githubusercontent.com/" + c.Params("user")
+		if proxying == "true" {
+			return utils.ProxyRequest(c, url)
+		}
+		return c.Redirect(url)
+	})
 	app.Get("/:user", pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
 		if proxying == "true" {
