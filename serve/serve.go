@@ -155,20 +155,22 @@ func Serve(port string) {
 	app.Get("/:user/:repo/info/+", func(c *fiber.Ctx) error {
 		// This is needed but it looks like git doesn't send it. Or maybe i just shouldn't program at midnight
 		param := "?service=git-upload-pack"
+		repo := strings.TrimSuffix(c.Params("repo"), ".git")
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+".git/info/"+c.Params("+")+param)
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/info/"+c.Params("+")+param)
 			return nil
 		} else {
-			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + ".git/info/" + c.Params("+") + param)
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + repo + ".git/info/" + c.Params("+") + param)
 			return nil
 		}
 	})
 	app.Post("/:user/:repo/git-upload-pack", func(c *fiber.Ctx) error {
+		repo := strings.TrimSuffix(c.Params("repo"), ".git")
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+".git/git-upload-pack")
+			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/git-upload-pack")
 			return nil
 		} else {
-			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + ".git/git-upload-pack")
+			c.Redirect("https://github.com/" + c.Params("user") + "/" + repo + ".git/git-upload-pack")
 			return nil
 		}
 	})

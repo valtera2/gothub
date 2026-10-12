@@ -51,7 +51,7 @@
     {{end}}
     <p class="center">
       Clone:
-      <code class="clone-cmd">git clone https://github.com/{{.Fullname}}.git</code>
+      <code class="clone-cmd">git clone {{$.baseUrl}}/{{.Fullname}}</code>
     </p>
   </div>
   {{end}} {{ if .files}}
