@@ -1,7 +1,7 @@
 {{ template "header" .}}
 
 <main id="main">
-  {{ if .file }}
+  {{ if or .file (eq .type "img") }}
   <style>
     // prettier-ignore
     {{.css}}
@@ -30,7 +30,9 @@
         >Raw</a
       >
     </div>
-    {{ if eq .type "img" }} {{ unescape .file }} {{else}} {{ .file }} {{end}}
+    {{ if eq .type "img" }}
+    <img src="/raw/{{.fullname}}/{{.fileBranch}}/{{.name}}" alt="{{.name}}" />
+    {{else}} {{ .file }} {{end}}
   </div>
   {{end}}
 </main>
