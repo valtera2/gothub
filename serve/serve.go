@@ -98,6 +98,9 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 		// Keep Location on cached redirects
 		StoreResponseHeaders: true,
+		Next: func(c *fiber.Ctx) bool {
+			return c.Response().StatusCode() >= fiber.StatusInternalServerError
+		},
 		MaxBytes:             cacheMaxBytes,
 	}))
 	// For debugging purposes
