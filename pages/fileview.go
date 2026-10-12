@@ -71,14 +71,12 @@ func FileView(c *fiber.Ctx) error {
 	writer := bufio.NewWriter(&buf)
 	style := styles.Get("native")
 
-	tokens, err := lexer.Tokenise(nil, file)
-	if err != nil {
+	if err := utils.Highlight(writer, lexer, formatter, style, file); err != nil {
 		return c.Status(500).Render("error", fiber.Map{
 			"branch": utils.Branch,
 			"error":  err,
 		})
 	}
-	formatter.Format(writer, style, tokens)
 
 	cssbuf := bytes.Buffer{}
 	cssw := bufio.NewWriter(&cssbuf)
