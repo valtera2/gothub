@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -85,10 +86,19 @@ func Serve(port string) {
 		return c.Next()
 	})
 
+	var cacheMaxBytes uint
+	if val := os.Getenv("GOTHUB_CACHE_MAX_SIZE_MB"); val != "" {
+		mb, err := strconv.Atoi(val)
+		if err != nil || mb < 0 {
+			log.Fatalf("invalid GOTHUB_CACHE_MAX_SIZE_MB %q", val)
+		}
+		cacheMaxBytes = uint(mb) * 1024 * 1024
+	}
 	app.Use(cache.New(cache.Config{
 		Expiration: 5 * time.Minute,
 		// Keep Location on cached redirects
 		StoreResponseHeaders: true,
+		MaxBytes:             cacheMaxBytes,
 	}))
 	// For debugging purposes
 	// app.Use(logger.New(logger.Config{
