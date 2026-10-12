@@ -254,7 +254,7 @@ main img {
   width: 100%;
   display: inherit;
   height: 10px;
-  border-radius:4px;
+  border-radius: 4px;
   overflow: hidden; /* To force the corners to be round. */
   user-select: none; /* Prevent the selection */
   -webkit-user-select: none; /* Safari specific fix. */

@@ -1,14 +1,15 @@
+# yaml-language-server: $schema=https://www.schemastore.org/gitea-issue-forms.json
 name: "Instance Request"
 about: "Have an instance you want to add to the list? Use this template."
 title: "[New Instance] "
 labels:
-- instance
+  - instance
 body:
   - type: input
     attributes:
       label: Server Host
       description: Where is your server hosted? (Input your ISP's name if you are hosting at home)
-      placeholder: OVHcloud, Hetzner, Telenor, etc. 
+      placeholder: OVHcloud, Hetzner, Telenor, etc.
     validations:
       required: true
   - type: input
@@ -35,7 +36,7 @@ body:
     attributes:
       label: Which branch of GotHub are you using?
       options:
-        - master 
+        - master
         - dev
         - '"latest" docker image'
   - type: textarea
