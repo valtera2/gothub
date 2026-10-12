@@ -6,9 +6,11 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
+var proxyClient = &fasthttp.Client{ReadBufferSize: 16384}
+
 // ProxyRequest proxies requests to GitHub media
 func ProxyRequest(c *fiber.Ctx, url string) error {
-	if err := proxy.Do(c, url, &fasthttp.Client{ReadBufferSize: 16384}); err != nil {
+	if err := proxy.Do(c, url, proxyClient); err != nil {
 		return err
 	}
 	// Remove Server header from response
