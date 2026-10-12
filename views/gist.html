@@ -32,7 +32,7 @@
       }
     </style>
     {{ if .TooLarge }}
-    <p>This file is too large to display.</p>
+    <p>This file is too large to display. <a href="{{.Raw}}">View raw</a></p>
     {{ else }} {{.File}} {{ end }} {{ end }}
   </div>
   {{ end }} {{ if .readme}}

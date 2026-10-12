@@ -33,6 +33,7 @@ type GistFiles struct {
 	File     template.HTML
 	Css      template.CSS
 	TooLarge bool
+	Raw      string
 }
 
 func HandleGist(c *fiber.Ctx) error {
@@ -68,7 +69,8 @@ func HandleGist(c *fiber.Ctx) error {
 		var remaining int64 = utils.MaxHighlightSize
 		e.ForEach("div.file-header", func(i int, el *colly.HTMLElement) {
 			var file string
-			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.Button", "href")
+			raw := el.ChildAttr("div.file-actions a.Button", "href")
+			url := "https://gist.github.com" + raw
 			err := requests.
 				URL(url).
 				Handle(utils.ToStringLimit(&file, remaining)).
@@ -77,6 +79,7 @@ func HandleGist(c *fiber.Ctx) error {
 				gistFilesArray = append(gistFilesArray, GistFiles{
 					Name:     el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"),
 					TooLarge: true,
+					Raw:      "/gist" + raw,
 				})
 				return
 			}
