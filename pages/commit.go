@@ -61,7 +61,8 @@ func HandleCommit(c *fiber.Ctx) error {
 		Fetch(context.Background())
 	if err != nil {
 		return c.Status(404).Render("error", fiber.Map{
-			"error": err,
+			"branch": utils.Branch,
+			"error":  err,
 		})
 	}
 	re := regexp.MustCompile("\\A(?s).*?---(?-s).*\\n")
@@ -82,7 +83,8 @@ func HandleCommit(c *fiber.Ctx) error {
 	tokens, err := lexer.Tokenise(nil, file)
 	if err != nil {
 		return c.Status(500).Render("error", fiber.Map{
-			"error": err,
+			"branch": utils.Branch,
+			"error":  err,
 		})
 	}
 	formatter.Format(writer, style, tokens)
@@ -101,6 +103,7 @@ func HandleCommit(c *fiber.Ctx) error {
 	commitArray = append(commitArray, Scrape)
 
 	return c.Render("commit", fiber.Map{
+		"branch": utils.Branch,
 		"title":  "Commit " + Scrape.CommitName + " | " + c.Params("user") + "/" + c.Params("repo"),
 		"commit": commitArray,
 		"file":   template.HTML(buf.String()),

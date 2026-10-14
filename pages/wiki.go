@@ -65,7 +65,8 @@ func WikiView(c *fiber.Ctx) error {
 	wikiArray = append(wikiArray, Scrape)
 
 	return c.Render("wiki", fiber.Map{
-		"title": "Wiki page " + c.Params("page") + " | " + c.Params("user") + "/" + c.Params("repo"),
-		"wiki":  wikiArray,
+		"branch": utils.Branch,
+		"title":  "Wiki page " + c.Params("page") + " | " + c.Params("user") + "/" + c.Params("repo"),
+		"wiki":   wikiArray,
 	})
 }

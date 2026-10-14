@@ -24,12 +24,14 @@ func WatchScrapeError(sc *colly.Collector) *ScrapeError {
 func (scrapeErr *ScrapeError) Render(c *fiber.Ctx, notFound string) error {
 	if scrapeErr.statusCode == 404 {
 		return c.Status(404).Render("error", fiber.Map{
-			"title": "Error",
-			"error": notFound,
+			"branch": Branch,
+			"title":  "Error",
+			"error":  notFound,
 		})
 	}
 	return c.Status(502).Render("error", fiber.Map{
-		"title": "Error",
-		"error": scrapeErr.Err.Error(),
+		"branch": Branch,
+		"title":  "Error",
+		"error":  scrapeErr.Err.Error(),
 	})
 }

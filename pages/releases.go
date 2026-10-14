@@ -94,6 +94,7 @@ func ReleasesView(c *fiber.Ctx) error {
 	}
 
 	return c.Render("releases", fiber.Map{
+		"branch":   utils.Branch,
 		"title":    "Releases for " + c.Params("user") + "/" + repoUrl,
 		"path":     c.Params("user") + "/" + repoUrl + "/releases",
 		"releases": releaseList,

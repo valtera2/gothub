@@ -40,7 +40,8 @@ func FileView(c *fiber.Ctx) error {
 			return c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 		}
 		return c.Status(404).Render("error", fiber.Map{
-			"error": err,
+			"branch": utils.Branch,
+			"error":  err,
 		})
 	}
 
@@ -62,7 +63,8 @@ func FileView(c *fiber.Ctx) error {
 	tokens, err := lexer.Tokenise(nil, file)
 	if err != nil {
 		return c.Status(500).Render("error", fiber.Map{
-			"error": err,
+			"branch": utils.Branch,
+			"error":  err,
 		})
 	}
 	formatter.Format(writer, style, tokens)
