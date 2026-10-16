@@ -18,18 +18,32 @@ var (
 		WriteTimeout:   time.Minute,
 		RetryIf:        func(*fasthttp.Request) bool { return false },
 	}
-	// A pack for a large repo takes far longer than a minute.
+	// Streamed bodies are read while being sent, so ReadTimeout also covers
+	// a slow client. A pack for a large repo takes far longer than a minute.
 	gitProxyClient = &fasthttp.Client{
-		ReadBufferSize: 16384,
-		ReadTimeout:    time.Hour,
-		WriteTimeout:   time.Minute,
-		RetryIf:        func(*fasthttp.Request) bool { return false },
+		ReadBufferSize:     16384,
+		ReadTimeout:        time.Hour,
+		WriteTimeout:       time.Minute,
+		RetryIf:            func(*fasthttp.Request) bool { return false },
+		StreamResponseBody: true,
+	}
+	downloadProxyClient = &fasthttp.Client{
+		ReadBufferSize:     16384,
+		ReadTimeout:        10 * time.Minute,
+		WriteTimeout:       time.Minute,
+		RetryIf:            func(*fasthttp.Request) bool { return false },
+		StreamResponseBody: true,
 	}
 )
 
 // ProxyRequest proxies requests to GitHub media
 func ProxyRequest(c *fiber.Ctx, url string) error {
 	return proxyWith(c, url, proxyClient)
+}
+
+// ProxyDownload streams possibly large files instead of buffering them
+func ProxyDownload(c *fiber.Ctx, url string) error {
+	return proxyWith(c, url, downloadProxyClient)
 }
 
 // ProxyGitRequest proxies git smart HTTP requests

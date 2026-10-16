@@ -99,7 +99,8 @@ func Serve(port string) {
 		// Keep Location on cached redirects
 		StoreResponseHeaders: true,
 		Next: func(c *fiber.Ctx) bool {
-			return c.Response().StatusCode() >= fiber.StatusInternalServerError
+			// Body() would read a stream into memory
+			return c.Response().StatusCode() >= fiber.StatusInternalServerError || c.Response().IsBodyStream()
 		},
 		MaxBytes:             cacheMaxBytes,
 	}))
@@ -163,7 +164,7 @@ func Serve(port string) {
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			return utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
+			return utils.ProxyDownload(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".diff")
 			return nil
@@ -207,7 +208,7 @@ func Serve(port string) {
 	})
 	app.Get("/raw/:user/:repo/:branch/+", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			return utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("+"))
+			return utils.ProxyDownload(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("+"))
 		} else {
 			c.Redirect("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+"))
 			return nil
