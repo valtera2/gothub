@@ -101,7 +101,7 @@ func Serve(port string) {
 		Next: func(c *fiber.Ctx) bool {
 			return c.Response().StatusCode() >= fiber.StatusInternalServerError
 		},
-		MaxBytes:             cacheMaxBytes,
+		MaxBytes: cacheMaxBytes,
 	}))
 	// For debugging purposes
 	// app.Use(logger.New(logger.Config{
