@@ -144,8 +144,7 @@ func Serve(port string) {
 	app.Get("/:user", pages.HandleUser)
 	app.Get("/avatar/:id", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
-			return nil
+			return utils.ProxyRequest(c, "https://avatars.githubusercontent.com/u/"+c.Params("id")+"?v=4")
 		} else {
 			c.Redirect("https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4")
 			return nil
@@ -153,8 +152,7 @@ func Serve(port string) {
 	})
 	app.Get("/user-images/:id/:img", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://user-images.githubusercontent.com/"+c.Params("id")+"/"+c.Params("img")+"?v=4")
-			return nil
+			return utils.ProxyRequest(c, "https://user-images.githubusercontent.com/"+c.Params("id")+"/"+c.Params("img")+"?v=4")
 		} else {
 			c.Redirect("https://user-images.githubusercontent.com/" + c.Params("id") + "/" + c.Params("img") + "?v=4")
 			return nil
@@ -165,8 +163,7 @@ func Serve(port string) {
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
-			return nil
+			return utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".diff")
 			return nil
@@ -177,8 +174,7 @@ func Serve(port string) {
 		param := "?service=git-upload-pack"
 		repo := strings.TrimSuffix(c.Params("repo"), ".git")
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/info/"+c.Params("+")+param)
-			return nil
+			return utils.ProxyGitRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/info/"+c.Params("+")+param)
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + repo + ".git/info/" + c.Params("+") + param)
 			return nil
@@ -187,8 +183,7 @@ func Serve(port string) {
 	app.Post("/:user/:repo/git-upload-pack", func(c *fiber.Ctx) error {
 		repo := strings.TrimSuffix(c.Params("repo"), ".git")
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/git-upload-pack")
-			return nil
+			return utils.ProxyGitRequest(c, "https://github.com/"+c.Params("user")+"/"+repo+".git/git-upload-pack")
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + repo + ".git/git-upload-pack")
 			return nil
@@ -204,8 +199,7 @@ func Serve(port string) {
 	app.Get("/:user/:repo/tree/:branch", pages.HandleRepo)
 	app.Get("/:user/:repo/archive/:branch", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch"))
-			return nil
+			return utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/archive/"+c.Params("branch"))
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/archive/" + c.Params("branch"))
 			return nil
@@ -213,8 +207,7 @@ func Serve(port string) {
 	})
 	app.Get("/raw/:user/:repo/:branch/+", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("+"))
-			return nil
+			return utils.ProxyRequest(c, "https://raw.githubusercontent.com/"+c.Params("user")+"/"+c.Params("repo")+"/"+c.Params("branch")+"/"+c.Params("+"))
 		} else {
 			c.Redirect("https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+"))
 			return nil
@@ -228,8 +221,7 @@ func Serve(port string) {
 	app.Get("/:user/:repo/releases/tag/:release", pages.ReleaseView)
 	app.Get("/:user/:repo/releases/download/:release/:item", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download/"+c.Params("release")+"/"+c.Params("item"))
-			return nil
+			return utils.ProxyRequest(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/releases/download/"+c.Params("release")+"/"+c.Params("item"))
 		} else {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/releases/download/" + c.Params("release") + "/" + c.Params("item"))
 			return nil
@@ -237,8 +229,7 @@ func Serve(port string) {
 	})
 	app.Get("/camo/:p1/:p2", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
-			return nil
+			return utils.ProxyRequest(c, "https://camo.githubusercontent.com/"+c.Params("p1")+"/"+c.Params("p2"))
 		} else {
 			c.Redirect("https://camo.githubusercontent.com/" + c.Params("p1") + "/" + c.Params("p2"))
 			return nil
@@ -247,8 +238,7 @@ func Serve(port string) {
 	app.Get("/gist/:user/:gistID", pages.HandleGist)
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
 		if proxying == "true" {
-			utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
-			return nil
+			return utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
 		} else {
 			c.Redirect("https://gist.github.com/" + c.Params("user") + "/" + c.Params("gistID") + "/archive/" + c.Params("revision") + ".zip")
 			return nil
