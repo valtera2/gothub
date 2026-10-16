@@ -13,6 +13,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"html/template"
 	"path/filepath"
+	"time"
 )
 
 // FileView is the file view page
@@ -31,11 +32,14 @@ func FileView(c *fiber.Ctx) error {
 	}
 
 	var file string
+	var remaining int64 = utils.MaxHighlightSize
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
 	url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+")
 	err := requests.
 		URL(url).
-		Handle(utils.ToStringLimit(&file, utils.MaxHighlightSize)).
-		Fetch(context.Background())
+		Handle(utils.ToStringLimit(&file, &remaining)).
+		Fetch(ctx)
 	if err != nil {
 		if errors.Is(err, utils.ErrTooLarge) {
 			return c.Render("file", fiber.Map{
@@ -50,7 +54,7 @@ func FileView(c *fiber.Ctx) error {
 		if requests.HasStatusErr(err, 404) {
 			return c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 		}
-		return c.Status(404).Render("error", fiber.Map{
+		return c.Status(fiber.StatusBadGateway).Render("error", fiber.Map{
 			"branch": utils.Branch,
 			"error":  err,
 		})

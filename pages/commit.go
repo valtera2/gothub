@@ -15,12 +15,14 @@ import (
 	"html/template"
 	"regexp"
 	"strings"
+	"time"
 )
 
 type Commit struct {
 	CommitName          string
 	CommitDesc          string
 	CommitHashShortened string
+	CommitHash          string
 	CommitDate          string
 	Commiter            []string
 	CommitToBranch      string
@@ -33,9 +35,11 @@ type Commit struct {
 
 func HandleCommit(c *fiber.Ctx) error {
 	var commitArray []Commit
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
 
 	// Scraping
-	Scrape := Commit{}
+	Scrape := Commit{CommitHash: c.Params("commit")}
 	sc := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))
 	scrapeErr := utils.WatchScrapeError(sc)
 	sc.OnHTML("div.commit", func(e *colly.HTMLElement) {
@@ -62,20 +66,26 @@ func HandleCommit(c *fiber.Ctx) error {
 	commitArray = append(commitArray, Scrape)
 
 	var file string
+	var remaining int64 = utils.MaxHighlightSize
 	url := "https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".patch"
 	err := requests.
 		URL(url).
-		Handle(utils.ToStringLimit(&file, utils.MaxHighlightSize)).
-		Fetch(context.Background())
+		Handle(utils.ToStringLimit(&file, &remaining)).
+		Fetch(ctx)
 	if errors.Is(err, utils.ErrTooLarge) {
 		return c.Render("commit", fiber.Map{
+			"branch":   utils.Branch,
 			"title":    "Commit " + Scrape.CommitName + " | " + c.Params("user") + "/" + c.Params("repo"),
 			"commit":   commitArray,
 			"tooLarge": true,
 		})
 	}
 	if err != nil {
-		return c.Status(404).Render("error", fiber.Map{
+		status := fiber.StatusBadGateway
+		if requests.HasStatusErr(err, fiber.StatusNotFound) {
+			status = fiber.StatusNotFound
+		}
+		return c.Status(status).Render("error", fiber.Map{
 			"branch": utils.Branch,
 			"error":  err,
 		})

@@ -248,12 +248,9 @@ func Serve(port string) {
 	app.Get("/gist/:user/:gistID/raw/:revision/+", func(c *fiber.Ctx) error {
 		url := "https://gist.githubusercontent.com/" + c.Params("user") + "/" + c.Params("gistID") + "/raw/" + c.Params("revision") + "/" + c.Params("+")
 		if proxying == "true" {
-			utils.ProxyRequest(c, url)
-			return nil
-		} else {
-			c.Redirect(url)
-			return nil
+			return utils.ProxyRequest(c, url)
 		}
+		return c.Redirect(url)
 	})
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
 		if proxying == "true" {

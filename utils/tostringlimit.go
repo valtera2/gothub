@@ -13,15 +13,19 @@ const MaxHighlightSize = 1024 * 1024
 
 var ErrTooLarge = errors.New("file is too large")
 
-// ToStringLimit reads the body into s and returns ErrTooLarge if it is longer
-// than n bytes, without reading the rest.
-func ToStringLimit(s *string, n int64) requests.ResponseHandler {
+// ToStringLimit reads at most the remaining budget plus one byte to detect
+// overflow. All bytes read consume the budget, including rejected files.
+func ToStringLimit(s *string, remaining *int64) requests.ResponseHandler {
 	return func(res *http.Response) error {
-		body, err := io.ReadAll(io.LimitReader(res.Body, n+1))
+		if *remaining <= 0 {
+			return ErrTooLarge
+		}
+		body, err := io.ReadAll(io.LimitReader(res.Body, *remaining+1))
+		*remaining -= int64(len(body))
 		if err != nil {
 			return err
 		}
-		if int64(len(body)) > n {
+		if *remaining < 0 {
 			return ErrTooLarge
 		}
 		*s = string(body)
