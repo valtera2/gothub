@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"github.com/gocolly/colly"
+	"github.com/gocolly/colly/v2"
 	"github.com/gofiber/fiber/v2"
 )
 

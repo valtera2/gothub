@@ -5,7 +5,7 @@ import (
 
 	"codeberg.org/gothub/gothub/utils"
 	"github.com/enescakir/emoji"
-	"github.com/gocolly/colly"
+	"github.com/gocolly/colly/v2"
 	"github.com/gofiber/fiber/v2"
 )
 
