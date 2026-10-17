@@ -3,7 +3,7 @@ module codeberg.org/gothub/gothub
 go 1.27.2
 
 require (
-	github.com/alecthomas/chroma/v2 v2.24.1
+	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/carlmjohnson/requests v0.26.2
 	github.com/enescakir/emoji v1.0.0
 	github.com/gocolly/colly/v2 v2.3.0
@@ -25,7 +25,7 @@ require (
 	github.com/aymerick/douceur v0.2.0 // indirect
 	github.com/bits-and-blooms/bitset v1.26.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
-	github.com/dlclark/regexp2 v1.12.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.9.1 // indirect
 	github.com/gobwas/glob v0.2.3 // indirect
 	github.com/gofiber/template v1.8.3 // indirect
 	github.com/gofiber/utils v1.2.0 // indirect
@@ -56,14 +56,5 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-exclude (
-	// regexp2/v2, used since chroma v2.25.0, allocates on every match attempt:
-	// highlighting is ~2x slower
-	github.com/alecthomas/chroma/v2 v2.25.0
-	github.com/alecthomas/chroma/v2 v2.26.0
-	github.com/alecthomas/chroma/v2 v2.26.1
-	github.com/alecthomas/chroma/v2 v2.27.0
-
-	// colly uses glob.Glob, which glob v1 removed
-	github.com/gobwas/glob v1.0.0
-)
+// colly uses glob.Glob, which glob v1 removed
+exclude github.com/gobwas/glob v1.0.0
