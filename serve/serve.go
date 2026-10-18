@@ -98,9 +98,22 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 		// Keep Location on cached redirects
 		StoreResponseHeaders: true,
+		// Search and paging live in the query string
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return strings.Clone(c.OriginalURL())
+		},
 		Next: func(c *fiber.Ctx) bool {
 			// Body() would read a stream into memory
-			return c.Response().StatusCode() >= fiber.StatusInternalServerError || c.Response().IsBodyStream()
+			if c.Response().StatusCode() >= fiber.StatusInternalServerError || c.Response().IsBodyStream() {
+				return true
+			}
+			// Other pages ignore the query string, so a copy per query would
+			// only let anyone fill the cache
+			switch c.Route().Path {
+			case "/:user/:repo/issues", "/gist/:user":
+				return false
+			}
+			return len(c.Request().URI().QueryString()) > 0
 		},
 		MaxBytes: cacheMaxBytes,
 	}))
@@ -169,6 +182,8 @@ func Serve(port string) {
 	app.Get("/gist/:user", pages.HandleGistUser)
 	app.Get("/:user/:repo", pages.HandleRepo)
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
+	app.Get("/:user/:repo/issues", pages.HandleIssues)
+	app.Get("/:user/:repo/issues/:number", pages.HandleIssue)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
 		if proxying == "true" {
 			return utils.ProxyDownload(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")

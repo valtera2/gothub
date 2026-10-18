@@ -1,0 +1,33 @@
+{{ template "header" .}}
+
+<main id="main">
+{{ with .issue }}
+<h1>{{.Title}} #{{$.number}}</h1>
+<p>{{ if .Open }}🟢 Open{{ else }}🔴 Closed{{ end }}, opened {{.Created}} by <a href="/{{.Author}}">{{.Author}}</a>
+{{ range .Labels }}<span class="index-gh"><span style="color: #{{.Color}}">●</span> {{.Name}}</span> {{ end }}</p>
+{{ end }}
+<div class="button-parent">
+	<a href="/{{.fullname}}/issues" class="button">All issues</a>
+	<a rel="noreferrer" href="https://github.com/{{.fullname}}/issues/{{.number}}" class="button">View on GitHub</a>
+</div>
+<div class="user-readme">
+	<div class="user-readme-text">{{ unescape .body }}</div>
+</div>
+{{ range .comments }}{{ template "issue-comment" . }}{{ end }}
+{{ if .hidden }}
+<p><a rel="noreferrer" href="https://github.com/{{.fullname}}/issues/{{.number}}">{{.hidden}} more comments and events are only on GitHub</a></p>
+{{ end }}
+{{ range .laterComments }}{{ template "issue-comment" . }}{{ end }}
+</main>
+{{ template "footer" .}}
+
+{{ define "issue-comment" }}
+<div class="user-readme">
+	<h3><a href="/{{.Author}}">{{.Author}}</a> commented {{.Created}}</h3>
+	{{ if .Minimized }}
+	<p>This comment was hidden.</p>
+	{{ else }}
+	<div class="user-readme-text">{{ unescape .Body }}</div>
+	{{ end }}
+</div>
+{{ end }}
