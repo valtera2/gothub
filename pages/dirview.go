@@ -5,7 +5,7 @@ import (
 	"github.com/tidwall/gjson"
 
 	"codeberg.org/gothub/gothub/utils"
-	"github.com/gocolly/colly"
+	"github.com/gocolly/colly/v2"
 	"github.com/gofiber/fiber/v2"
 )
 
