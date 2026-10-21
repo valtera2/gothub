@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"errors"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -12,6 +13,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"html/template"
 	"path/filepath"
+	"time"
 )
 
 // FileView is the file view page
@@ -30,16 +32,29 @@ func FileView(c *fiber.Ctx) error {
 	}
 
 	var file string
+	var remaining int64 = utils.MaxHighlightSize
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
 	url := "https://raw.githubusercontent.com/" + c.Params("user") + "/" + c.Params("repo") + "/" + c.Params("branch") + "/" + c.Params("+")
 	err := requests.
 		URL(url).
-		ToString(&file).
-		Fetch(context.Background())
+		Handle(utils.ToStringLimit(&file, &remaining)).
+		Fetch(ctx)
 	if err != nil {
+		if errors.Is(err, utils.ErrTooLarge) {
+			return c.Render("file", fiber.Map{
+				"title":      c.Params("+") + " | " + c.Params("user") + "/" + c.Params("repo"),
+				"branch":     utils.Branch,
+				"fullname":   c.Params("user") + "/" + c.Params("repo"),
+				"name":       c.Params("+"),
+				"fileBranch": c.Params("branch"),
+				"tooLarge":   true,
+			})
+		}
 		if requests.HasStatusErr(err, 404) {
 			return c.Redirect("/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))
 		}
-		return c.Status(404).Render("error", fiber.Map{
+		return c.Status(fiber.StatusBadGateway).Render("error", fiber.Map{
 			"branch": utils.Branch,
 			"error":  err,
 		})
@@ -60,14 +75,12 @@ func FileView(c *fiber.Ctx) error {
 	writer := bufio.NewWriter(&buf)
 	style := styles.Get("native")
 
-	tokens, err := lexer.Tokenise(nil, file)
-	if err != nil {
+	if err := utils.Highlight(writer, lexer, formatter, style, file); err != nil {
 		return c.Status(500).Render("error", fiber.Map{
 			"branch": utils.Branch,
 			"error":  err,
 		})
 	}
-	formatter.Format(writer, style, tokens)
 
 	cssbuf := bytes.Buffer{}
 	cssw := bufio.NewWriter(&cssbuf)

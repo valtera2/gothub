@@ -1,7 +1,6 @@
 package pages
 
 import (
-
 	"github.com/tidwall/gjson"
 
 	"codeberg.org/gothub/gothub/utils"
@@ -10,11 +9,11 @@ import (
 )
 
 type Dir struct {
-	Readme            string
-	Fullname          string
-	DirName           string
-	Branch            string
-//	TruncationWarning string
+	Readme   string
+	Fullname string
+	DirName  string
+	Branch   string
+	// TruncationWarning string
 }
 
 // TODO: Handle repository truncation warning.
@@ -78,10 +77,10 @@ func DirView(c *fiber.Ctx) error {
 
 	// Get repository truncation warning. This only works with js enabled, so it does not work with colly
 	/*
-	sc.OnHTML("[data-testid='repo-truncation-warning']", func(e *colly.HTMLElement) {
-		fmt.Printf("Truncation warning: %s", e.Text)
-		Scrape.TruncationWarning = e.Text
-		})
+		sc.OnHTML("[data-testid='repo-truncation-warning']", func(e *colly.HTMLElement) {
+			fmt.Printf("Truncation warning: %s", e.Text)
+			Scrape.TruncationWarning = e.Text
+			})
 	*/
 
 	sc.Visit("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/tree/" + c.Params("branch") + "/" + c.Params("+"))

@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"codeberg.org/gothub/gothub/utils"
 	"context"
+	"errors"
 	htmlfmt "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -12,9 +13,9 @@ import (
 	"github.com/gocolly/colly/v2"
 	"github.com/gofiber/fiber/v2"
 	"html/template"
-	"log"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 type Gist struct {
@@ -28,14 +29,20 @@ type Gist struct {
 }
 
 type GistFiles struct {
-	Name string
-	File template.HTML
-	Css  template.CSS
+	Name     string
+	File     template.HTML
+	Css      template.CSS
+	TooLarge bool
+	Raw      string
 }
 
 func HandleGist(c *fiber.Ctx) error {
 	var gistArray []Gist
 	var gistFilesArray []GistFiles
+	var fileErr error
+	var remaining int64 = utils.MaxHighlightSize
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
 
 	// Scraping
 	Scrape := Gist{}
@@ -63,14 +70,30 @@ func HandleGist(c *fiber.Ctx) error {
 
 	sc.OnHTML("div.repository-content.gist-content", func(e *colly.HTMLElement) {
 		e.ForEach("div.file-header", func(i int, el *colly.HTMLElement) {
+			if fileErr != nil {
+				return
+			}
 			var file string
-			url := "https://gist.github.com" + el.ChildAttr("div.file-actions a.Button", "href")
-			err := requests.
-				URL(url).
-				ToString(&file).
-				Fetch(context.Background())
+			raw := el.ChildAttr("div.file-actions a.Button", "href")
+			url := "https://gist.github.com" + raw
+			err := utils.ErrTooLarge
+			if remaining > 0 {
+				err = requests.
+					URL(url).
+					Handle(utils.ToStringLimit(&file, &remaining)).
+					Fetch(ctx)
+			}
+			if errors.Is(err, utils.ErrTooLarge) {
+				gistFilesArray = append(gistFilesArray, GistFiles{
+					Name:     el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"),
+					TooLarge: true,
+					Raw:      "/gist" + raw,
+				})
+				return
+			}
 			if err != nil {
-				log.Println(err)
+				fileErr = err
+				return
 			}
 
 			lexer := lexers.Match(el.ChildText("strong.user-select-contain.gist-blob-name.css-truncate-target"))
@@ -87,11 +110,10 @@ func HandleGist(c *fiber.Ctx) error {
 			writer := bufio.NewWriter(&buf)
 			style := styles.Get("native")
 
-			tokens, err := lexer.Tokenise(nil, file)
-			if err != nil {
-				log.Println(err)
+			if err := utils.Highlight(writer, lexer, formatter, style, file); err != nil {
+				fileErr = err
+				return
 			}
-			formatter.Format(writer, style, tokens)
 			cssbuf := bytes.Buffer{}
 			cssw := bufio.NewWriter(&cssbuf)
 			formatter.WriteCSS(cssw, style)
@@ -112,6 +134,12 @@ func HandleGist(c *fiber.Ctx) error {
 	sc.Visit("https://gist.github.com/" + c.Params("user") + "/" + c.Params("gistID") + "/")
 	if scrapeErr.Err != nil {
 		return scrapeErr.Render(c, "Gist repository "+c.Params("user")+"/"+c.Params("gistID")+" not found")
+	}
+	if fileErr != nil {
+		return c.Status(fiber.StatusBadGateway).Render("error", fiber.Map{
+			"branch": utils.Branch,
+			"error":  fileErr,
+		})
 	}
 	// Add scrape-based info to gistArray
 	gistArray = append(gistArray, Scrape)

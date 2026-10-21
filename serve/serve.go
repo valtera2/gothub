@@ -102,7 +102,7 @@ func Serve(port string) {
 			// Body() would read a stream into memory
 			return c.Response().StatusCode() >= fiber.StatusInternalServerError || c.Response().IsBodyStream()
 		},
-		MaxBytes:             cacheMaxBytes,
+		MaxBytes: cacheMaxBytes,
 	}))
 	// For debugging purposes
 	// app.Use(logger.New(logger.Config{
@@ -237,6 +237,13 @@ func Serve(port string) {
 		}
 	})
 	app.Get("/gist/:user/:gistID", pages.HandleGist)
+	app.Get("/gist/:user/:gistID/raw/:revision/+", func(c *fiber.Ctx) error {
+		url := "https://gist.githubusercontent.com/" + c.Params("user") + "/" + c.Params("gistID") + "/raw/" + c.Params("revision") + "/" + c.Params("+")
+		if proxying == "true" {
+			return utils.ProxyRequest(c, url)
+		}
+		return c.Redirect(url)
+	})
 	app.Get("/download/gist/:user/:gistID/:revision", func(c *fiber.Ctx) error {
 		if proxying == "true" {
 			return utils.ProxyRequest(c, "https://gist.github.com/"+c.Params("user")+"/"+c.Params("gistID")+"/archive/"+c.Params("revision")+".zip")
