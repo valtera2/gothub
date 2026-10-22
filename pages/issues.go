@@ -54,16 +54,6 @@ func issueDate(ts string) string {
 	return date
 }
 
-func sanitizeIssueHTML(s string) string {
-	return strings.NewReplacer(
-		"https://github.com", "",
-		"user-content-", "",
-		"https://camo.githubusercontent.com", "/camo",
-		"https://raw.githubusercontent.com", "/raw",
-		"https://user-images.githubusercontent.com", "/user-images",
-	).Replace(utils.UGCPolicy().Sanitize(s))
-}
-
 // With these headers GitHub returns only the page's embedded JSON, a fraction of the HTML
 func requestJSON(sc *colly.Collector) {
 	sc.OnRequest(func(r *colly.Request) {
@@ -201,7 +191,7 @@ func HandleIssue(c *fiber.Ctx) error {
 				comments = append(comments, IssueComment{
 					Author:    issueAuthor(node.Get("author")),
 					Created:   issueDate(node.Get("createdAt").Str),
-					Body:      sanitizeIssueHTML(node.Get("bodyHTML").Str),
+					Body:      utils.SanitizeHTML(node.Get("bodyHTML").Str),
 					Minimized: node.Get("isMinimized").Bool(),
 				})
 			}
@@ -227,7 +217,7 @@ func HandleIssue(c *fiber.Ctx) error {
 			Created: issueDate(issue.Get("createdAt").Str),
 			Labels:  issueLabels(issue.Get("labels.edges.#.node")),
 		},
-		"body":          sanitizeIssueHTML(issue.Get("bodyHTML").Str),
+		"body":          utils.SanitizeHTML(issue.Get("bodyHTML").Str),
 		"comments":      comments[:hiddenAt],
 		"hidden":        hidden,
 		"laterComments": comments[hiddenAt:],

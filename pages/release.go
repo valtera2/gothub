@@ -61,13 +61,13 @@ func ReleaseView(c *fiber.Ctx) error {
 	})
 	sc.OnHTML("div.Box-body div.markdown-body", func(e *colly.HTMLElement) {
 		Content, _ := e.DOM.Html()
-		Scrape.ReleaseContent = strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://github.githubassets.com/images/icons/emoji/", "/emoji/", -1)
+		Scrape.ReleaseContent = utils.SanitizeHTML(Content)
 	})
 	// Check if the release notes are in <pre> form if it isn't markdown
 	if Scrape.ReleaseContent == "" {
 		sc.OnHTML("div.Box-body > pre", func(e *colly.HTMLElement) {
 			Content, _ := e.DOM.Html()
-			Scrape.ReleaseContent = "<pre>" + strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://github.githubassets.com/images/icons/emoji/", "/emoji/", -1) + "</pre>"
+			Scrape.ReleaseContent = "<pre>" + utils.SanitizeHTML(Content) + "</pre>"
 		})
 	}
 	sc.OnHTML("div.Box-footer", func(e *colly.HTMLElement) {

@@ -42,10 +42,7 @@ func ReleasesView(c *fiber.Ctx) error {
 		// Not sure if there's a quicker/nicer way to get this html
 		Content, _ := e.DOM.Find(".Box-body div[class='markdown-body tmp-my-3']").First().Html()
 
-		// Run content through html sanitizer. Link replacement based off `release.go`.
-		sanitised := strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(Content))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://github.githubassets.com/images/icons/emoji/", "/emoji/", -1)
-
-		release.ReleaseContent = sanitised
+		release.ReleaseContent = utils.SanitizeHTML(Content)
 
 		// Scrape assets from the fragment page
 		sc2 := colly.NewCollector(colly.AllowedDomains("github.com"), colly.UserAgent(utils.UserAgent()))

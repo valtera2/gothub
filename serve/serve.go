@@ -79,7 +79,7 @@ func Serve(port string) {
 		if proxying == "true" {
 			c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
 		} else {
-			c.Set("Content-Security-Policy", "default-src 'self' https://camo.githubusercontent.com https://avatars.githubusercontent.com https://user-images.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://github.githubassets.com https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://gist.github.com; font-src 'self'; connect-src 'self' https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'")
+			c.Set("Content-Security-Policy", "default-src 'self' https://camo.githubusercontent.com https://avatars.githubusercontent.com https://user-images.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://github.githubassets.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://gist.github.com; font-src 'self'; connect-src 'self' https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'")
 		}
 		c.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
 
@@ -98,7 +98,7 @@ func Serve(port string) {
 		Expiration: 5 * time.Minute,
 		// Keep Location on cached redirects
 		StoreResponseHeaders: true,
-		// Search and paging live in the query string
+		// Search, paging and image signatures live in the query string
 		KeyGenerator: func(c *fiber.Ctx) string {
 			return strings.Clone(c.OriginalURL())
 		},
@@ -110,7 +110,7 @@ func Serve(port string) {
 			// Other pages ignore the query string, so a copy per query would
 			// only let anyone fill the cache
 			switch c.Route().Path {
-			case "/:user/:repo/issues", "/gist/:user":
+			case "/:user/:repo/issues", "/gist/:user", "/private-user-images/+":
 				return false
 			}
 			return len(c.Request().URI().QueryString()) > 0
@@ -178,6 +178,21 @@ func Serve(port string) {
 			c.Redirect("https://user-images.githubusercontent.com/" + c.Params("id") + "/" + c.Params("img") + "?v=4")
 			return nil
 		}
+	})
+	// Issue attachments, signed for a few minutes
+	app.Get("/private-user-images/+", func(c *fiber.Ctx) error {
+		url := "https://private-user-images.githubusercontent.com/" + c.Params("+") + "?" + string(c.Request().URI().QueryString())
+		if proxying == "true" {
+			return utils.ProxyRequest(c, url)
+		}
+		return c.Redirect(url)
+	})
+	app.Get("/user-attachments/+", func(c *fiber.Ctx) error {
+		url := "https://github.com/user-attachments/" + c.Params("+")
+		if proxying == "true" {
+			return utils.ProxyAttachment(c, url)
+		}
+		return c.Redirect(url)
 	})
 	app.Get("/gist/:user", pages.HandleGistUser)
 	app.Get("/:user/:repo", pages.HandleRepo)
