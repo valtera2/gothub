@@ -79,7 +79,7 @@ func Serve(port string) {
 		if proxying == "true" {
 			c.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; connect-src 'self';")
 		} else {
-			c.Set("Content-Security-Policy", "default-src 'self' https://camo.githubusercontent.com https://avatars.githubusercontent.com https://user-images.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://gist.github.com; font-src 'self'; connect-src 'self' https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'")
+			c.Set("Content-Security-Policy", "default-src 'self' https://camo.githubusercontent.com https://avatars.githubusercontent.com https://user-images.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://github.githubassets.com https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://gist.github.com; font-src 'self'; connect-src 'self' https://user-images.githubusercontent.com https://camo.githubusercontent.com https://avatars.githubusercontent.com https://github.com https://raw.githubusercontent.com https://gist.github.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'")
 		}
 		c.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
 
@@ -150,6 +150,13 @@ func Serve(port string) {
 			c.Redirect("https://avatars.githubusercontent.com/u/" + c.Params("id") + "?v=4")
 			return nil
 		}
+	})
+	app.Get("/emoji/+", func(c *fiber.Ctx) error {
+		url := "https://github.githubassets.com/images/icons/emoji/" + c.Params("+")
+		if proxying == "true" {
+			return utils.ProxyRequest(c, url)
+		}
+		return c.Redirect(url)
 	})
 	app.Get("/user-images/:id/:img", func(c *fiber.Ctx) error {
 		if proxying == "true" {
