@@ -20,6 +20,8 @@ type IssueItem struct {
 	Number   int64
 	Title    string
 	Open     bool
+	Merged   bool
+	Draft    bool
 	Author   string
 	Created  string
 	Comments int64
@@ -28,6 +30,8 @@ type IssueItem struct {
 
 type IssueComment struct {
 	Author    string
+	Action    string
+	Path      string
 	Created   string
 	Body      string
 	Minimized bool
@@ -43,8 +47,11 @@ func issueLabels(labels gjson.Result) []IssueLabel {
 }
 
 func issueAuthor(author gjson.Result) string {
-	if login := author.Get("login").Str; login != "" {
-		return login
+	// Pull requests in the issue list only have displayLogin
+	for _, key := range []string{"login", "displayLogin"} {
+		if login := author.Get(key).Str; login != "" {
+			return login
+		}
 	}
 	return "ghost"
 }
@@ -63,7 +70,21 @@ func requestJSON(sc *colly.Collector) {
 }
 
 func HandleIssues(c *fiber.Ctx) error {
+	return handleIssueList(c, false)
+}
+
+// HandlePulls lists pull requests through the issue search, which returns
+// them in the same shape
+func HandlePulls(c *fiber.Ctx) error {
+	return handleIssueList(c, true)
+}
+
+func handleIssueList(c *fiber.Ctx, pulls bool) error {
 	fullname := c.Params("user") + "/" + c.Params("repo")
+	name, list, item, typeTerm, field := "Issues", "issues", "issues", "is:issue", "issue"
+	if pulls {
+		name, list, item, typeTerm, field = "Pull requests", "pulls", "pull", "is:pr", "pullRequest"
+	}
 	query := c.Query("q", "state:open")
 	page := c.QueryInt("page", 1)
 	if page < 1 {
@@ -83,11 +104,14 @@ func HandleIssues(c *fiber.Ctx) error {
 		found = route.Exists()
 		totalCount = route.Get("pageInfo.totalCount").Int()
 		totalPages = int(route.Get("pageInfo.totalPages").Int())
-		route.Get("results.#.issue").ForEach(func(_, i gjson.Result) bool {
+		route.Get("results.#." + field).ForEach(func(_, i gjson.Result) bool {
+			state := i.Get("state").Str
 			issues = append(issues, IssueItem{
 				Number:   i.Get("number").Int(),
 				Title:    i.Get("title").Str,
-				Open:     i.Get("state").Str == "REPO_ISSUE_STATE_OPEN",
+				Open:     strings.HasSuffix(state, "_OPEN"),
+				Merged:   strings.HasSuffix(state, "_MERGED"),
+				Draft:    i.Get("isDraft").Bool(),
 				Author:   issueAuthor(i.Get("author")),
 				Created:  issueDate(i.Get("createdAt").Str),
 				Comments: i.Get("commentCount").Int(),
@@ -97,9 +121,10 @@ func HandleIssues(c *fiber.Ctx) error {
 		})
 	})
 
-	// Pull requests have their own page. GitHub returns them unless is:issue is
-	// the only type qualifier: it ORs is:issue with is:pr, type:pr or -is:issue.
-	terms := []string{"is:issue"}
+	// Issues and pull requests have their own lists. GitHub ORs type
+	// qualifiers (is:issue with is:pr, type:pr or -is:issue), so the list's
+	// own one must be the only one.
+	terms := []string{typeTerm}
 	for _, term := range strings.Fields(query) {
 		switch strings.TrimPrefix(term, "-") {
 		case "is:issue", "is:pr", "type:issue", "type:pr":
@@ -121,7 +146,7 @@ func HandleIssues(c *fiber.Ctx) error {
 	}
 
 	pageLink := func(p int) string {
-		return "/" + fullname + "/issues?" + url.Values{"q": {query}, "page": {strconv.Itoa(p)}}.Encode()
+		return "/" + fullname + "/" + list + "?" + url.Values{"q": {query}, "page": {strconv.Itoa(p)}}.Encode()
 	}
 	var prev, next string
 	if page > 1 {
@@ -132,9 +157,12 @@ func HandleIssues(c *fiber.Ctx) error {
 	}
 
 	return c.Render("issues", fiber.Map{
-		"title":      "Issues | " + fullname,
+		"title":      name + " | " + fullname,
 		"branch":     utils.Branch,
 		"fullname":   fullname,
+		"name":       name,
+		"list":       list,
+		"item":       item,
 		"query":      query,
 		"issues":     issues,
 		"totalCount": totalCount,
@@ -166,7 +194,6 @@ func HandleIssue(c *fiber.Ctx) error {
 		return scrapeErr.Render(c, "Issue #"+number+" not found")
 	}
 	if pull {
-		// There is no pull request page yet, but its 404 links to GitHub
 		return c.Redirect("/" + fullname + "/pull/" + number)
 	}
 	if !issue.Exists() {
@@ -190,6 +217,7 @@ func HandleIssue(c *fiber.Ctx) error {
 			if node.Get("__typename").Str == "IssueComment" {
 				comments = append(comments, IssueComment{
 					Author:    issueAuthor(node.Get("author")),
+					Action:    "commented",
 					Created:   issueDate(node.Get("createdAt").Str),
 					Body:      utils.SanitizeHTML(node.Get("bodyHTML").Str),
 					Minimized: node.Get("isMinimized").Bool(),
@@ -210,6 +238,7 @@ func HandleIssue(c *fiber.Ctx) error {
 		"branch":   utils.Branch,
 		"fullname": fullname,
 		"number":   number,
+		"github":   "https://github.com/" + fullname + "/issues/" + number,
 		"issue": IssueItem{
 			Title:   issue.Get("title").Str,
 			Open:    issue.Get("state").Str == "OPEN",

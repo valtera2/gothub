@@ -1,26 +1,26 @@
 {{ template "header" .}}
 
 <main id="main">
-<h1>Issues: {{.fullname}}</h1>
+<h1>{{.name}}: {{.fullname}}</h1>
 <div class="button-parent">
 	<a href="/{{.fullname}}" class="button">Repository</a>
-	<a href="/{{.fullname}}/issues?q=state%3Aopen" class="button">Open</a>
-	<a href="/{{.fullname}}/issues?q=state%3Aclosed" class="button">Closed</a>
-	<a rel="noreferrer" href="https://github.com/{{.fullname}}/issues" class="button">View on GitHub</a>
+	<a href="/{{.fullname}}/{{.list}}?q=state%3Aopen" class="button">Open</a>
+	<a href="/{{.fullname}}/{{.list}}?q=state%3Aclosed" class="button">Closed</a>
+	<a rel="noreferrer" href="https://github.com/{{.fullname}}/{{.list}}" class="button">View on GitHub</a>
 </div>
-<form action="/{{.fullname}}/issues" method="get">
-	<input type="text" name="q" value="{{.query}}" aria-label="Search issues">
+<form action="/{{.fullname}}/{{.list}}" method="get">
+	<input type="text" name="q" value="{{.query}}" aria-label="Search">
 	<button type="submit">Search</button>
 </form>
 <p>{{.totalCount}} results</p>
 {{ range .issues }}
 <div class="releases">
-	<h3>{{ if .Open }}🟢{{ else }}🔴{{ end }} <a href="/{{$.fullname}}/issues/{{.Number}}">{{.Title}}</a></h3>
+	<h3>{{ if .Draft }}⚪{{ else if .Merged }}🟣{{ else if .Open }}🟢{{ else }}🔴{{ end }} <a href="/{{$.fullname}}/{{$.item}}/{{.Number}}">{{.Title}}</a></h3>
 	<p>#{{.Number}} opened {{.Created}} by <a href="/{{.Author}}">{{.Author}}</a>, {{.Comments}} comments
 	{{ range .Labels }}<span class="index-gh"><span style="color: #{{.Color}}">●</span> {{.Name}}</span> {{ end }}</p>
 </div>
 {{ else }}
-<p>No issues found.</p>
+<p>No results found.</p>
 {{ end }}
 <div class="button-parent">
 	{{ if .prev }}<a href="{{.prev}}" class="button">Previous</a>{{ end }}

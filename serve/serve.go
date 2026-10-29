@@ -110,7 +110,7 @@ func Serve(port string) {
 			// Other pages ignore the query string, so a copy per query would
 			// only let anyone fill the cache
 			switch c.Route().Path {
-			case "/:user/:repo/issues", "/gist/:user", "/private-user-images/+":
+			case "/:user/:repo/issues", "/:user/:repo/pulls", "/gist/:user", "/private-user-images/+":
 				return false
 			}
 			return len(c.Request().URI().QueryString()) > 0
@@ -199,6 +199,8 @@ func Serve(port string) {
 	app.Get("/:user/:repo/commit/:commit", pages.HandleCommit)
 	app.Get("/:user/:repo/issues", pages.HandleIssues)
 	app.Get("/:user/:repo/issues/:number", pages.HandleIssue)
+	app.Get("/:user/:repo/pulls", pages.HandlePulls)
+	app.Get("/:user/:repo/pull/:number", pages.HandlePull)
 	app.Get("/diff/:user/:repo/commit/:commit", func(c *fiber.Ctx) error {
 		if proxying == "true" {
 			return utils.ProxyDownload(c, "https://github.com/"+c.Params("user")+"/"+c.Params("repo")+"/commit/"+c.Params("commit")+".diff")
@@ -206,6 +208,15 @@ func Serve(port string) {
 			c.Redirect("https://github.com/" + c.Params("user") + "/" + c.Params("repo") + "/commit/" + c.Params("commit") + ".diff")
 			return nil
 		}
+	})
+	// github.com redirects pull request diffs here, and proxy.Do would pass
+	// the redirect to the browser
+	app.Get("/diff/:user/:repo/pull/:number", func(c *fiber.Ctx) error {
+		url := "https://patch-diff.githubusercontent.com/raw/" + c.Params("user") + "/" + c.Params("repo") + "/pull/" + c.Params("number") + ".diff"
+		if proxying == "true" {
+			return utils.ProxyDownload(c, url)
+		}
+		return c.Redirect(url)
 	})
 	app.Get("/:user/:repo/info/+", func(c *fiber.Ctx) error {
 		// This is needed but it looks like git doesn't send it. Or maybe i just shouldn't program at midnight
