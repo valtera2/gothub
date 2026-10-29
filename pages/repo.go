@@ -94,7 +94,7 @@ func HandleRepo(c *fiber.Ctx) error {
 		result.ForEach(func(i, e gjson.Result) bool {
 			if e.Get("tabName").Str == "README" {
 				unsanitizedOutput := e.Get("richText").Str
-				readmeOutput = strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(strings.Replace(string(utils.UGCPolicy().SanitizeBytes([]byte(unsanitizedOutput))), "https://github.com", "", -1), "user-content-", "", -1), "https://camo.githubusercontent.com", "/camo", -1), "https://raw.githubusercontent.com", "/raw", -1), "https://user-images.githubusercontent.com", "/user-images", -1), "https://github.githubassets.com/images/icons/emoji/", "/emoji/", -1)
+				readmeOutput = utils.SanitizeHTML(unsanitizedOutput)
 			} else if e.Get("preferredFileType").Str == "license" {
 				Scrape.License = e.Get("tabName").Str
 			}

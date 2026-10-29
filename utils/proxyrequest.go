@@ -51,6 +51,16 @@ func ProxyGitRequest(c *fiber.Ctx, url string) error {
 	return proxyWith(c, url, gitProxyClient)
 }
 
+// ProxyAttachment follows GitHub's redirect to signed storage, which
+// proxy.Do would pass to the browser
+func ProxyAttachment(c *fiber.Ctx, url string) error {
+	if err := proxy.DoRedirects(c, url, 1, downloadProxyClient); err != nil {
+		return err
+	}
+	c.Response().Header.Del(fiber.HeaderServer)
+	return nil
+}
+
 func proxyWith(c *fiber.Ctx, url string, client *fasthttp.Client) error {
 	if err := proxy.Do(c, url, client); err != nil {
 		return err

@@ -3,7 +3,24 @@ package utils
 import (
 	"github.com/microcosm-cc/bluemonday"
 	"regexp"
+	"strings"
 )
+
+var githubURLs = strings.NewReplacer(
+	"https://github.com", "",
+	"user-content-", "",
+	"https://camo.githubusercontent.com", "/camo",
+	"https://raw.githubusercontent.com", "/raw",
+	"https://user-images.githubusercontent.com", "/user-images",
+	"https://private-user-images.githubusercontent.com", "/private-user-images",
+	"https://github.githubassets.com/images/icons/emoji/", "/emoji/",
+)
+
+// SanitizeHTML sanitizes HTML rendered by GitHub and points its links and
+// media at GotHub routes
+func SanitizeHTML(s string) string {
+	return githubURLs.Replace(UGCPolicy().Sanitize(s))
+}
 
 // copied from bluemonday's GitHub repostiory, with some adaptations
 func UGCPolicy() *bluemonday.Policy {
