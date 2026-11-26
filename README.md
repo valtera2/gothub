@@ -54,6 +54,7 @@ bugs and other nasty things.
 | [gothub.projectsegfau.lt](https://gothub.projectsegfau.lt) | [Yes](http://gothub.pjsfkvpxlinjamtawaksbnnaqs2fc2mtvmozrzckxh7f3kis6yea25ad.onion) | No         | GeoDNS (Germany/USA/India) | Avoro/Racknerd/Airtel | master |
 | [gothub.libre.tw](https://gothub.libre.tw)                 | No                                                                                  | No         | France                     | Orange                | dev    |
 | [gothub.utilibre.org](https://gothub.utilibre.org)         | No                                                                                  | Yes        | Germany                    | Hetzner               | dev    |
+| [gothub.notbig.business](https://gothub.notbig.business)         | No                                                                                  | No        | Poland                    | OC NETWORKS LIMITED               | master    |
 
 Have an instance you want on the list? Make an issue or PR!
 
